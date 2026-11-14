@@ -1,6 +1,15 @@
-﻿// Hand-written CORS middleware - we do NOT install the cors npm package
-// CORS (Cross-Origin Resource Sharing) lets the browser talk to our API
-// from a different origin (e.g. frontend on port 5500, backend on 8080)
+﻿// ========================================================================
+// [CORS MIDDLEWARE]
+// ========================================================================
+// Design rationale: We implement a lightweight zero-dependency CORS handler
+// instead of adding the external "cors" npm package.
+//
+// How it works: 1. Sets Access-Control-Allow-* headers on all responses
+//               2. Origin "*" is used for open development flexibility
+//               3. For production lockdown, replace "*" with your live URL
+//                  (e.g. "https://your-domain.vercel.app")
+//               4. Answers browser OPTIONS preflight requests immediately with 204
+// ========================================================================
 
 const corsMiddleware=(req,res,next)=>{
 
