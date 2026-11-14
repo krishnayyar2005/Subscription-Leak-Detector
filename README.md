@@ -72,29 +72,33 @@ The application uses a decoupled client-server architecture:
 
 ```text
 Subscription-Leak-Detector/
-├── budget/                  # Monthly budget planner interface (budget.html, js/budget.js)
-├── calendar/                # Renewal calendar interface (calendar.html, js/calendar.js)
-├── css/                     # Global styles, variables, typography, and page stylesheets
-├── dashboard/               # Primary dashboard interface (dashboard.html)
-├── index/                   # Marketing landing page (index.html)
-├── js/                      # Core frontend scripts (api.js for HTTP client, script.js for dashboard/reports engine)
-├── login/                   # Authentication view for login and account creation (login.html)
-├── overlaps/                # Overlap leak analysis view (index.html)
-├── reports/                 # Category expenditure reports table (reports.html, js/script.js)
-├── subscription/            # Subscription listing and entry forms (subscription.html, js/script.js)
-├── README.md                # Project documentation and setup guide
-└── backend/                 # Express REST API and MongoDB backend
-    ├── config/              # Database connection setup via Mongoose (db.js)
-    ├── controllers/         # Endpoint business logic (authController.js, subscriptionController.js)
-    ├── middleware/          # Handlers for auth (auth.js), cors (cors.js), errors (errorHandler.js), validation (validate.js)
-    ├── models/              # Mongoose data schemas and models (User.js, Subscription.js)
-    ├── postman/             # Automated test suite (Subscription-Leak-Detector.postman_collection.json)
-    ├── routes/              # Route definitions (/api/auth in authRoutes.js, /api/subscriptions in subscriptionRoutes.js)
-    ├── utils/               # Cost normalization (normalizeCost.js) and overlap detection (overlapDetector.js)
-    ├── .env.example         # Template for environment configuration variables
-    ├── package.json         # Node.js dependencies, scripts, and project metadata
-    ├── README.md            # Detailed backend API documentation and schema references
-    └── server.js            # Express application entry point and server startup
+├── frontend/                # Client-side static application (hosted on Vercel)
+│   ├── budget/              # Monthly budget planner interface (budget.html, js/budget.js)
+│   ├── calendar/            # Renewal calendar interface (calendar.html, js/calendar.js)
+│   ├── css/                 # Global shared stylesheet (style.css)
+│   ├── dashboard/           # Primary dashboard interface (dashboard.html, css/style.css)
+│   ├── index/               # Marketing landing page (index.html)
+│   ├── js/                  # Shared client scripts (api.js for HTTP client, script.js for UI logic & routing)
+│   ├── login/               # Authentication view for login and account creation (login.html)
+│   ├── overlaps/            # Overlap leak analysis view (index.html)
+│   ├── reports/             # Category expenditure reports table (reports.html)
+│   ├── subscription/        # Subscription listing and entry forms (subscription.html, js/script.js)
+│   ├── _archive/            # Archived pre-redesign CSS/JS files preserved for safety (with README.md)
+│   └── vercel.json          # Deployment routing configuration (rewrites root "/" to "/index/index.html")
+├── backend/                 # Express 5 REST API and MongoDB backend (hosted on Render)
+│   ├── config/              # Database connection setup via Mongoose (db.js)
+│   ├── controllers/         # Endpoint business logic (authController.js, subscriptionController.js)
+│   ├── middleware/          # Handlers for auth (auth.js), cors (cors.js), errors (errorHandler.js), validation (validate.js)
+│   ├── models/              # Mongoose data schemas and models (User.js, Subscription.js)
+│   ├── postman/             # Automated test suite (Subscription-Leak-Detector.postman_collection.json)
+│   ├── routes/              # Route definitions (/api/auth in authRoutes.js, /api/subscriptions in subscriptionRoutes.js)
+│   ├── utils/               # Cost normalization (normalizeCost.js) and overlap detection (overlapDetector.js)
+│   ├── .env.example         # Template for environment configuration variables
+│   ├── package.json         # Node.js dependencies, scripts, and project metadata
+│   ├── README.md            # Detailed backend API documentation and schema references
+│   ├── STYLE_GUIDE.md       # Coding conventions and style rules for backend development
+│   └── server.js            # Express application entry point and server startup
+└── README.md                # Project documentation and setup guide
 ```
 
 ---
@@ -137,10 +141,10 @@ Subscription-Leak-Detector/
 
 ### 2. Frontend Setup
 1. From the project root, open the workspace in VS Code.
-2. Right-click on `login/login.html` and select **"Open with Live Server"** (or use any static file server running on `http://127.0.0.1:5500`).
+2. Right-click on `frontend/login/login.html` and select **"Open with Live Server"** (or use any static file server serving the `frontend/` folder on `http://127.0.0.1:5500`).
 3. Create a new account or log in with existing credentials.
 
-> **Important**: The backend server must remain running at `http://localhost:8080` while using the application. All pages depend on the REST API for authentication, data reads, mutations, and spend analysis.
+> **Important**: The backend server must remain running at `http://localhost:8080` while using the application locally (or point `frontend/js/api.js` to your deployed Render URL). All pages depend on the REST API for authentication, data reads, mutations, and spend analysis.
 
 ---
 
@@ -148,13 +152,14 @@ Subscription-Leak-Detector/
 
 | Page | File Path | API Endpoints Used | Description |
 |---|---|---|---|
-| **Login / Signup** | `login/login.html` | `POST /api/auth/login`<br>`POST /api/auth/register` | Authenticates users, validates form inputs, and saves the issued JWT token. |
-| **Dashboard** | `dashboard/dashboard.html` | `GET /api/subscriptions/analysis`<br>`GET /api/subscriptions` | Displays spend totals, active subscriptions, projected annual leak, and leak percentage. |
-| **Subscriptions** | `subscription/subscription.html` | `GET /api/subscriptions`<br>`POST /api/subscriptions`<br>`DELETE /api/subscriptions/:id` | Lists all user subscriptions, adds new entries, and deletes existing records. |
-| **Overlaps** | `overlaps/index.html` | `GET /api/subscriptions/analysis` | Displays identified duplicate categories, kept services, redundant items, and potential savings. |
-| **Reports** | `reports/reports.html` | `GET /api/subscriptions/analysis` | Shows categorized spending table with monthly/annual totals and overlap status badges. |
-| **Budget Planner** | `budget/budget.html` | `GET /api/subscriptions` | Computes monthly spend against the user's budget goal stored in `essara_budget_<userId>`. |
-| **Renewal Calendar** | `calendar/calendar.html` | `GET /api/subscriptions` | Maps recurring renewal dates on an interactive monthly calendar. |
+| **Marketing Landing** | `frontend/index/index.html` | None (Static) | Product presentation page, rewrites from `/` via `frontend/vercel.json`. |
+| **Login / Signup** | `frontend/login/login.html` | `POST /api/auth/login`<br>`POST /api/auth/register` | Authenticates users, validates form inputs, and saves the issued JWT token. |
+| **Dashboard** | `frontend/dashboard/dashboard.html` | `GET /api/subscriptions/analysis`<br>`GET /api/subscriptions` | Displays spend totals, active subscriptions, projected annual leak, and leak percentage. |
+| **Subscriptions** | `frontend/subscription/subscription.html` | `GET /api/subscriptions`<br>`POST /api/subscriptions`<br>`DELETE /api/subscriptions/:id` | Lists all user subscriptions, adds new entries, and deletes existing records. |
+| **Overlaps** | `frontend/overlaps/index.html` | `GET /api/subscriptions/analysis` | Displays identified duplicate categories, kept services, redundant items, and potential savings. |
+| **Reports** | `frontend/reports/reports.html` | `GET /api/subscriptions/analysis` | Shows categorized spending table with monthly/annual totals and overlap status badges. |
+| **Budget Planner** | `frontend/budget/budget.html` | `GET /api/subscriptions` | Computes monthly spend against the user's budget goal stored in `essara_budget_<userId>`. |
+| **Renewal Calendar** | `frontend/calendar/calendar.html` | `GET /api/subscriptions` | Maps recurring renewal dates on an interactive monthly calendar. |
 
 ---
 
@@ -215,6 +220,16 @@ An automated Postman test suite covering positive, negative, and edge test cases
 
 ---
 
+## 🧹 Recent Codebase Cleanup (2026-11-14)
+
+A non-breaking, safety-first codebase audit and cleanup was executed across the repository:
+- **Baseline Verification**: All 14 backend JavaScript files verified with `node --check`; end-to-end API regression tests confirmed expected behavior; 102 frontend links validated across all 8 HTML pages.
+- **Git & OS File Hardening**: Added `node_modules/`, `.env`, OS metadata (`.DS_Store`, `Thumbs.db`, `desktop.ini`), and log files to the root `.gitignore`.
+- **Legacy Asset Archiving**: Verified that page-specific legacy CSS files and the standalone reports script were unreferenced following the Tailwind visual redesign. Preserved all 6 files safely in `frontend/_archive/` alongside an explanatory `README.md`.
+- **Code Quality & Architecture Documentation**: Added structured architectural comment blocks to `backend/utils/normalizeCost.js`, `backend/utils/overlapDetector.js`, `backend/middleware/cors.js`, and `frontend/js/script.js`. Clarified the local development environment toggle in `frontend/js/api.js`.
+- **Documentation Realignment**: Updated directory trees and setup paths to match the actual `frontend/` and `backend/` folder hierarchy.
+
+---
 
 ## 👥 Team & Credits
 
