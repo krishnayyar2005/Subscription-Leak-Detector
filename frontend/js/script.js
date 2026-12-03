@@ -1,3 +1,27 @@
+// ========================================================================
+// [ESSARA FRONTEND ARCHITECTURE & STATE]
+// ========================================================================
+// Design rationale: Multi-page vanilla architecture without a client-side router.
+// A single shared script powers all views and conditionally renders components
+// based on DOM container presence.
+//
+// State & LocalStorage keys:
+//   - 'essara_token': JWT Bearer token issued upon login/registration
+//   - 'essara_session': Cached user metadata { id, name, email }
+//   - 'essara_theme': UI mode ('light' | 'dark')
+//   - 'essara_currency': Preferred display currency ('USD' | 'EUR' | 'GBP' | 'INR')
+//   - 'essara_budget_<userId>': Monthly budget threshold per user ID
+//
+// How page routing works:
+//   renderDashboard() checks for unique DOM element IDs on each page:
+//   1. #stat-active-subs             -> Overview / Dashboard
+//   2. #subscriptions-list-container  -> Subscriptions management
+//   3. #overlaps-list-container      -> Overlaps detector
+//   4. #view-reports                 -> Reports breakdown
+//   5. #view-budget                  -> Budget planner
+//   6. #view-calendar                -> Renewal calendar
+// ========================================================================
+
 // Apply theme immediately to avoid flash of wrong theme as much as possible
 (function () {
     try {

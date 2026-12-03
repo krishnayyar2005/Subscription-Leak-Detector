@@ -18,8 +18,17 @@
 // (10 * 4.345 = 43.45 monthly; 43.45 * 12 = 521.40 yearly)
 // -------------------------------------------------------
 
-// Constant: Average number of weeks in a single month
-// this is 52.14 weeks in a year divided by 12 months, and it is the same value used in my Phase 1 frontend so the numbers match.
+// ========================================================================
+// [WEEKS_PER_MONTH NORMALIZATION]
+// ========================================================================
+// Design rationale: A year has 365 days (365.25 with leap years), which
+// equals ~52.14 weeks. Dividing 52.14 weeks by 12 calendar months yields
+// 4.345 weeks per month. A common mistake is multiplying weekly cost by 4,
+// which misses nearly one full month of payments per year.
+// How it works: 1. Weekly cost * 4.345 = Monthly cost
+//               2. Monthly cost * 12 = Annualized total
+//               3. Same 4.345 multiplier is shared with the frontend
+// ========================================================================
 const WEEKS_PER_MONTH=4.345
 
 // -------------------------------------------------------

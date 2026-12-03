@@ -1,9 +1,20 @@
-// utils/overlapDetector.js
-// -------------------------------------------------------
-// WHAT IS OVERLAP DETECTION?
-// When a user has multiple subscriptions in the SAME category
-// (e.g. Spotify AND Apple Music in "Music"), we consider the cheaper
-// ones as "leaks" - money wasted on duplicate services.
+// ========================================================================
+// [OVERLAP DETECTION & LEAK ANALYSIS]
+// ========================================================================
+// Design rationale: When multiple subscriptions belong to the same category
+// (e.g. Spotify and Apple Music in "Music"), they serve duplicate purposes.
+// We keep the highest monthly cost (assuming it is the primary service)
+// and flag the cheaper ones as redundant money leaks.
+// "Other" is deliberately ignored because unrelated items (e.g. gym + VPN)
+// naturally group into "Other" without being true functional duplicates.
+//
+// How it works: 1. Convert all costs to monthly equivalents using toMonthly()
+//               2. Group subscriptions by normalized category name
+//               3. Ignore the "Other" category and single-subscription groups
+//               4. For overlapping groups, sort descending by monthly cost
+//               5. Keep index 0 (priciest), mark remaining as redundant leak
+//               6. Sum unrounded leaks and round only at final response
+// ========================================================================
 //
 // HOW IT WORKS (worked example):
 // Subscriptions:

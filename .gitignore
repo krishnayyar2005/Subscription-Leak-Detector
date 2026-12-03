@@ -1,2 +1,16 @@
 design/
 stitch_essara_subscription_visual_redesign/
+
+# Dependencies
+node_modules/
+
+# Environment
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
