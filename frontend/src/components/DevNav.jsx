@@ -1,4 +1,4 @@
-// TEMPORARY: used only for testing routes and the theme toggle. Delete when the real Navbar/Sidebar exist (Steps 5 and 12).
+// TEMPORARY: used by the remaining placeholder pages to test routes and the theme toggle until the Sidebar exists (Step 12).
 import { Link } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme.js';
 
