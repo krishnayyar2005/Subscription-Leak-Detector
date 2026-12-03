@@ -1,27 +1,36 @@
-// Temporary Step 2 smoke test page (will be replaced in Step 3).
+import { Routes, Route, Navigate } from 'react-router-dom';
+import LandingPage from './pages/LandingPage.jsx';
+import LoginPage from './pages/LoginPage.jsx';
+import DashboardPage from './pages/DashboardPage.jsx';
+import SubscriptionsPage from './pages/SubscriptionsPage.jsx';
+import OverlapsPage from './pages/OverlapsPage.jsx';
+import ReportsPage from './pages/ReportsPage.jsx';
+import BudgetPage from './pages/BudgetPage.jsx';
+import CalendarPage from './pages/CalendarPage.jsx';
+
+/*
+  Client-side route table mapping each SPA path to the old multi-page HTML file it replaces:
+  - "/"              -> public landing page (replaces old_frontend/index/index.html)
+  - "/login"         -> authentication / signup page (replaces old_frontend/login/login.html)
+  - "/dashboard"     -> overview & leak summary (replaces old_frontend/dashboard/dashboard.html)
+  - "/subscriptions" -> subscription list & CRUD (replaces old_frontend/subscription/subscriptions.html)
+  - "/overlaps"      -> duplicate & overlap detection (replaces old_frontend/overlaps/overlaps.html)
+  - "/reports"       -> spending analytics & exports (replaces old_frontend/reports/reports.html)
+  - "/budget"        -> monthly budget caps (replaces old_frontend/budget/budget.html)
+  - "/calendar"      -> renewal billing calendar (replaces old_frontend/calendar/calendar.html)
+*/
 export default function App() {
   return (
-    <main className="min-h-screen p-margin-desktop flex flex-col items-start gap-space-lg">
-      <h1 className="font-headline-lg text-headline-lg text-on-surface">
-        ESSARA
-      </h1>
-
-      <button
-        type="button"
-        className="font-label-lg text-label-lg text-on-primary bg-primary border-2 border-on-surface px-space-lg py-2 rounded-lg shadow-[4px_4px_0px_#1a1a28] flex items-center gap-2"
-      >
-        <span className="material-symbols-outlined">pie_chart</span>
-        <span>Primary Action</span>
-      </button>
-
-      <div className="glass-card bg-surface-container-lowest border-2 border-on-surface p-space-lg w-full max-w-md !h-auto !justify-start">
-        <div className="relative z-10 flex items-center gap-3">
-          <span className="material-symbols-outlined text-primary">menu</span>
-          <p className="font-body-md text-body-md text-on-surface-variant">
-            Theme test: add class &apos;dark&apos; to &lt;html&gt; in devtools to preview dark mode
-          </p>
-        </div>
-      </div>
-    </main>
+    <Routes>
+      <Route path="/" element={<LandingPage />} />
+      <Route path="/login" element={<LoginPage />} />
+      <Route path="/dashboard" element={<DashboardPage />} />
+      <Route path="/subscriptions" element={<SubscriptionsPage />} />
+      <Route path="/overlaps" element={<OverlapsPage />} />
+      <Route path="/reports" element={<ReportsPage />} />
+      <Route path="/budget" element={<BudgetPage />} />
+      <Route path="/calendar" element={<CalendarPage />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   );
 }
