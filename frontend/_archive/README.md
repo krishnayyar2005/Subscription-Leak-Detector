@@ -21,3 +21,4 @@ None of the files archived here are linked via `<link>`, `<script>`, `@import`, 
 | `reports/js/script.js` | Dedicated reports view logic | Central `renderReports()` in `frontend/js/script.js` |
 | `subscription/css/style.css` | Pre-redesign styles for subscriptions page | `frontend/css/style.css` + Tailwind + inline `<style>` in `subscription.html` |
 | `overlaps/css/style.css` | Pre-redesign styles for overlaps view | `frontend/css/style.css` + Tailwind + inline `<style>` in `overlaps/index.html` |
+
