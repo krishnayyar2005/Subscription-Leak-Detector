@@ -1,5 +1,6 @@
-// TEMPORARY: used only for testing routes. Delete when the real Navbar/Sidebar exist (Steps 5 and 12).
+// TEMPORARY: used only for testing routes and the theme toggle. Delete when the real Navbar/Sidebar exist (Steps 5 and 12).
 import { Link } from 'react-router-dom';
+import { useTheme } from '../hooks/useTheme.js';
 
 const DEV_ROUTES = [
   { label: 'Landing', to: '/' },
@@ -13,8 +14,10 @@ const DEV_ROUTES = [
 ];
 
 export default function DevNav() {
+  const { isDark, toggleTheme } = useTheme();
+
   return (
-    <nav className="mt-space-lg flex flex-wrap gap-space-sm">
+    <nav className="mt-space-lg flex flex-wrap items-center gap-space-sm">
       {DEV_ROUTES.map((route) => (
         <Link
           key={route.to}
@@ -24,6 +27,17 @@ export default function DevNav() {
           {route.label}
         </Link>
       ))}
+
+      <button
+        type="button"
+        onClick={toggleTheme}
+        aria-label="Toggle Dark Mode"
+        className="p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] transition-all"
+      >
+        <span className="material-symbols-outlined text-on-surface text-xl">
+          {isDark ? 'light_mode' : 'dark_mode'}
+        </span>
+      </button>
     </nav>
   );
 }
