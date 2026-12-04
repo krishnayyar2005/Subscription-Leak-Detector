@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
-// Controlled Sign up form (copied 1:1 from old_frontend/login/login.html; submit logic wired in Step 10).
-export default function SignupForm({ onSubmit }) {
+// Controlled Sign up form (copied 1:1 from old_frontend/login/login.html).
+export default function SignupForm({ onSubmit, fieldErrors = {}, submitting = false }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -9,7 +9,7 @@ export default function SignupForm({ onSubmit }) {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (onSubmit) {
-      onSubmit({ name, email, password });
+      onSubmit({ name: name.trim(), email: email.trim(), password });
     }
   };
 
@@ -21,7 +21,9 @@ export default function SignupForm({ onSubmit }) {
         </label>
         <div className="relative">
           <input
-            className="form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+            className={`form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all${
+              fieldErrors.name ? ' has-error' : ''
+            }`}
             id="signup-name"
             placeholder="Alex Chen"
             required
@@ -41,7 +43,9 @@ export default function SignupForm({ onSubmit }) {
         </label>
         <div className="relative">
           <input
-            className="form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+            className={`form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all${
+              fieldErrors.email ? ' has-error' : ''
+            }`}
             id="signup-email"
             placeholder="alex@company.com"
             required
@@ -64,7 +68,9 @@ export default function SignupForm({ onSubmit }) {
         </label>
         <div className="relative">
           <input
-            className="form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+            className={`form-input w-full px-3.5 py-2.5 bg-surface-container-lowest text-on-surface font-body-md text-body-md border-2 border-on-surface rounded-lg placeholder:text-outline focus:outline-none focus:border-primary-container focus:shadow-[3px_3px_0px_#4338ca] transition-all${
+              fieldErrors.password ? ' has-error' : ''
+            }`}
             id="signup-password"
             minLength={8}
             placeholder="Min 8 characters, 1 uppercase, 1 special character"
@@ -80,6 +86,7 @@ export default function SignupForm({ onSubmit }) {
         className="w-full py-3 px-4 bg-secondary text-on-secondary font-headline-sm text-headline-sm rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#1e1b4b] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1e1b4b] active:translate-x-1 active:translate-y-1 active:shadow-[0px_0px_0px_#1e1b4b] transition-all flex items-center justify-center gap-2"
         type="submit"
         id="btn-signup"
+        disabled={submitting}
       >
         <span>Create Account</span>
         <span className="material-symbols-outlined text-lg">bolt</span>
