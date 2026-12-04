@@ -1883,3 +1883,49 @@ html:not(.dark) .landing-theme {
 
 /* Icon buttons patch */
 #overlaps-list-container .text-on-surface-variant:hover { color: var(--tertiary); cursor: pointer; }
+
+/* ===== Calendar page: patch for grid cells, tags and upcoming list (scoped by id) ===== */
+#calendar-grid .calendar-cell {
+  min-height: 110px; background-color: var(--surface-container-lowest); padding: 0.5rem;
+  display: flex; flex-direction: column; justify-content: flex-start;
+  transition: background-color 0.2s;
+}
+@media (min-width: 768px) { #calendar-grid .calendar-cell { min-height: 125px; } }
+#calendar-grid .calendar-cell:hover { background-color: var(--surface-container-high); }
+#calendar-grid .calendar-cell--empty { opacity: 0.5; background-color: var(--surface-container-low); }
+#calendar-grid .calendar-cell--today { background-color: var(--primary-container) !important; border: 2px solid var(--primary); }
+
+#calendar-grid .calendar-date-number { font-family: "Space Grotesk", sans-serif; font-size: 14px; font-weight: 700; color: var(--on-surface); margin-bottom: 0.25rem; }
+
+#calendar-grid .calendar-tag {
+  padding: 0.25rem 0.5rem; border: 2px solid var(--on-surface); border-radius: 0.375rem;
+  box-shadow: 2px 2px 0px #1a1a28; font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 12px; font-weight: 700; display: flex; align-items: center; gap: 0.25rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 0.25rem;
+  transition: transform 0.2s;
+}
+#calendar-grid .calendar-tag:hover { transform: translateY(-2px); }
+
+#calendar-grid .calendar-tag--overdue { background-color: var(--error-container); color: var(--on-error-container); }
+#calendar-grid .calendar-tag--soon { background-color: var(--tertiary-container); color: var(--on-tertiary-container); }
+#calendar-grid .calendar-tag--later { background-color: var(--primary-fixed); color: var(--on-primary-fixed); }
+
+#upcoming-renewals-list .upcoming-item {
+  padding: 1rem 1.5rem; display: flex; flex-direction: column; gap: 1rem;
+  transition: background-color 0.2s;
+}
+@media (min-width: 768px) { #upcoming-renewals-list .upcoming-item { flex-direction: row; align-items: center; justify-content: space-between; } }
+#upcoming-renewals-list .upcoming-item:hover { background-color: var(--surface-container-low); }
+
+#upcoming-renewals-list .upcoming-icon {
+  width: 3rem; height: 3rem; border-radius: 0.5rem; background-color: var(--surface-container-lowest);
+  border: 2px solid var(--on-surface); box-shadow: 2px 2px 0px #1a1a28; display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; font-weight: 700; color: var(--on-surface); flex-shrink: 0;
+}
+
+#upcoming-renewals-list .upcoming-content { display: flex; flex-direction: column; gap: 0.25rem; flex: 1; margin-left: 1rem;}
+#upcoming-renewals-list .upcoming-name { font-family: "Plus Jakarta Sans", sans-serif; font-size: 16px; font-weight: 700; color: var(--on-surface); }
+#upcoming-renewals-list .upcoming-status { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; color: var(--on-surface-variant); display: flex; align-items: center; gap: 0.25rem; }
+
+#upcoming-renewals-list .upcoming-cost-col { text-align: right; }
+#upcoming-renewals-list .upcoming-cost { font-family: "Space Grotesk", sans-serif; font-size: 18px; font-weight: 700; color: var(--on-surface); }
