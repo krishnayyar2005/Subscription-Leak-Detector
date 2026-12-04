@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
+import { useCurrency } from '../../hooks/useCurrency.js';
 import { useTheme } from '../../hooks/useTheme.js';
+import { CURRENCIES } from '../../utils/currency.js';
 
 const LOGO_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuB9VjBNIxNDiZkQvDeIENwyRQ8r7KVx8gFpyPBaQr9JZzwyHj2oAvGMoHg5aT173T0KWjvKGnjR6IV6xe5jjI3OU0DYyvONBmR3rkpf4tHl2JIJ1zXTBVbFx4UAwSlbiJrPlqJNljOeyzF-voI-Q1Zx3Vk4b4lZR9P7kOehH_kZLn6uOk_Sd4I8ThKTlAVyMqQbfumCZnyIe5zpMEGkQVenJAtJqW8WKxZsbnwMQ2MGlB2bZhu0Xyw';
@@ -23,10 +25,18 @@ const ACTIVE_TAB_CLASS =
 const INACTIVE_TAB_CLASS =
   'px-space-md py-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all rounded';
 
+const CURRENCY_LABELS = {
+  USD: 'USD $',
+  EUR: 'EUR €',
+  GBP: 'GBP £',
+  INR: 'INR ₹',
+};
+
 // Shared fixed top navigation bar for all authenticated app pages (copied 1:1 from old_frontend/dashboard/dashboard.html).
 export default function TopNav() {
   const { isDark, toggleTheme } = useTheme();
   const { user, logout } = useAuth();
+  const { currency, setCurrency } = useCurrency();
   const navigate = useNavigate();
 
   const [profileOpen, setProfileOpen] = useState(false);
@@ -81,17 +91,18 @@ export default function TopNav() {
         </div>
 
         <div className="flex items-center gap-space-md">
-          {/* wired to CurrencyContext in Step 13 */}
           <div className="relative">
             <select
               aria-label="Currency Selector"
-              defaultValue="USD"
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
               className="appearance-none bg-surface-container-low border-2 border-on-surface rounded-lg px-space-md py-1.5 font-label-md text-label-md text-on-surface pr-8 shadow-[2px_2px_0px_#1a1a28] focus:outline-none cursor-pointer"
             >
-              <option value="USD">USD $</option>
-              <option value="EUR">EUR €</option>
-              <option value="GBP">GBP £</option>
-              <option value="INR">INR ₹</option>
+              {CURRENCIES.map((code) => (
+                <option key={code} value={code}>
+                  {CURRENCY_LABELS[code]}
+                </option>
+              ))}
             </select>
             <span className="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-on-surface pointer-events-none text-base">
               expand_more
