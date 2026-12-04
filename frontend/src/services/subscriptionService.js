@@ -1,6 +1,6 @@
 import { apiRequest } from './api.js';
 
-const EMPTY_ANALYSIS = {
+export const EMPTY_ANALYSIS = {
   summary: { activeCount: 0, monthlyTotal: 0, annualTotal: 0 },
   byCategory: [],
   overlaps: { overlapCount: 0, totalMonthlyLeak: 0, totalAnnualLeak: 0, overlaps: [] },

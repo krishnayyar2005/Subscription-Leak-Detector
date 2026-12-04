@@ -1789,3 +1789,38 @@ html:not(.dark) .landing-theme {
 .dark .auth-tab-inactive {
   color: #c7c4d7;
 }
+
+/* ===== Dashboard: legacy stat-card classes toggled by the budget card ===== */
+.stat-card__value {
+  font-family: var(--font-headline);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  display: block;
+}
+
+.stat-card__value--mono {
+  font-family: var(--font-mono);
+}
+
+.stat-card__value--error {
+  color: var(--on-error-container);
+}
+
+.stat-card__change {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.01em;
+}
+
+.stat-card__change--error {
+  color: var(--error);
+}
+
+.stat-card__change--success {
+  color: var(--secondary);
+}
