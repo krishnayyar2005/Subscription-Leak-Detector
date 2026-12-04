@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { deleteSubscription } from '../../services/subscriptionService.js';
+import { useDeleteSubscription } from '../../hooks/useDeleteSubscription.js';
 import { buildOverlaps } from '../../utils/overlaps.js';
 import FilterPills from './FilterPills.jsx';
 import SubscriptionRow from './SubscriptionRow.jsx';
@@ -18,16 +18,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, reload 
     filtered = filtered.filter((s) => s.name.toLowerCase().includes(queryLower));
   }
 
-  const handleDelete = async (sub) => {
-    if (window.confirm(`Are you sure you want to delete ${sub.name}?`)) {
-      const res = await deleteSubscription(sub.id);
-      if (res.ok) {
-        await reload();
-      } else {
-        window.alert(res.data?.message || 'Failed to delete subscription');
-      }
-    }
-  };
+  const handleDelete = useDeleteSubscription(reload);
 
   return (
     <section className="lg:col-span-7 flex flex-col gap-space-lg">
