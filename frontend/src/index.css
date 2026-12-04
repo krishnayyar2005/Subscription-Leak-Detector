@@ -961,9 +961,7 @@ html.dark .pip {
   }
 }
 
-.hidden {
-  display: none !important;
-}
+/* Removed global `.hidden { display: none !important; }` from old style.css so Tailwind's responsive `hidden md:flex` / `hidden sm:flex` classes work. */
 
 .flex-between {
   display: flex;
