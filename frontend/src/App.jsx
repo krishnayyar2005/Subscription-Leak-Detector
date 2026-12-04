@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from 'react-router-dom';
+import ProtectedRoute from './components/auth/ProtectedRoute.jsx';
 import LandingPage from './pages/LandingPage.jsx';
 import LoginPage from './pages/LoginPage.jsx';
 import DashboardPage from './pages/DashboardPage.jsx';
@@ -10,8 +11,12 @@ import CalendarPage from './pages/CalendarPage.jsx';
 
 /*
   Client-side route table mapping each SPA path to the old multi-page HTML file it replaces:
+
+  Public routes:
   - "/"              -> public landing page (replaces old_frontend/index/index.html)
   - "/login"         -> authentication / signup page (replaces old_frontend/login/login.html)
+
+  Protected routes (require valid token + session via ProtectedRoute):
   - "/dashboard"     -> overview & leak summary (replaces old_frontend/dashboard/dashboard.html)
   - "/subscriptions" -> subscription list & CRUD (replaces old_frontend/subscription/subscriptions.html)
   - "/overlaps"      -> duplicate & overlap detection (replaces old_frontend/overlaps/overlaps.html)
@@ -24,12 +29,16 @@ export default function App() {
     <Routes>
       <Route path="/" element={<LandingPage />} />
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
-      <Route path="/subscriptions" element={<SubscriptionsPage />} />
-      <Route path="/overlaps" element={<OverlapsPage />} />
-      <Route path="/reports" element={<ReportsPage />} />
-      <Route path="/budget" element={<BudgetPage />} />
-      <Route path="/calendar" element={<CalendarPage />} />
+
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/subscriptions" element={<SubscriptionsPage />} />
+        <Route path="/overlaps" element={<OverlapsPage />} />
+        <Route path="/reports" element={<ReportsPage />} />
+        <Route path="/budget" element={<BudgetPage />} />
+        <Route path="/calendar" element={<CalendarPage />} />
+      </Route>
+
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
