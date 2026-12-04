@@ -1766,3 +1766,26 @@ html:not(.dark) .landing-theme {
   --surface-container-highest: #e3e0f4;
   --on-primary-container: #c1beff;
 }
+
+/* ===== Login page: auth tabs ===== */
+.auth-tab-active {
+  background-color: #ffffff;
+  color: #1a1a28;
+  border-color: #1a1a28;
+  box-shadow: 2px 2px 0px #1e1b4b;
+}
+.dark .auth-tab-active {
+  background-color: #2f2f3e;
+  color: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 2px 2px 0px #c3c0ff;
+}
+.auth-tab-inactive {
+  background-color: transparent;
+  color: #464554;
+  border-color: transparent;
+  box-shadow: none;
+}
+.dark .auth-tab-inactive {
+  color: #c7c4d7;
+}

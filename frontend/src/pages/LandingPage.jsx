@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import LandingNavbar from '../components/landing/LandingNavbar.jsx';
 import LandingFooter from '../components/landing/LandingFooter.jsx';
 import LandingTopBar from '../components/landing/LandingTopBar.jsx';
@@ -11,6 +12,8 @@ import DemoModal from '../components/landing/DemoModal.jsx';
 
 // Complete public landing page (replaces old_frontend/index/index.html).
 export default function LandingPage() {
+  // old_frontend/index/index.html had no <title> tag, so use the app's default title.
+  useDocumentTitle('ESSARA - Subscription Leak Detector');
   const [demoOpen, setDemoOpen] = useState(false);
 
   return (
