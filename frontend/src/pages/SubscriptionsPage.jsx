@@ -1,8 +1,9 @@
+import AddSubscriptionForm from '../components/subscriptions/AddSubscriptionForm.jsx';
 import SubscriptionDirectory from '../components/subscriptions/SubscriptionDirectory.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 
-// Subscriptions management page (replaces old_frontend/subscription/subscription.html; add form comes in Step 16).
+// Complete Subscriptions management page (replaces old_frontend/subscription/subscription.html).
 export default function SubscriptionsPage() {
   useDocumentTitle('ESSARA - Subscriptions');
 
@@ -35,10 +36,7 @@ export default function SubscriptionsPage() {
 
           {/* MAIN TWO-COLUMN SPLIT */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
-            {/* TEMPORARY: add-subscription form comes in Step 16 */}
-            <section className="lg:col-span-5 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] p-space-lg text-on-surface-variant font-body-md text-body-md">
-              Add-subscription form comes in Step 16.
-            </section>
+            <AddSubscriptionForm onAdded={reload} />
 
             <SubscriptionDirectory
               subs={subs}
