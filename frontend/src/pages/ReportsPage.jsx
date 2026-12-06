@@ -2,6 +2,7 @@ import AllocationSpectrum from '../components/reports/AllocationSpectrum.jsx';
 import CategoryTable from '../components/reports/CategoryTable.jsx';
 import ReportsHeader from '../components/reports/ReportsHeader.jsx';
 import ReportsMetrics from '../components/reports/ReportsMetrics.jsx';
+import DataStatus from '../components/ui/DataStatus.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 import { buildOverlaps } from '../utils/overlaps.js';
@@ -10,7 +11,7 @@ import { buildOverlaps } from '../utils/overlaps.js';
 export default function ReportsPage() {
   useDocumentTitle('ESSARA - Reports');
 
-  const { subs, analysis, loading } = useSubscriptionData();
+  const { subs, analysis, loading, error, retry } = useSubscriptionData();
 
   const monthlyTotal = analysis?.summary?.monthlyTotal || 0;
   const categories = Array.isArray(analysis?.byCategory) ? analysis.byCategory : [];
@@ -21,6 +22,8 @@ export default function ReportsPage() {
       <div className="flex flex-col w-full">
         <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin sm:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
           <ReportsHeader />
+
+          <DataStatus loading={loading} error={error} onRetry={retry} />
 
           <ReportsMetrics monthlyTotal={monthlyTotal} />
 

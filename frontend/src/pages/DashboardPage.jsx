@@ -1,5 +1,6 @@
 import ActiveSubsCard from '../components/dashboard/ActiveSubsCard.jsx';
 import BudgetStatusCard from '../components/dashboard/BudgetStatusCard.jsx';
+import DataStatus from '../components/ui/DataStatus.jsx';
 import DashboardHeader from '../components/dashboard/DashboardHeader.jsx';
 import LeakTideCard from '../components/dashboard/LeakTideCard.jsx';
 import MonthlySpendCard from '../components/dashboard/MonthlySpendCard.jsx';
@@ -16,7 +17,7 @@ export default function DashboardPage() {
   // old_frontend/dashboard/dashboard.html had no <title> tag, so keep 'ESSARA - Dashboard'.
   useDocumentTitle('ESSARA - Dashboard');
 
-  const { subs, analysis } = useSubscriptionData();
+  const { subs, analysis, loading, error, retry } = useSubscriptionData();
   const { budget, saveBudget } = useBudget();
 
   const monthlyTotal = analysis.summary?.monthlyTotal || 0;
@@ -27,6 +28,8 @@ export default function DashboardPage() {
       <div className="flex flex-col w-full">
         <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
           <DashboardHeader />
+
+          <DataStatus loading={loading} error={error} onRetry={retry} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-desktop">
             <ActiveSubsCard count={subs.length} />
@@ -40,8 +43,8 @@ export default function DashboardPage() {
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-desktop items-start">
-            <OverlapsPreviewCard overlaps={overlaps} />
-            <UpcomingCard subs={subs} />
+            <OverlapsPreviewCard overlaps={overlaps} loading={loading} error={error} />
+            <UpcomingCard subs={subs} loading={loading} error={error} />
           </div>
 
           <LeakTideCard monthlyTotal={monthlyTotal} totalLeak={totalLeak} />

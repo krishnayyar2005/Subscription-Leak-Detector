@@ -1,5 +1,6 @@
 import AddSubscriptionForm from '../components/subscriptions/AddSubscriptionForm.jsx';
 import SubscriptionDirectory from '../components/subscriptions/SubscriptionDirectory.jsx';
+import DataStatus from '../components/ui/DataStatus.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 
@@ -7,7 +8,7 @@ import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 export default function SubscriptionsPage() {
   useDocumentTitle('ESSARA - Subscriptions');
 
-  const { subs, analysis, loading, reload } = useSubscriptionData();
+  const { subs, analysis, loading, error, reload, retry } = useSubscriptionData();
 
   return (
     <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
@@ -34,6 +35,8 @@ export default function SubscriptionsPage() {
             </div>
           </div>
 
+          <DataStatus loading={loading} error={error} onRetry={retry} />
+
           {/* MAIN TWO-COLUMN SPLIT */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
             <AddSubscriptionForm onAdded={reload} />
@@ -42,6 +45,7 @@ export default function SubscriptionsPage() {
               subs={subs}
               analysis={analysis}
               loading={loading}
+              error={error}
               reload={reload}
             />
           </div>

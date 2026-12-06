@@ -2,6 +2,7 @@ import BudgetStats from '../components/budget/BudgetStats.jsx';
 import BudgetTargetInput from '../components/budget/BudgetTargetInput.jsx';
 import BudgetUtilization from '../components/budget/BudgetUtilization.jsx';
 import CategoryBreakdown from '../components/budget/CategoryBreakdown.jsx';
+import DataStatus from '../components/ui/DataStatus.jsx';
 import { useBudget } from '../hooks/useBudget.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
@@ -11,7 +12,7 @@ import { getCategoryBreakdown } from '../utils/budgetCategories.js';
 export default function BudgetPage() {
   useDocumentTitle('ESSARA - Budget');
 
-  const { subs, loading } = useSubscriptionData();
+  const { subs, loading, error, retry } = useSubscriptionData();
   const { budget, saveBudget } = useBudget();
 
   const { monthlyTotal, categories } = loading
@@ -64,6 +65,8 @@ export default function BudgetPage() {
             </div>
           </div>
 
+          <DataStatus loading={loading} error={error} onRetry={retry} />
+
           <BudgetTargetInput budget={budget} onSaveBudget={saveBudget} />
 
           <BudgetStats monthlyTotal={monthlyTotal} budget={budget} />
@@ -79,6 +82,7 @@ export default function BudgetPage() {
             categories={categories}
             budget={budget}
             loading={loading}
+            error={error}
           />
         </div>
       </div>

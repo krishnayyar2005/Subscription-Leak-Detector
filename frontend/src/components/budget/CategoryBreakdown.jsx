@@ -2,7 +2,7 @@ import { useCurrency } from '../../hooks/useCurrency.js';
 import { getCategoryIcon } from '../../utils/budgetCategories.js';
 
 // Category Breakdown structured list card (copied 1:1 from old_frontend/budget/budget.html & budget.js).
-export default function CategoryBreakdown({ categories, budget, loading }) {
+export default function CategoryBreakdown({ categories, budget, loading, error }) {
   const { formatMoney } = useCurrency();
   const budgetOrZero = budget || 0;
 
@@ -33,7 +33,7 @@ export default function CategoryBreakdown({ categories, budget, loading }) {
       <div className="flex flex-col gap-space-md" id="budget-category-list">
         {!loading &&
           (categories.length === 0 ? (
-            <div className="budget-empty-state">No subscriptions added yet.</div>
+            !error && <div className="budget-empty-state">No subscriptions added yet.</div>
           ) : (
             categories.map((cat) => {
               const catPct = budgetOrZero > 0 ? (cat.total / budgetOrZero) * 100 : 0;

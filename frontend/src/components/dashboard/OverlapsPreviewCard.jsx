@@ -3,7 +3,7 @@ import { useCurrency } from '../../hooks/useCurrency.js';
 import { normalizeCost } from '../../utils/normalizeCost.js';
 
 // Identified Overlaps preview card showing up to 3 overlap groups (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
-export default function OverlapsPreviewCard({ overlaps }) {
+export default function OverlapsPreviewCard({ overlaps, loading, error }) {
   const { formatMoney } = useCurrency();
   const visibleOverlaps = overlaps.slice(0, 3);
 
@@ -33,10 +33,13 @@ export default function OverlapsPreviewCard({ overlaps }) {
       </div>
 
       <div className="p-space-lg flex flex-col gap-space-lg" id="dashboard-overlaps-container">
-        {visibleOverlaps.length === 0 ? (
-          <p className="font-body-sm text-on-surface-variant p-4">No overlaps identified.</p>
-        ) : (
-          visibleOverlaps.map((o) => (
+        {!loading &&
+          (visibleOverlaps.length === 0 ? (
+            !error && (
+              <p className="font-body-sm text-on-surface-variant p-4">No overlaps identified.</p>
+            )
+          ) : (
+            visibleOverlaps.map((o) => (
             <div
               key={o.category}
               className="border-2 border-on-surface rounded-xl p-space-md bg-surface-container-lowest flex flex-col gap-space-md shadow-[2px_2px_0px_#1a1a28]"
@@ -91,7 +94,7 @@ export default function OverlapsPreviewCard({ overlaps }) {
               </div>
             </div>
           ))
-        )}
+          ))}
       </div>
     </div>
   );

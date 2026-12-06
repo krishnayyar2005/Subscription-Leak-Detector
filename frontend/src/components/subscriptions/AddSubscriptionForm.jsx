@@ -352,7 +352,7 @@ export default function AddSubscriptionForm({ onAdded }) {
             disabled={submitting}
           >
             <span className="material-symbols-outlined text-xl">add_circle</span>
-            <span>Add Subscription</span>
+            <span>{submitting ? 'Please wait...' : 'Add Subscription'}</span>
           </button>
         </div>
       </form>

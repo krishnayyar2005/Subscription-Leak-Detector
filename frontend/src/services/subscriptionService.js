@@ -21,32 +21,51 @@ export function mapSubscription(sub) {
   };
 }
 
-// GET /subscriptions -> { count, subscriptions: [...] }; returns mapped list or [] on failure.
-export async function fetchSubscriptions() {
+// GET /subscriptions -> { ok, data, message } so hooks can distinguish empty data from request failure.
+export async function loadSubscriptions() {
   const result = await apiRequest('/subscriptions', 'GET');
-  if (result.ok && result.data && result.data.subscriptions) {
-    return result.data.subscriptions.map(mapSubscription);
+  if (result.ok && result.data && Array.isArray(result.data.subscriptions)) {
+    return {
+      ok: true,
+      data: result.data.subscriptions.map(mapSubscription),
+      message: '',
+    };
   }
-  const errorMsg =
+  const message =
     result.data && result.data.message
       ? result.data.message
-      : 'Failed to load subscriptions';
-  console.error('fetchSubscriptions error:', errorMsg);
-  return [];
+      : 'Failed to load data';
+  return { ok: false, data: [], message };
 }
 
-// GET /subscriptions/analysis -> server-side spending & overlap analysis, or empty default object on failure.
-export async function fetchAnalysis() {
+// GET /subscriptions/analysis -> { ok, data, message } with safe EMPTY_ANALYSIS default on failure.
+export async function loadAnalysis() {
   const result = await apiRequest('/subscriptions/analysis', 'GET');
   if (result.ok && result.data) {
-    return result.data;
+    return { ok: true, data: result.data, message: '' };
   }
-  const errorMsg =
+  const message =
     result.data && result.data.message
       ? result.data.message
-      : 'Failed to load analysis';
-  console.error('fetchAnalysis error:', errorMsg);
-  return EMPTY_ANALYSIS;
+      : 'Failed to load data';
+  return { ok: false, data: EMPTY_ANALYSIS, message };
+}
+
+// Thin wrappers preserving the legacy fetchSubscriptions/fetchAnalysis return shape and console.error logging.
+export async function fetchSubscriptions() {
+  const res = await loadSubscriptions();
+  if (!res.ok) {
+    console.error('fetchSubscriptions error:', res.message);
+  }
+  return res.data;
+}
+
+export async function fetchAnalysis() {
+  const res = await loadAnalysis();
+  if (!res.ok) {
+    console.error('fetchAnalysis error:', res.message);
+  }
+  return res.data;
 }
 
 // POST /subscriptions -> 201 { message, subscription }

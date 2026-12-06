@@ -17,7 +17,7 @@ function getUpcomingRenewals(subs) {
 }
 
 // Upcoming renewals card (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
-export default function UpcomingCard({ subs }) {
+export default function UpcomingCard({ subs, loading, error }) {
   const { formatMoney } = useCurrency();
   const upcoming = getUpcomingRenewals(subs);
 
@@ -41,10 +41,13 @@ export default function UpcomingCard({ subs }) {
         className="p-space-md flex flex-col gap-space-sm divide-y-2 divide-surface-container-high"
         id="dashboard-upcoming-container"
       >
-        {upcoming.length === 0 ? (
-          <p className="font-body-sm text-on-surface-variant p-4">No upcoming renewals.</p>
-        ) : (
-          upcoming.map((s, index) => (
+        {!loading &&
+          (upcoming.length === 0 ? (
+            !error && (
+              <p className="font-body-sm text-on-surface-variant p-4">No upcoming renewals.</p>
+            )
+          ) : (
+            upcoming.map((s, index) => (
             <div
               key={s.id}
               className={`${
@@ -70,7 +73,7 @@ export default function UpcomingCard({ subs }) {
               </div>
             </div>
           ))
-        )}
+          ))}
       </div>
 
       <div className="p-space-md bg-surface-container-low border-t-2 border-on-surface">

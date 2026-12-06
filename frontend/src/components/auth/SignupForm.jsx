@@ -88,7 +88,7 @@ export default function SignupForm({ onSubmit, fieldErrors = {}, submitting = fa
         id="btn-signup"
         disabled={submitting}
       >
-        <span>Create Account</span>
+        <span>{submitting ? 'Please wait...' : 'Create Account'}</span>
         <span className="material-symbols-outlined text-lg">bolt</span>
       </button>
     </form>

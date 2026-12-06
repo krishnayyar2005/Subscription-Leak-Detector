@@ -5,7 +5,7 @@ import FilterPills from './FilterPills.jsx';
 import SubscriptionRow from './SubscriptionRow.jsx';
 
 // Right-column subscription directory with search, category pills, table, and delete action (copied 1:1 from old_frontend/subscription/subscription.html & js/script.js).
-export default function SubscriptionDirectory({ subs, analysis, loading, reload }) {
+export default function SubscriptionDirectory({ subs, analysis, loading, error, reload }) {
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -84,7 +84,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, reload 
                       />
                     );
                   })
-                ) : (
+                ) : !error ? (
                   <tr>
                     <td colSpan="5" className="text-center font-body text-on-surface-variant p-4">
                       {filter !== 'All' || searchQuery
@@ -92,7 +92,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, reload 
                         : 'No subscriptions added yet.'}
                     </td>
                   </tr>
-                ))}
+                ) : null)}
             </tbody>
           </table>
         </div>

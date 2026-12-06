@@ -7,7 +7,7 @@ import {
 } from '../../utils/renewals.js';
 
 // Chronological list of up to 10 upcoming/recently-overdue renewals (copied 1:1 from old_frontend/calendar/calendar.html & js/calendar.js).
-export default function UpcomingRenewals({ subs, loading, today }) {
+export default function UpcomingRenewals({ subs, loading, error, today }) {
   const { formatMoney } = useCurrency();
 
   const datedSubs = subs.filter((sub) => sub.date);
@@ -40,7 +40,7 @@ export default function UpcomingRenewals({ subs, loading, today }) {
       <div className="divide-y-2 divide-on-surface" id="upcoming-renewals-list">
         {!loading &&
           (datedSubs.length === 0 || upcoming.length === 0 ? (
-            <div className="empty-state-text">No upcoming renewals</div>
+            !error && <div className="empty-state-text">No upcoming renewals</div>
           ) : (
             upcoming.map((sub) => {
               const urg = getUrgencyClass(sub.diffDays);

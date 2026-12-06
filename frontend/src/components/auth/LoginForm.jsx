@@ -66,7 +66,7 @@ export default function LoginForm({ onSubmit, fieldErrors = {}, submitting = fal
         id="btn-login"
         disabled={submitting}
       >
-        <span>Log in</span>
+        <span>{submitting ? 'Please wait...' : 'Log in'}</span>
         <span className="material-symbols-outlined text-lg">arrow_forward</span>
       </button>
     </form>

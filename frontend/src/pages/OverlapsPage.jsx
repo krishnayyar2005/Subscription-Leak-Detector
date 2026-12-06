@@ -1,5 +1,6 @@
 import OverlapCluster from '../components/overlaps/OverlapCluster.jsx';
 import OverlapsStats from '../components/overlaps/OverlapsStats.jsx';
+import DataStatus from '../components/ui/DataStatus.jsx';
 import { useDeleteSubscription } from '../hooks/useDeleteSubscription.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
@@ -9,7 +10,7 @@ import { buildOverlaps } from '../utils/overlaps.js';
 export default function OverlapsPage() {
   useDocumentTitle('ESSARA - Overlaps');
 
-  const { subs, analysis, loading, reload } = useSubscriptionData();
+  const { subs, analysis, loading, error, reload, retry } = useSubscriptionData();
   const { overlaps, totalLeak } = buildOverlaps(analysis, subs);
   const handleDelete = useDeleteSubscription(reload);
 
@@ -36,6 +37,8 @@ export default function OverlapsPage() {
             </div>
           </div>
 
+          <DataStatus loading={loading} error={error} onRetry={retry} />
+
           <OverlapsStats groupCount={overlaps.length} totalLeak={totalLeak} />
 
           {/* Redundancy Cluster Deck Header */}
@@ -61,11 +64,11 @@ export default function OverlapsPage() {
                     onDelete={handleDelete}
                   />
                 ))
-              ) : (
+              ) : !error ? (
                 <div className="p-4 text-center font-body text-on-surface-variant">
                   No overlaps yet.
                 </div>
-              ))}
+              ) : null)}
           </section>
         </div>
       </div>
