@@ -38,10 +38,10 @@ export default function CategoryTable({ categories, overlapCats, loading }) {
               categories.map((c) => (
                 <tr key={c.category} className="data-table-row">
                   <td className="py-4 px-4 font-medium">{c.category}</td>
-                  <td className="py-4 px-4 text-center font-mono">{c.count}</td>
-                  <td className="py-4 px-4 text-right font-mono">{formatMoney(c.monthly)}</td>
+                  <td className="py-4 px-4 text-center font-mono">{c.count ?? 0}</td>
+                  <td className="py-4 px-4 text-right font-mono">{formatMoney(c.monthly || 0)}</td>
                   <td className="py-4 px-4 text-right font-mono text-on-surface-variant">
-                    {formatMoney(c.annual)}
+                    {formatMoney(c.annual || 0)}
                   </td>
                   <td className="py-4 px-4 text-center">
                     {overlapCats.includes(c.category) ? (

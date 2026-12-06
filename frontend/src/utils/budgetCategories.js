@@ -28,10 +28,11 @@ export function getCategoryBreakdown(subs) {
   let monthlyTotal = 0;
 
   subs.forEach((sub) => {
+    const category = sub.category || 'Other';
     const norm = normalizeCost(sub.cost, sub.cycle);
     monthlyTotal += norm;
-    totalsByCategory[sub.category] = (totalsByCategory[sub.category] || 0) + norm;
-    countsByCategory[sub.category] = (countsByCategory[sub.category] || 0) + 1;
+    totalsByCategory[category] = (totalsByCategory[category] || 0) + norm;
+    countsByCategory[category] = (countsByCategory[category] || 0) + 1;
   });
 
   const categories = Object.keys(totalsByCategory)

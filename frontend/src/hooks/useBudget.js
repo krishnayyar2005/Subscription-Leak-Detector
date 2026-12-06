@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useAuth } from './useAuth.js';
 
 // Reads and persists the user's monthly budget cap (stored in USD under essara_budget_<userId>).
@@ -8,7 +8,7 @@ function readStoredBudget(userId) {
     const raw = localStorage.getItem('essara_budget_' + userId);
     if (!raw) return null;
     const parsed = parseFloat(raw);
-    return Number.isNaN(parsed) ? null : parsed;
+    return Number.isFinite(parsed) ? parsed : null;
   } catch {
     return null;
   }
@@ -18,16 +18,18 @@ export function useBudget() {
   const { user } = useAuth();
   const userId = user ? user.id : null;
 
-  const [budget, setBudget] = useState(() => readStoredBudget(userId));
+  // Store userId alongside the cached value so switching accounts reads the new user's budget without an effect.
+  const [budgetState, setBudgetState] = useState(() => ({
+    userId,
+    value: readStoredBudget(userId),
+  }));
 
-  // Sync if the logged-in user changes.
-  useEffect(() => {
-    setBudget(readStoredBudget(userId));
-  }, [userId]);
+  const budget =
+    budgetState.userId === userId ? budgetState.value : readStoredBudget(userId);
 
   const saveBudget = useCallback(
     (valueUsd) => {
-      setBudget(valueUsd);
+      setBudgetState({ userId, value: valueUsd });
       if (!userId) return;
       try {
         localStorage.setItem('essara_budget_' + userId, valueUsd.toString());

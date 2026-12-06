@@ -11,11 +11,11 @@ export const EMPTY_ANALYSIS = {
 export function mapSubscription(sub) {
   return {
     id: sub._id,
-    name: sub.name,
-    category: sub.category,
-    cost: sub.cost,
-    cycle: sub.cycle,
-    date: sub.renewalDate ? sub.renewalDate.slice(0, 10) : '',
+    name: sub.name || '',
+    category: sub.category || 'Other',
+    cost: sub.cost ?? 0,
+    cycle: sub.cycle || 'Monthly',
+    date: sub.renewalDate ? String(sub.renewalDate).slice(0, 10) : '',
     method: sub.paymentMethod || '',
     last4: sub.cardDigits || '',
   };

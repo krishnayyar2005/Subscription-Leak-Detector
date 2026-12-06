@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import AuthErrorBanner from '../components/auth/AuthErrorBanner.jsx';
 import LoginForm from '../components/auth/LoginForm.jsx';
@@ -21,19 +21,22 @@ export default function LoginPage() {
   // Tab state is driven by the URL hash (#signup vs default login) so Back/Forward and #signup links stay in sync.
   const isSignup = location.hash === '#signup';
 
+  const [prevIsSignup, setPrevIsSignup] = useState(isSignup);
   const [errorMessage, setErrorMessage] = useState('');
   const [fieldErrors, setFieldErrors] = useState(EMPTY_FIELD_ERRORS);
   const [submitting, setSubmitting] = useState(false);
 
-  const clearErrors = useCallback(() => {
+  const clearErrors = () => {
     setErrorMessage('');
     setFieldErrors(EMPTY_FIELD_ERRORS);
-  }, []);
+  };
 
-  // Clear the error banner and field highlights whenever the active tab changes.
-  useEffect(() => {
-    clearErrors();
-  }, [isSignup, clearErrors]);
+  // Clear errors immediately during render whenever the active tab changes (including Back/Forward).
+  if (prevIsSignup !== isSignup) {
+    setPrevIsSignup(isSignup);
+    setErrorMessage('');
+    setFieldErrors(EMPTY_FIELD_ERRORS);
+  }
 
   // If logged in (right after login or revisiting /login), show the redirect screen for 800ms before navigating to /dashboard.
   useEffect(() => {

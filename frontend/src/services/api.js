@@ -4,7 +4,7 @@ import { clearAuth, getToken } from '../utils/storage.js';
 export const API_URL =
   import.meta.env.VITE_API_URL || 'https://render-919w.onrender.com/api';
 
-// Registered by AuthContext (Step 8) so 401 responses trigger a clean SPA redirect instead of hard-coding navigation here.
+// Registered by AuthContext so 401 responses trigger a clean SPA redirect instead of hard-coding navigation here.
 let unauthorizedHandler = null;
 
 export function setUnauthorizedHandler(fn) {

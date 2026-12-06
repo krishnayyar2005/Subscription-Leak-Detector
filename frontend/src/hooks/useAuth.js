@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { AuthContext } from '../context/AuthContext.jsx';
+import { AuthContext } from '../context/contexts.js';
 
 // Convenience hook to access auth state and actions; guards against missing AuthProvider.
 export function useAuth() {

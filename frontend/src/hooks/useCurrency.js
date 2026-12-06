@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { CurrencyContext } from '../context/CurrencyContext.jsx';
+import { CurrencyContext } from '../context/contexts.js';
 
 // Convenience hook to access currency state and conversion helpers; guards against missing CurrencyProvider.
 export function useCurrency() {

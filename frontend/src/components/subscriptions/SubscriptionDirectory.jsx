@@ -15,7 +15,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, reload 
   let filtered = subs.filter((s) => filter === 'All' || s.category === filter);
   if (searchQuery) {
     const queryLower = searchQuery.toLowerCase();
-    filtered = filtered.filter((s) => s.name.toLowerCase().includes(queryLower));
+    filtered = filtered.filter((s) => (s.name || '').toLowerCase().includes(queryLower));
   }
 
   const handleDelete = useDeleteSubscription(reload);
@@ -71,7 +71,9 @@ export default function SubscriptionDirectory({ subs, analysis, loading, reload 
                 (filtered.length > 0 ? (
                   filtered.map((sub) => {
                     const isRedundant = Boolean(
-                      overlaps.find((o) => o.category === sub.category && o.items[0].id !== sub.id)
+                      overlaps.find(
+                        (o) => o.category === sub.category && o.items?.[0]?.id !== sub.id
+                      )
                     );
                     return (
                       <SubscriptionRow

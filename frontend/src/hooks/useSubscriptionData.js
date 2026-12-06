@@ -11,27 +11,35 @@ export function useSubscriptionData() {
   const [analysis, setAnalysis] = useState(EMPTY_ANALYSIS);
   const [loading, setLoading] = useState(true);
 
-  const loadData = useCallback(async (isCancelled = () => false) => {
-    setLoading(true);
+  useEffect(() => {
+    let cancelled = false;
+
+    async function init() {
+      const [nextSubs, nextAnalysis] = await Promise.all([
+        fetchSubscriptions(),
+        fetchAnalysis(),
+      ]);
+      if (cancelled) return;
+      setSubs(nextSubs);
+      setAnalysis(nextAnalysis);
+      setLoading(false);
+    }
+
+    init();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const reload = useCallback(async () => {
     const [nextSubs, nextAnalysis] = await Promise.all([
       fetchSubscriptions(),
       fetchAnalysis(),
     ]);
-    if (isCancelled()) return;
     setSubs(nextSubs);
     setAnalysis(nextAnalysis);
     setLoading(false);
   }, []);
-
-  useEffect(() => {
-    let cancelled = false;
-    loadData(() => cancelled);
-    return () => {
-      cancelled = true;
-    };
-  }, [loadData]);
-
-  const reload = useCallback(() => loadData(), [loadData]);
 
   return { subs, analysis, loading, reload };
 }

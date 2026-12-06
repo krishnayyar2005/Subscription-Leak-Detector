@@ -9,7 +9,7 @@ export function hasUppercase(password) {
 }
 
 export function hasSpecialChar(password) {
-  return /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+  return /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(password);
 }
 
 // Returns true only when all password complexity checks pass.

@@ -1,19 +1,20 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import CalendarGrid from '../components/calendar/CalendarGrid.jsx';
 import UpcomingRenewals from '../components/calendar/UpcomingRenewals.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 
+function getTodayZeroed() {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
 // Renewal Calendar page (replaces old_frontend/calendar/calendar.html & calendar/js/calendar.js).
 export default function CalendarPage() {
   useDocumentTitle('ESSARA - Renewal Calendar');
 
-  const today = useMemo(() => {
-    const d = new Date();
-    d.setHours(0, 0, 0, 0);
-    return d;
-  }, []);
-
+  const [today] = useState(getTodayZeroed);
   const [viewMonth, setViewMonth] = useState(() => today.getMonth());
   const [viewYear, setViewYear] = useState(() => today.getFullYear());
 

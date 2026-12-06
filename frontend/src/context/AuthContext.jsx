@@ -1,15 +1,16 @@
-import { createContext, useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { setUnauthorizedHandler } from '../services/api.js';
 import { loginUser, registerUser } from '../services/authService.js';
 import {
   clearAuth,
   getSession,
   getToken,
+  SESSION_KEY,
   setSession,
   setToken,
+  TOKEN_KEY,
 } from '../utils/storage.js';
-
-export const AuthContext = createContext(null);
+import { AuthContext } from './contexts.js';
 
 // Reads initial session state synchronously so there is no flash of logged-out state on reload.
 function loadInitialUser() {
@@ -34,15 +35,24 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(loadInitialUser);
 
   // Register a 401 handler so expired tokens clear React state immediately.
-  // Step 11's ProtectedRoute will then redirect to /login because `user` becomes null.
+  // ProtectedRoute will then redirect to /login because `user` becomes null.
   useEffect(() => {
     setUnauthorizedHandler(() => {
       clearAuth();
       setUser(null);
     });
 
+    // Sync auth state across browser tabs if the user logs out in another tab.
+    const handleStorageChange = (e) => {
+      if (e.key === TOKEN_KEY || e.key === SESSION_KEY || e.key === null) {
+        setUser(loadInitialUser());
+      }
+    };
+    window.addEventListener('storage', handleStorageChange);
+
     return () => {
       setUnauthorizedHandler(null);
+      window.removeEventListener('storage', handleStorageChange);
     };
   }, []);
 

@@ -1,6 +1,5 @@
-import { createContext, useEffect, useState } from 'react';
-
-export const ThemeContext = createContext(null);
+import { useEffect, useState } from 'react';
+import { ThemeContext } from './contexts.js';
 
 // Manages light/dark mode state, syncing the <html> "dark" class and localStorage ("essara_theme").
 export function ThemeProvider({ children }) {

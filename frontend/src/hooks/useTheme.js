@@ -1,5 +1,5 @@
 import { useContext } from 'react';
-import { ThemeContext } from '../context/ThemeContext.jsx';
+import { ThemeContext } from '../context/contexts.js';
 
 // Convenience hook to access theme state and toggleTheme; guards against missing ThemeProvider.
 export function useTheme() {

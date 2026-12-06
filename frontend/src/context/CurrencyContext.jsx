@@ -1,12 +1,11 @@
-import { createContext, useCallback, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import {
   CURRENCIES,
   CURRENCY_RATES,
   CURRENCY_SYMBOLS,
   formatMoney as formatMoneyUtil,
 } from '../utils/currency.js';
-
-export const CurrencyContext = createContext(null);
+import { CurrencyContext } from './contexts.js';
 
 const CURRENCY_STORAGE_KEY = 'essara_currency';
 

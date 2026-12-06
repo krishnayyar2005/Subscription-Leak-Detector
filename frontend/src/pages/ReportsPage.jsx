@@ -12,8 +12,8 @@ export default function ReportsPage() {
 
   const { subs, analysis, loading } = useSubscriptionData();
 
-  const monthlyTotal = analysis.summary?.monthlyTotal || 0;
-  const categories = analysis.byCategory || [];
+  const monthlyTotal = analysis?.summary?.monthlyTotal || 0;
+  const categories = Array.isArray(analysis?.byCategory) ? analysis.byCategory : [];
   const overlapCats = buildOverlaps(analysis, subs).overlaps.map((o) => o.category);
 
   return (

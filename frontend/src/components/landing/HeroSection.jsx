@@ -42,7 +42,7 @@ export default function HeroSection({ onWatchDemo }) {
               <span className="material-symbols-outlined font-bold">arrow_forward</span>
             </Link>
 
-            {/* wired to the demo modal in Step 6C */}
+            {/* Opens the interactive demo lightbox modal */}
             <button
               type="button"
               onClick={onWatchDemo}

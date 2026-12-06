@@ -18,7 +18,7 @@ export default function OverlapRow({ item, isKept, onDelete }) {
               !isKept ? 'text-error' : 'text-primary'
             }`}
           >
-            {item.name.charAt(0)}
+            {`${(item.name || '').charAt(0)}`}
           </div>
           <span className="font-body-sm text-body-sm font-semibold">{item.name}</span>
         </div>
