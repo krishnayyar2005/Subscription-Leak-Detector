@@ -1,15 +1,78 @@
+import AllocationSpectrum from '../components/reports/AllocationSpectrum.jsx';
+import CategoryTable from '../components/reports/CategoryTable.jsx';
+import ReportsHeader from '../components/reports/ReportsHeader.jsx';
+import ReportsMetrics from '../components/reports/ReportsMetrics.jsx';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
+import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
+import { buildOverlaps } from '../utils/overlaps.js';
 
-// Placeholder for the analytics & reports page (replaces old_frontend/reports/reports.html).
+// Category Spend Reports page (replaces old_frontend/reports/reports.html & js/script.js renderReports).
 export default function ReportsPage() {
   useDocumentTitle('ESSARA - Reports');
 
+  const { subs, analysis, loading } = useSubscriptionData();
+
+  const monthlyTotal = analysis.summary?.monthlyTotal || 0;
+  const categories = analysis.byCategory || [];
+  const overlapCats = buildOverlaps(analysis, subs).overlaps.map((o) => o.category);
+
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
-      <div className="p-margin-desktop">
-        <h1 className="font-headline-lg text-headline-lg text-on-surface">
-          ReportsPage (placeholder)
-        </h1>
+    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" id="view-reports">
+      <div className="flex flex-col w-full">
+        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin sm:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+          <ReportsHeader />
+
+          <ReportsMetrics monthlyTotal={monthlyTotal} />
+
+          {/* Spending Breakdown & Structural Visual Distribution */}
+          <div className="grid grid-cols-1 xl:grid-cols-12 gap-space-lg items-start">
+            <AllocationSpectrum />
+
+            <CategoryTable
+              categories={categories}
+              overlapCats={overlapCats}
+              loading={loading}
+            />
+
+            {/* Domain Overlap Insight & Redundancy Alert Banner (static placeholder as in the old page) */}
+            <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-lg border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+              <div className="flex items-center gap-space-md">
+                <div className="w-14 h-14 rounded-xl bg-tertiary-container border-2 border-on-surface flex items-center justify-center text-on-tertiary flex-shrink-0 shadow-[2px_2px_0px_#1a1a28]">
+                  <span className="material-symbols-outlined text-3xl">auto_fix_high</span>
+                </div>
+                <div>
+                  <div className="flex items-center gap-2">
+                    <h3 className="font-headline-sm text-headline-sm text-on-surface">
+                      AI &amp; Design Stack Overlap Identified
+                    </h3>
+                    <span className="px-2 py-0.5 bg-tertiary-container text-on-tertiary rounded-full font-label-sm text-label-sm border border-on-surface">
+                      High Impact
+                    </span>
+                  </div>
+                  <p className="font-body-md text-body-md text-on-surface-variant mt-1">
+                    Midjourney ($30/mo) and OpenAI DALL-E enterprise credits show a 94% prompt capability overlap. Consolidation yields{' '}
+                    <strong className="text-secondary font-bold">$360.00/yr</strong> in reclaimed capital.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-space-sm flex-shrink-0 w-full md:w-auto">
+                <button
+                  className="w-full md:w-auto px-space-lg py-2.5 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg shadow-sm transition-all border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]"
+                  type="button"
+                >
+                  Dismiss
+                </button>
+                <button
+                  className="w-full md:w-auto px-space-lg py-2.5 bg-tertiary-container text-on-tertiary font-label-lg text-label-lg rounded-lg transition-all flex items-center justify-center gap-1.5 border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28]"
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-lg">merge</span>
+                  <span>Consolidate Stack</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </main>
   );

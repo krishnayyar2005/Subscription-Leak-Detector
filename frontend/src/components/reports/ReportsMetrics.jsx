@@ -1,0 +1,94 @@
+import { useCurrency } from '../../hooks/useCurrency.js';
+
+// Totals & high-level metric tiles on the Reports page (copied 1:1 from old_frontend/reports/reports.html).
+export default function ReportsMetrics({ monthlyTotal }) {
+  const { formatMoney } = useCurrency();
+
+  return (
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+      {/* Monthly Total Card */}
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+        <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container rounded-full opacity-60 pointer-events-none"></div>
+        <div className="flex items-center justify-between">
+          <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-base text-primary">calendar_month</span>
+            Monthly Total
+          </span>
+          <span className="px-2 py-0.5 bg-surface-container-high rounded-full font-label-sm text-label-sm text-on-surface border border-on-surface">
+            30 Days
+          </span>
+        </div>
+        <div>
+          <div
+            className="font-tabular-stat text-tabular-stat text-on-surface tracking-tight group-hover:text-primary transition-colors"
+            id="reports-monthly-total"
+          >
+            {formatMoney(monthlyTotal)}
+          </div>
+          <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Direct card autopay &amp; corporate credit
+          </p>
+        </div>
+        <div className="h-1.5 w-full bg-surface-container rounded-full overflow-hidden border border-on-surface">
+          <div className="h-full bg-primary-container rounded-full" style={{ width: '100%' }}></div>
+        </div>
+      </div>
+
+      {/* Annualized Total Card */}
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+        <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container-high rounded-full opacity-60 pointer-events-none"></div>
+        <div className="flex items-center justify-between">
+          <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
+            <span className="material-symbols-outlined text-base text-secondary">trending_up</span>
+            Annual Total (Run-rate)
+          </span>
+          <span className="px-2 py-0.5 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm rounded-full border border-secondary">
+            Projected
+          </span>
+        </div>
+        <div>
+          <div
+            className="font-tabular-stat text-tabular-stat text-on-surface tracking-tight group-hover:text-secondary transition-colors"
+            id="reports-annual-total"
+          >
+            {formatMoney(monthlyTotal * 12)}
+          </div>
+          <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+            Estimated annual recurring SaaS footprint
+          </p>
+        </div>
+        <div className="h-1.5 w-full bg-surface-container rounded-full overflow-hidden border border-on-surface">
+          <div className="h-full bg-secondary rounded-full" style={{ width: '100%' }}></div>
+        </div>
+      </div>
+
+      {/* Comparative Quarter Variance with Playful Geometric Badge (static placeholder) */}
+      <div className="bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col justify-between gap-space-md relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+        <div className="flex items-center justify-between">
+          <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant">
+            Variance Analysis
+          </span>
+          <span className="font-label-sm text-label-sm text-on-surface-variant font-mono">
+            Q2 → Q3
+          </span>
+        </div>
+        <div className="flex flex-col gap-2">
+          {/* Playful geometric badge */}
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 bg-tertiary-container text-on-tertiary rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+            <span className="material-symbols-outlined text-base animate-pulse">north_east</span>
+            <span className="font-headline-sm text-headline-sm leading-none">
+              +12% vs prior quarter
+            </span>
+          </div>
+          <div className="font-body-md text-body-md text-on-surface-variant mt-1">
+            Driven by 2 new compute clusters in AWS and mid-tier design seats.
+          </div>
+        </div>
+        <div className="pt-2 flex items-center justify-between text-on-surface-variant font-label-sm text-label-sm">
+          <span>Target Cap: $1,650/mo</span>
+          <span className="text-tertiary font-bold">+$190.00 over target</span>
+        </div>
+      </div>
+    </div>
+  );
+}
