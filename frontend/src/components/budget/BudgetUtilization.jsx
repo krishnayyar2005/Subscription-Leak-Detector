@@ -69,7 +69,7 @@ export default function BudgetUtilization({ monthlyTotal, budget, categories, lo
         </div>
 
         {/* Scale Labels */}
-        <div className="flex items-center justify-between font-tabular-stat font-label-md text-label-md text-on-surface-variant px-1">
+        <div className="flex flex-wrap items-center justify-between gap-1 font-tabular-stat font-label-md text-label-md text-on-surface-variant px-1">
           <span className="flex items-center gap-1 font-bold text-on-surface">
             <span className="w-2 h-2 bg-on-surface rounded-full"></span>{' '}
             <span id="budget-utilization-min">{formatMoney(0)}</span> (Min)

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth.js';
 import { useCurrency } from '../../hooks/useCurrency.js';
 import { useTheme } from '../../hooks/useTheme.js';
@@ -24,6 +24,10 @@ const ACTIVE_TAB_CLASS =
   'px-space-md py-1.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface';
 const INACTIVE_TAB_CLASS =
   'px-space-md py-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all rounded';
+const MOBILE_ACTIVE_TAB_CLASS =
+  'w-full px-space-md py-2.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface';
+const MOBILE_INACTIVE_TAB_CLASS =
+  'w-full px-space-md py-2.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all rounded';
 
 const CURRENCY_LABELS = {
   USD: 'USD $',
@@ -38,9 +42,20 @@ export default function TopNav() {
   const { user, logout } = useAuth();
   const { currency, setCurrency } = useCurrency();
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [profileOpen, setProfileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(location.pathname);
   const profileContainerRef = useRef(null);
+
+  // Sync mobile drawer closed on route changes without calling setState inside an effect.
+  if (prevPathname !== location.pathname) {
+    setPrevPathname(location.pathname);
+    if (menuOpen) {
+      setMenuOpen(false);
+    }
+  }
 
   // Close the profile dropdown whenever the user clicks outside of it.
   useEffect(() => {
@@ -53,6 +68,17 @@ export default function TopNav() {
     return () => document.removeEventListener('click', handleDocumentClick);
   }, []);
 
+  // Collapse the mobile navigation drawer when viewport grows to desktop (xl: >= 1280px).
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1280) {
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const handleLogout = (e) => {
     e.preventDefault();
     logout();
@@ -61,20 +87,20 @@ export default function TopNav() {
 
   return (
     <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b-2 border-on-surface shadow-[0_4px_0_0_#1a1a28]">
-      <div className="h-20 w-full px-margin-desktop flex items-center justify-between gap-space-md">
-        <div className="flex items-center gap-space-lg">
+      <div className="h-20 w-full px-margin-mobile sm:px-gutter md:px-margin-desktop flex items-center justify-between gap-space-sm sm:gap-space-md">
+        <div className="flex items-center gap-space-sm sm:gap-space-lg min-w-0">
           <Link className="flex items-center gap-space-sm group" to="/dashboard">
             <img
               alt="ESSARA Logo"
               className="h-8 w-auto object-contain"
               src={LOGO_URL}
             />
-            <span className="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors">
+            <span className="hidden sm:inline font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface group-hover:text-primary transition-colors">
               ESSARA
             </span>
           </Link>
 
-          <nav className="flex items-center gap-space-xs p-1 bg-surface-container-low border-2 border-on-surface rounded-lg">
+          <nav className="hidden xl:flex items-center gap-space-xs p-1 bg-surface-container-low border-2 border-on-surface rounded-lg">
             {NAV_TABS.map((tab) => (
               <NavLink
                 key={tab.to}
@@ -90,13 +116,13 @@ export default function TopNav() {
           </nav>
         </div>
 
-        <div className="flex items-center gap-space-md">
+        <div className="flex items-center gap-space-sm sm:gap-space-md shrink-0">
           <div className="relative">
             <select
               aria-label="Currency Selector"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="appearance-none bg-surface-container-low border-2 border-on-surface rounded-lg px-space-md py-1.5 font-label-md text-label-md text-on-surface pr-8 shadow-[2px_2px_0px_#1a1a28] focus:outline-none cursor-pointer"
+              className="appearance-none bg-surface-container-low border-2 border-on-surface rounded-lg px-space-sm sm:px-space-md py-1.5 font-label-md text-label-md text-on-surface pr-7 sm:pr-8 shadow-[2px_2px_0px_#1a1a28] focus:outline-none cursor-pointer"
             >
               {CURRENCIES.map((code) => (
                 <option key={code} value={code}>
@@ -143,7 +169,7 @@ export default function TopNav() {
             </button>
 
             <div
-              className={`absolute right-0 mt-2 w-64 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md transition-opacity z-50 ${
+              className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md transition-opacity z-50 ${
                 profileOpen
                   ? 'opacity-100 pointer-events-auto'
                   : 'opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto'
@@ -182,15 +208,41 @@ export default function TopNav() {
             </div>
           </div>
 
-          {/* Mobile menu button has no click handler because the old dashboard header attached none */}
           <button
-            aria-label="Open Mobile Navigation"
-            className="xl:hidden p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28]"
+            aria-expanded={menuOpen}
+            aria-label={menuOpen ? 'Close Mobile Navigation' : 'Open Mobile Navigation'}
+            className="xl:hidden p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28] cursor-pointer"
             type="button"
+            onClick={() => setMenuOpen((prev) => !prev)}
           >
-            <span className="material-symbols-outlined text-on-surface">menu</span>
+            <span className="material-symbols-outlined text-on-surface">
+              {menuOpen ? 'close' : 'menu'}
+            </span>
           </button>
         </div>
+      </div>
+
+      {/* Mobile Navigation Drawer (< xl) */}
+      <div
+        className={`${
+          menuOpen ? 'flex' : 'hidden'
+        } xl:hidden fixed top-20 left-0 w-full bg-surface-container-lowest border-b-2 border-on-surface p-space-md flex-col gap-space-xs shadow-[0_6px_0_0_#1a1a28] z-40`}
+      >
+        <nav aria-label="Mobile Navigation" className="flex flex-col gap-space-xs">
+          {NAV_TABS.map((tab) => (
+            <NavLink
+              key={tab.to}
+              to={tab.to}
+              end
+              onClick={() => setMenuOpen(false)}
+              className={({ isActive }) =>
+                isActive ? MOBILE_ACTIVE_TAB_CLASS : MOBILE_INACTIVE_TAB_CLASS
+              }
+            >
+              {tab.label}
+            </NavLink>
+          ))}
+        </nav>
       </div>
     </header>
   );

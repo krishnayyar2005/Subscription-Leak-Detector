@@ -75,7 +75,7 @@ export default function HeroSection({ onWatchDemo }) {
         {/* Right Column: Tactile Hero Interactive Visualizer & Overlap Radar */}
         <div className="lg:col-span-5 relative">
           {/* Floating Accent 1: Savings Flag */}
-          <div className="absolute -top-6 -left-6 z-20 bg-secondary-container text-on-secondary-fixed px-4 py-2 border-2 border-on-surface rounded-md shadow-[4px_4px_0px_#1a1a28] -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
+          <div className="absolute -top-6 -left-2 sm:-left-6 z-20 bg-secondary-container text-on-secondary-fixed px-4 py-2 border-2 border-on-surface rounded-md shadow-[4px_4px_0px_#1a1a28] -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
             <div className="font-label-sm text-label-sm uppercase tracking-wider font-bold">
               Monthly Waste Removed
             </div>
@@ -85,7 +85,7 @@ export default function HeroSection({ onWatchDemo }) {
           </div>
 
           {/* Floating Accent 2: Urgent Redundancy Badge */}
-          <div className="absolute -bottom-6 -right-4 z-20 bg-tertiary text-on-tertiary px-4 py-2.5 border-2 border-on-surface rounded-md shadow-[5px_5px_0px_#1a1a28] rotate-2 hover:rotate-0 transition-transform">
+          <div className="absolute -bottom-6 -right-2 sm:-right-4 z-20 bg-tertiary text-on-tertiary px-4 py-2.5 border-2 border-on-surface rounded-md shadow-[5px_5px_0px_#1a1a28] rotate-2 hover:rotate-0 transition-transform">
             <div className="flex items-center gap-1.5 font-label-sm text-label-sm uppercase font-bold">
               <span className="material-symbols-outlined text-sm">warning</span>
               <span>Duplicate AI Tools Detected!</span>

@@ -95,73 +95,83 @@ export default function CalendarGrid({
 
       {/* Calendar Viewport */}
       <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] overflow-hidden flex flex-col">
-        {/* Days of Week Header */}
-        <div className="grid grid-cols-7 border-b-2 border-on-surface bg-surface-container-high text-center">
-          {WEEKDAYS.map((day, idx) => (
-            <div
-              key={day}
-              className={`py-2.5 font-label-lg text-label-lg text-on-surface ${
-                idx < WEEKDAYS.length - 1 ? 'border-r-2 border-on-surface ' : ''
-              }uppercase tracking-wider`}
-            >
-              {day}
+        <div className="w-full overflow-x-auto">
+          <div className="min-w-[540px] md:min-w-0">
+            {/* Days of Week Header */}
+            <div className="grid grid-cols-7 border-b-2 border-on-surface bg-surface-container-high text-center">
+              {WEEKDAYS.map((day, idx) => (
+                <div
+                  key={day}
+                  className={`py-2.5 font-label-lg text-label-lg text-on-surface ${
+                    idx < WEEKDAYS.length - 1 ? 'border-r-2 border-on-surface ' : ''
+                  }uppercase tracking-wider`}
+                >
+                  {day}
+                </div>
+              ))}
             </div>
-          ))}
-        </div>
 
-        {/* 7x5 / 7x6 Calendar Matrix */}
-        <div className="grid grid-cols-7 auto-rows-fr bg-on-surface gap-[2px]" id="calendar-grid">
-          {!loading && (
-            <>
-              {leadingDays.map((dayNum) => (
-                <div key={`prev-${dayNum}`} className="calendar-cell calendar-cell--empty">
-                  <span className="calendar-date-number">{dayNum}</span>
-                </div>
-              ))}
+            {/* 7x5 / 7x6 Calendar Matrix */}
+            <div className="grid grid-cols-7 auto-rows-fr bg-on-surface gap-[2px]" id="calendar-grid">
+              {!loading && (
+                <>
+                  {leadingDays.map((dayNum) => (
+                    <div
+                      key={`prev-${dayNum}`}
+                      className="calendar-cell calendar-cell--empty min-w-0"
+                    >
+                      <span className="calendar-date-number">{dayNum}</span>
+                    </div>
+                  ))}
 
-              {Array.from({ length: daysInMonth }, (_, idx) => {
-                const day = idx + 1;
-                const isToday =
-                  day === today.getDate() &&
-                  viewMonth === today.getMonth() &&
-                  viewYear === today.getFullYear();
-                const cellClass = isToday
-                  ? 'calendar-cell calendar-cell--today'
-                  : 'calendar-cell';
-                const dateLabel = isToday ? `${day} (Today)` : day;
-                const daySubs = renewalsByDay[day] || [];
+                  {Array.from({ length: daysInMonth }, (_, idx) => {
+                    const day = idx + 1;
+                    const isToday =
+                      day === today.getDate() &&
+                      viewMonth === today.getMonth() &&
+                      viewYear === today.getFullYear();
+                    const cellClass = isToday
+                      ? 'calendar-cell calendar-cell--today min-w-0'
+                      : 'calendar-cell min-w-0';
+                    const dateLabel = isToday ? `${day} (Today)` : day;
+                    const daySubs = renewalsByDay[day] || [];
 
-                return (
-                  <div key={`day-${day}`} className={cellClass}>
-                    <span className="calendar-date-number">{dateLabel}</span>
-                    {daySubs.map((sub, subIdx) => {
-                      const absDiffDays = Math.floor(
-                        (new Date(viewYear, viewMonth, day) - today) / 86400000
-                      );
-                      const urg = getUrgencyClass(absDiffDays);
-                      return (
-                        <div
-                          key={`${sub.id}-${subIdx}`}
-                          className={`calendar-tag calendar-tag--${urg}`}
-                        >
-                          {urg === 'overdue' && (
-                            <span className="material-symbols-outlined">warning</span>
-                          )}
-                          <span>{sub.name}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                );
-              })}
+                    return (
+                      <div key={`day-${day}`} className={cellClass}>
+                        <span className="calendar-date-number">{dateLabel}</span>
+                        {daySubs.map((sub, subIdx) => {
+                          const absDiffDays = Math.floor(
+                            (new Date(viewYear, viewMonth, day) - today) / 86400000
+                          );
+                          const urg = getUrgencyClass(absDiffDays);
+                          return (
+                            <div
+                              key={`${sub.id}-${subIdx}`}
+                              className={`calendar-tag calendar-tag--${urg} min-w-0`}
+                            >
+                              {urg === 'overdue' && (
+                                <span className="material-symbols-outlined shrink-0">warning</span>
+                              )}
+                              <span className="truncate">{sub.name}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
 
-              {trailingDays.map((dayNum) => (
-                <div key={`next-${dayNum}`} className="calendar-cell calendar-cell--empty">
-                  <span className="calendar-date-number">{dayNum}</span>
-                </div>
-              ))}
-            </>
-          )}
+                  {trailingDays.map((dayNum) => (
+                    <div
+                      key={`next-${dayNum}`}
+                      className="calendar-cell calendar-cell--empty min-w-0"
+                    >
+                      <span className="calendar-date-number">{dayNum}</span>
+                    </div>
+                  ))}
+                </>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </>

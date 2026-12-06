@@ -36,27 +36,27 @@ export default function AllocationSpectrum() {
       </div>
 
       {/* Solid multi-segment bar */}
-      <div className="w-full h-8 bg-surface-container rounded-lg p-1 flex gap-1 border-2 border-on-surface">
+      <div className="w-full h-8 bg-surface-container rounded-lg p-1 flex gap-1 border-2 border-on-surface overflow-hidden">
         <div
-          className="h-full bg-primary-container rounded flex items-center justify-center text-on-primary font-label-sm text-label-sm"
+          className="h-full bg-primary-container rounded flex items-center justify-center text-on-primary font-label-sm text-label-sm overflow-hidden px-0.5"
           style={{ width: '60.87%' }}
           title="Infrastructure & Cloud: 60.9%"
         >
-          60.9%
+          <span className="truncate">60.9%</span>
         </div>
         <div
-          className="h-full bg-secondary rounded flex items-center justify-center text-on-secondary font-label-sm text-label-sm"
+          className="h-full bg-secondary rounded flex items-center justify-center text-on-secondary font-label-sm text-label-sm overflow-hidden px-0.5"
           style={{ width: '23.48%' }}
           title="Dev Tools: 23.5%"
         >
-          23.5%
+          <span className="truncate">23.5%</span>
         </div>
         <div
-          className="h-full bg-surface-tint rounded flex items-center justify-center text-on-primary font-label-sm text-label-sm"
+          className="h-full bg-surface-tint rounded flex items-center justify-center text-on-primary font-label-sm text-label-sm overflow-hidden px-0.5"
           style={{ width: '9.24%' }}
           title="AI & Design: 9.2%"
         >
-          9.2%
+          <span className="truncate">9.2%</span>
         </div>
         <div
           className="h-full bg-surface-dim rounded"

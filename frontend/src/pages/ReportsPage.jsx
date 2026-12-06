@@ -44,7 +44,7 @@ export default function ReportsPage() {
                   <span className="material-symbols-outlined text-3xl">auto_fix_high</span>
                 </div>
                 <div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-headline-sm text-headline-sm text-on-surface">
                       AI &amp; Design Stack Overlap Identified
                     </h3>
@@ -58,7 +58,7 @@ export default function ReportsPage() {
                   </p>
                 </div>
               </div>
-              <div className="flex items-center gap-space-sm flex-shrink-0 w-full md:w-auto">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-sm flex-shrink-0 w-full md:w-auto">
                 <button
                   className="w-full md:w-auto px-space-lg py-2.5 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg shadow-sm transition-all border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]"
                   type="button"

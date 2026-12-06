@@ -24,7 +24,7 @@ export default function DemoModal({ isOpen, onClose }) {
           </button>
         </div>
 
-        <div className="bg-surface-container-high border-2 border-on-surface rounded-lg p-6 flex flex-col items-center justify-center gap-4 text-center aspect-video">
+        <div className="bg-surface-container-high border-2 border-on-surface rounded-lg p-6 flex flex-col items-center justify-center gap-4 text-center min-h-[13rem] sm:aspect-video">
           <span className="material-symbols-outlined text-6xl text-primary animate-bounce">
             tune
           </span>
@@ -41,7 +41,7 @@ export default function DemoModal({ isOpen, onClose }) {
           </div>
         </div>
 
-        <div className="flex justify-end gap-3">
+        <div className="flex flex-wrap justify-end gap-3">
           <button
             type="button"
             onClick={onClose}

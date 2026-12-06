@@ -106,7 +106,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
         ref={popoverRef}
         className={`${
           popoverOpen ? 'flex' : 'hidden'
-        } absolute top-full right-0 mt-2 z-50 w-72 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md flex-col gap-space-sm`}
+        } absolute top-full right-0 mt-2 z-50 w-72 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md flex-col gap-space-sm`}
         id="budget-popover"
       >
         <div className="flex items-center justify-between border-b border-outline-variant pb-2">
