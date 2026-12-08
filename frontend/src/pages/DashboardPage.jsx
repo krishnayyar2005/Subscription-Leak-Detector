@@ -47,7 +47,7 @@ export default function DashboardPage() {
             <UpcomingCard subs={subs} loading={loading} error={error} />
           </div>
 
-          <LeakTideCard monthlyTotal={monthlyTotal} totalLeak={totalLeak} />
+          <LeakTideCard monthlyTotal={monthlyTotal} totalLeak={totalLeak} budget={budget} />
         </div>
       </div>
     </main>

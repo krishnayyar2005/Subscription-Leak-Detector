@@ -4,15 +4,41 @@ import { useCurrency } from '../../hooks/useCurrency.js';
 // 1 = original speed of the old app, which felt too fast; 0.5 gives roughly 7-10 seconds per wave cycle; lower = slower, higher = faster.
 const WAVE_SPEED_SCALE = 0.5;
 
+// Tide level & swell bounds driven by budget utilization (or leak % when no budget is set).
+const LOW_MIN = 0.08;           // tide level (fraction of the card height) when nothing is spent: low tide
+const LOW_MAX = 0.30;           // level when spend equals the budget: just below the dashed ceiling line
+const OVERFLOW_SPAN = 0.5;      // 50% over budget (ratio 1.5) = completely overflowing
+const OVERFLOW_MAX_LEVEL = 1.3; // above 1.0 the water covers the whole card, even the wave troughs
+const LEAK_CEILING_PCT = 15;    // used only when no budget is set: 15% leak = the ceiling line
+
+// Computes normalized water level and wave amplitude multiplier from spend, budget, and leak %.
+function computeTide(monthlyTotal, budget, leakPct) {
+  const rawRatio = budget > 0 ? monthlyTotal / budget : leakPct / LEAK_CEILING_PCT;
+  const ratio = Number.isFinite(rawRatio) && rawRatio > 0 ? rawRatio : 0;
+
+  const level =
+    ratio <= 1
+      ? LOW_MIN + (LOW_MAX - LOW_MIN) * ratio
+      : LOW_MAX + (OVERFLOW_MAX_LEVEL - LOW_MAX) * Math.min((ratio - 1) / OVERFLOW_SPAN, 1);
+
+  const normalized = Math.min(
+    Math.max((level - LOW_MIN) / (OVERFLOW_MAX_LEVEL - LOW_MIN), 0),
+    1
+  );
+  const swell = 0.7 + 0.65 * normalized;
+
+  return { level, swell };
+}
+
 // Builds a closed SVG path string for a composite dual-sine wave at elapsed time t (seconds).
-function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight) {
+function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight, amplitudeScale = 1) {
   let d = '';
   const step = 20;
   for (let x = 0; x <= w; x += step) {
     const y =
       baseHeight +
-      Math.sin((x / w) * Math.PI * baseAmps[0] - t * speed + phase) * 25 +
-      Math.sin((x / w) * Math.PI * baseAmps[1] - t * speed * 0.7) * 12;
+      Math.sin((x / w) * Math.PI * baseAmps[0] - t * speed + phase) * 25 * amplitudeScale +
+      Math.sin((x / w) * Math.PI * baseAmps[1] - t * speed * 0.7) * 12 * amplitudeScale;
     if (x === 0) d += `M0,${y} `;
     else d += `L${x},${y} `;
   }
@@ -21,13 +47,21 @@ function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight) {
 }
 
 // Full-width Leak Tide ratio card with dual SVG wave graphic (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
-export default function LeakTideCard({ monthlyTotal, totalLeak }) {
+export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
   const { formatMoney } = useCurrency();
   const waveContainerRef = useRef(null);
   const redPathRef = useRef(null);
   const greenPathRef = useRef(null);
 
   const leakPct = monthlyTotal > 0 ? Math.round((totalLeak / monthlyTotal) * 100) : 0;
+  const { level, swell } = computeTide(monthlyTotal, budget, leakPct);
+
+  const targetSwellRef = useRef(swell);
+  const currentSwellRef = useRef(swell);
+
+  useEffect(() => {
+    targetSwellRef.current = swell;
+  }, [swell]);
 
   useEffect(() => {
     // Respect reduced motion preference by keeping the static initial SVG paths.
@@ -45,14 +79,27 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
       }
       const t = (now - startTime) / 1000;
 
+      // Smoothly ease wave amplitude toward the current budget-driven target swell.
+      currentSwellRef.current += (targetSwellRef.current - currentSwellRef.current) * 0.04;
+      const amplitudeScale = currentSwellRef.current;
+
       if (redPathRef.current && greenPathRef.current) {
         redPathRef.current.setAttribute(
           'd',
-          createWavePath(t, 1200, 120, [4, 6], 1.2 * WAVE_SPEED_SCALE, 0, 45)
+          createWavePath(t, 1200, 120, [4, 6], 1.2 * WAVE_SPEED_SCALE, 0, 45, amplitudeScale)
         );
         greenPathRef.current.setAttribute(
           'd',
-          createWavePath(t, 1200, 120, [5, 7], 1.8 * WAVE_SPEED_SCALE, Math.PI, 60)
+          createWavePath(
+            t,
+            1200,
+            120,
+            [5, 7],
+            1.8 * WAVE_SPEED_SCALE,
+            Math.PI,
+            60,
+            amplitudeScale
+          )
         );
       }
 
@@ -152,8 +199,12 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
 
         <svg
           id="leak-tide-wave-red"
-          className="w-[200%] sm:w-[150%] absolute bottom-0 left-0 h-40 opacity-70 text-tertiary-container fill-current translate-x-[-20%]"
+          className="w-[200%] sm:w-[150%] absolute left-0 h-40 opacity-70 text-tertiary-container fill-current translate-x-[-20%] motion-reduce:transition-none"
           preserveAspectRatio="none"
+          style={{
+            bottom: `calc(${level * 100}% - 100px)`,
+            transition: 'bottom 0.8s ease-out',
+          }}
           viewBox="0 0 1200 120"
         >
           <path
@@ -165,7 +216,7 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
         <div
           id="leak-tide-fill"
           style={{
-            height: `${leakPct}%`,
+            height: '100%',
             width: '100%',
             position: 'absolute',
             bottom: 0,
@@ -174,8 +225,12 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
         >
           <svg
             id="leak-tide-wave-green"
-            className="w-[200%] sm:w-[150%] absolute bottom-0 left-0 h-32 text-secondary-container fill-current mix-blend-multiply opacity-90"
+            className="w-[200%] sm:w-[150%] absolute left-0 h-32 text-secondary-container fill-current mix-blend-multiply opacity-90 motion-reduce:transition-none"
             preserveAspectRatio="none"
+            style={{
+              bottom: `calc(${level * 100}% - 64px)`,
+              transition: 'bottom 0.8s ease-out',
+            }}
             viewBox="0 0 1200 120"
           >
             <path
