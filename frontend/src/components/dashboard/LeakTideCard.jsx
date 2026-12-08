@@ -144,10 +144,10 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
   }, []);
 
   return (
-    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] overflow-hidden flex flex-col">
+    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_var(--shadow-color)] overflow-hidden flex flex-col">
       <div className="p-space-lg border-b-2 border-on-surface flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-low">
         <div className="flex items-center gap-space-md">
-          <div className="p-2.5 bg-primary-container text-on-primary border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28]">
+          <div className="p-2.5 bg-primary-container text-on-primary border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)]">
             <span className="material-symbols-outlined text-2xl leading-none">water</span>
           </div>
           <div>
@@ -183,10 +183,10 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
       >
         <div className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none z-20">
           <div className="flex justify-between items-center text-label-sm font-label-sm text-on-surface font-bold tracking-wider">
-            <span className="bg-surface-container-lowest px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_#1a1a28]">
+            <span className="bg-surface-container-lowest px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_var(--shadow-color)]">
               OPTIMAL ZONE (&lt;10%)
             </span>
-            <span className="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_#1a1a28]">
+            <span className="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_var(--shadow-color)]">
               CURRENT TIDE: 24.5%
             </span>
           </div>
@@ -258,7 +258,7 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
         </div>
         <div className="flex items-center gap-space-sm w-full sm:w-auto">
           <button
-            className="w-full sm:w-auto px-4 py-2 bg-secondary text-on-secondary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5"
+            className="w-full sm:w-auto px-4 py-2 bg-secondary text-on-secondary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5"
             type="button"
           >
             <span className="material-symbols-outlined text-base">bolt</span>

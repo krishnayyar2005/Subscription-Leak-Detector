@@ -22,7 +22,7 @@ export default function UpcomingCard({ subs, loading, error }) {
   const upcoming = getUpcomingRenewals(subs);
 
   return (
-    <div className="lg:col-span-4 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] flex flex-col overflow-hidden">
+    <div className="lg:col-span-4 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
       <div className="p-space-lg border-b-2 border-on-surface bg-surface-container-low flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-on-surface text-xl">event_upcoming</span>

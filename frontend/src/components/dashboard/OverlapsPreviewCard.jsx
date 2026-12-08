@@ -8,10 +8,10 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
   const visibleOverlaps = overlaps.slice(0, 3);
 
   return (
-    <div className="lg:col-span-8 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] flex flex-col overflow-hidden">
+    <div className="lg:col-span-8 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
       <div className="p-space-lg border-b-2 border-on-surface bg-surface-container-low flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-space-sm">
-          <div className="p-2 bg-tertiary-container text-on-error border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28]">
+          <div className="p-2 bg-tertiary-container text-on-error border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)]">
             <span className="material-symbols-outlined text-lg leading-none">call_split</span>
           </div>
           <div>
@@ -24,7 +24,7 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
           </div>
         </div>
         <Link
-          className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container border-2 border-on-surface rounded-lg font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] transition-all"
+          className="inline-flex items-center gap-1 px-3 py-1.5 bg-surface-container-lowest hover:bg-surface-container border-2 border-on-surface rounded-lg font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all"
           to="/overlaps"
         >
           <span>View All</span>
@@ -42,7 +42,7 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
             visibleOverlaps.map((o) => (
             <div
               key={o.category}
-              className="border-2 border-on-surface rounded-xl p-space-md bg-surface-container-lowest flex flex-col gap-space-md shadow-[2px_2px_0px_#1a1a28]"
+              className="border-2 border-on-surface rounded-xl p-space-md bg-surface-container-lowest flex flex-col gap-space-md shadow-[2px_2px_0px_var(--shadow-color)]"
             >
               <div className="flex items-center justify-between border-b border-outline-variant pb-space-xs">
                 <span className="font-label-lg text-label-lg uppercase tracking-wide text-on-surface flex items-center gap-2">
@@ -83,7 +83,7 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
                       </span>
                     ) : (
                       <button
-                        className="px-3 py-1 bg-tertiary-container text-on-error font-label-sm text-label-sm font-bold rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#1a1a28] transition-all whitespace-nowrap"
+                        className="px-3 py-1 bg-tertiary-container text-on-error font-label-sm text-label-sm font-bold rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] transition-all whitespace-nowrap"
                         type="button"
                       >
                         Mark Redundant

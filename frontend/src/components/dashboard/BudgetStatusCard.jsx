@@ -75,7 +75,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
     <div
       ref={cardRef}
       onClick={handleCardClick}
-      className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] flex flex-col justify-between relative overflow-visible"
+      className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between relative overflow-visible"
       id="budget-status-card"
     >
       <div className="p-space-md border-b-2 border-on-surface flex items-center justify-between bg-surface-container-low">
@@ -115,7 +115,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
         ref={popoverRef}
         className={`${
           popoverOpen ? 'flex' : 'hidden'
-        } absolute top-full right-0 mt-2 z-50 w-72 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md flex-col gap-space-sm`}
+        } absolute top-full right-0 mt-2 z-50 w-72 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_var(--shadow-color)] p-space-md flex-col gap-space-sm`}
         id="budget-popover"
       >
         <div className="flex items-center justify-between border-b border-outline-variant pb-2">
@@ -150,7 +150,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
               {symbol}
             </span>
             <input
-              className="w-full pl-7 pr-3 py-1.5 bg-surface-container-low border-2 border-on-surface rounded-lg font-tabular-stat text-label-lg focus:outline-none focus:border-primary shadow-[2px_2px_0px_#1a1a28]"
+              className="w-full pl-7 pr-3 py-1.5 bg-surface-container-low border-2 border-on-surface rounded-lg font-tabular-stat text-label-lg focus:outline-none focus:border-primary shadow-[2px_2px_0px_var(--shadow-color)]"
               id="budget-popover-input"
               type="number"
               value={inputValue}
@@ -162,7 +162,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
           </span>
         </div>
         <button
-          className="w-full mt-1 py-1.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all text-center"
+          className="w-full mt-1 py-1.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all text-center"
           disabled={saving}
           id="budget-popover-save"
           type="button"

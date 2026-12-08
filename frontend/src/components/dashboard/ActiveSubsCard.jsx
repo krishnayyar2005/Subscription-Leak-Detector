@@ -1,7 +1,7 @@
 // Active Subscriptions stat card (copied 1:1 from old_frontend/dashboard/dashboard.html).
 export default function ActiveSubsCard({ count }) {
   return (
-    <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] flex flex-col justify-between overflow-hidden">
+    <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between overflow-hidden">
       <div className="p-space-md border-b-2 border-on-surface flex items-center justify-between bg-surface-container-low">
         <span className="font-label-md text-label-md uppercase tracking-wider text-on-surface-variant font-bold">
           Active Subs
