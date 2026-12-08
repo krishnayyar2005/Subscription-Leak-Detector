@@ -130,7 +130,7 @@ export default function AddSubscriptionForm({ onAdded }) {
   };
 
   return (
-    <section className="lg:col-span-5 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] p-space-lg flex flex-col gap-space-md">
+    <section className="lg:col-span-5 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] p-space-lg flex flex-col gap-space-md">
       <div className="flex items-center justify-between border-b-2 border-on-surface pb-space-sm">
         <div className="flex items-center gap-space-xs">
           <span className="material-symbols-outlined text-primary font-bold">add_card</span>
@@ -347,7 +347,7 @@ export default function AddSubscriptionForm({ onAdded }) {
 
         <div className="pt-space-xs">
           <button
-            className="w-full flex items-center justify-center gap-space-sm bg-primary text-on-primary py-3 px-space-lg font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-space-sm bg-primary text-on-primary py-3 px-space-lg font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
             type="submit"
             disabled={submitting}
           >

@@ -18,7 +18,7 @@ export default function SubscriptionsPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-lg">
             <div className="flex flex-col gap-space-xs">
               <div className="flex items-center gap-space-sm">
-                <span className="px-space-sm py-0.5 bg-primary text-on-primary font-label-sm text-label-sm uppercase rounded border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+                <span className="px-space-sm py-0.5 bg-primary text-on-primary font-label-sm text-label-sm uppercase rounded border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
                   LEDGER v4.2
                 </span>
                 <span className="flex items-center gap-1 font-label-md text-label-md text-secondary font-bold">

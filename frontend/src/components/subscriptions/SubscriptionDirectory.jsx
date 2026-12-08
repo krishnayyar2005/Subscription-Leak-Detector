@@ -22,7 +22,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, error, 
 
   return (
     <section className="lg:col-span-7 flex flex-col gap-space-lg">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_#1a1a28]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="relative flex-1">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">
             search
@@ -44,7 +44,7 @@ export default function SubscriptionDirectory({ subs, analysis, loading, error, 
         />
       </div>
 
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] overflow-hidden">
+      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left data-table">
             <thead>
