@@ -15,14 +15,14 @@ export default function OverlapsPage() {
   const handleDelete = useDeleteSubscription(reload);
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
+    <main className="w-full pt-20 pb-space-xl bg-surface min-h-screen">
       <div className="flex flex-col w-full">
         {/* Interactive Audit & Resolution Bar */}
-        <div className="w-full max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop py-space-lg flex flex-col gap-space-lg">
+        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
           {/* Header Context */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
-            <div className="space-y-space-xs">
-              <div className="inline-flex items-center gap-space-xs px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-lg">
+            <div className="flex flex-col gap-space-xs">
+              <div className="inline-flex items-center gap-space-xs self-start px-space-sm py-0.5 rounded-full bg-surface-container-high text-on-surface border border-on-surface">
                 <span className="material-symbols-outlined text-base text-primary">rule_folder</span>
                 <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant">
                   Redundancy Engine v3.4
