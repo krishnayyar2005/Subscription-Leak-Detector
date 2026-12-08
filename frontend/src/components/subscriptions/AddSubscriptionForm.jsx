@@ -130,8 +130,8 @@ export default function AddSubscriptionForm({ onAdded }) {
   };
 
   return (
-    <section className="lg:col-span-5 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] p-space-lg flex flex-col gap-space-md">
-      <div className="flex items-center justify-between border-b-2 border-on-surface pb-space-sm">
+    <section className="h-full lg:col-span-5 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] p-space-md flex flex-col gap-space-sm">
+      <div className="flex items-center justify-between border-b-2 border-on-surface pb-space-xs">
         <div className="flex items-center gap-space-xs">
           <span className="material-symbols-outlined text-primary font-bold">add_card</span>
           <h2 className="font-headline-sm text-headline-sm text-on-surface tracking-tight">
@@ -147,10 +147,10 @@ export default function AddSubscriptionForm({ onAdded }) {
         <div
           id="form-message"
           style={{
-            marginBottom: '16px',
+            marginBottom: '8px',
             fontSize: '14px',
             fontWeight: '500',
-            padding: '12px',
+            padding: '10px 12px',
             borderRadius: 'var(--radius-default, 4px)',
             backgroundColor:
               formMessage.type === 'error'
@@ -166,58 +166,60 @@ export default function AddSubscriptionForm({ onAdded }) {
         </div>
       )}
 
-      <form className="flex flex-col gap-space-md" id="subscription-form" onSubmit={handleSubmit}>
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="font-label-md text-label-md text-on-surface uppercase font-bold flex items-center justify-between"
-            htmlFor="sub-name"
-          >
-            <span>Subscription Name</span>
-            <span className="text-error text-body-sm font-normal">*required</span>
-          </label>
-          <div className="relative">
-            <input
-              className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
-              id="sub-name"
-              placeholder="e.g. Datadog, Linear, Figma"
-              required
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-            />
-            <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">
-              tag
-            </span>
-          </div>
-        </div>
-
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="font-label-md text-label-md text-on-surface uppercase font-bold"
-            htmlFor="sub-category"
-          >
-            Category
-          </label>
-          <div className="relative">
-            <select
-              className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
-              id="sub-category"
-              required
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
+      <form className="flex flex-col gap-space-sm" id="subscription-form" onSubmit={handleSubmit}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+          <div className="flex flex-col gap-1">
+            <label
+              className="font-label-md text-label-md text-on-surface uppercase font-bold flex flex-wrap items-center justify-between gap-x-1"
+              htmlFor="sub-name"
             >
-              {CATEGORIES.map((cat) => (
-                <option key={cat}>{cat}</option>
-              ))}
-            </select>
-            <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface pointer-events-none">
-              unfold_more
-            </span>
+              <span>Subscription Name</span>
+              <span className="text-error text-body-sm font-normal">*required</span>
+            </label>
+            <div className="relative">
+              <input
+                className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+                id="sub-name"
+                placeholder="e.g. Datadog, Linear, Figma"
+                required
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+              <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-outline-variant pointer-events-none">
+                tag
+              </span>
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label
+              className="font-label-md text-label-md text-on-surface uppercase font-bold"
+              htmlFor="sub-category"
+            >
+              Category
+            </label>
+            <div className="relative">
+              <select
+                className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
+                id="sub-category"
+                required
+                value={category}
+                onChange={(e) => setCategory(e.target.value)}
+              >
+                {CATEGORIES.map((cat) => (
+                  <option key={cat}>{cat}</option>
+                ))}
+              </select>
+              <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-on-surface pointer-events-none">
+                unfold_more
+              </span>
+            </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-          <div className="flex flex-col gap-1.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+          <div className="flex flex-col gap-1">
             <label
               className="font-label-md text-label-md text-on-surface uppercase font-bold"
               htmlFor="sub-cost"
@@ -232,7 +234,7 @@ export default function AddSubscriptionForm({ onAdded }) {
                 {symbol}
               </span>
               <input
-                className="form-input w-full pl-8 pr-3 py-2.5 bg-surface-container-lowest border-2 border-on-surface rounded-lg font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+                className="form-input w-full pl-8 pr-3 py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg font-body-md text-on-surface placeholder:text-outline focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
                 id="sub-cost"
                 min="0"
                 placeholder="49.00"
@@ -245,13 +247,13 @@ export default function AddSubscriptionForm({ onAdded }) {
             </div>
           </div>
 
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <span className="font-label-md text-label-md text-on-surface uppercase font-bold">
               Billing Frequency
             </span>
             <div className="relative">
               <select
-                className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
+                className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
                 id="sub-cycle"
                 required
                 value={cycle}
@@ -268,27 +270,27 @@ export default function AddSubscriptionForm({ onAdded }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-1.5">
-          <label
-            className="font-label-md text-label-md text-on-surface uppercase font-bold"
-            htmlFor="sub-date"
-          >
-            Renewal Date
-          </label>
-          <div className="relative">
-            <input
-              className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
-              id="sub-date"
-              type="date"
-              required
-              value={date}
-              onChange={(e) => setDate(e.target.value)}
-            />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-sm">
+          <div className="flex flex-col gap-1">
+            <label
+              className="font-label-md text-label-md text-on-surface uppercase font-bold"
+              htmlFor="sub-date"
+            >
+              Renewal Date
+            </label>
+            <div className="relative">
+              <input
+                className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+                id="sub-date"
+                type="date"
+                required
+                value={date}
+                onChange={(e) => setDate(e.target.value)}
+              />
+            </div>
           </div>
-        </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
-          <div className="flex flex-col gap-1.5">
+          <div className="flex flex-col gap-1">
             <label
               className="font-label-md text-label-md text-on-surface uppercase font-bold"
               htmlFor="payment-method"
@@ -297,7 +299,7 @@ export default function AddSubscriptionForm({ onAdded }) {
             </label>
             <div className="relative">
               <select
-                className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
+                className="form-select w-full appearance-none bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-body-md text-on-surface focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all cursor-pointer"
                 id="payment-method"
                 required
                 value={paymentMethod}
@@ -314,40 +316,40 @@ export default function AddSubscriptionForm({ onAdded }) {
               </span>
             </div>
           </div>
+        </div>
 
-          <div
-            className="flex flex-col gap-1.5"
-            id="card-digits-container"
-            style={{ display: showCardDigits ? 'block' : 'none' }}
+        <div
+          className="flex flex-col gap-1"
+          id="card-digits-container"
+          style={{ display: showCardDigits ? 'flex' : 'none' }}
+        >
+          <label
+            className="font-label-md text-label-md text-on-surface uppercase font-bold"
+            htmlFor="card-digits"
           >
-            <label
-              className="font-label-md text-label-md text-on-surface uppercase font-bold"
-              htmlFor="card-digits"
-            >
-              Card Digits
-            </label>
-            <div className="relative">
-              <input
-                className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2.5 font-tabular-stat text-title-md text-on-surface tracking-wider focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
-                id="card-digits"
-                maxLength={4}
-                placeholder="1234"
-                type="text"
-                pattern="\d{4}"
-                required={showCardDigits}
-                value={cardDigits}
-                onChange={(e) => setCardDigits(e.target.value)}
-              />
-              <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">
-                lock
-              </span>
-            </div>
+            Card Digits
+          </label>
+          <div className="relative">
+            <input
+              className="form-input w-full bg-surface-container-lowest border-2 border-on-surface rounded-lg px-space-md py-2 font-tabular-stat text-title-md text-on-surface tracking-wider focus:outline-none focus:border-primary focus:shadow-[3px_3px_0px_#4338ca] transition-all"
+              id="card-digits"
+              maxLength={4}
+              placeholder="1234"
+              type="text"
+              pattern="\d{4}"
+              required={showCardDigits}
+              value={cardDigits}
+              onChange={(e) => setCardDigits(e.target.value)}
+            />
+            <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-secondary pointer-events-none">
+              lock
+            </span>
           </div>
         </div>
 
-        <div className="pt-space-xs">
+        <div className="pt-1">
           <button
-            className="w-full flex items-center justify-center gap-space-sm bg-primary text-on-primary py-3 px-space-lg font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
+            className="w-full flex items-center justify-center gap-space-sm bg-primary text-on-primary py-2.5 px-space-lg font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
             type="submit"
             disabled={submitting}
           >
@@ -357,7 +359,7 @@ export default function AddSubscriptionForm({ onAdded }) {
         </div>
       </form>
 
-      <div className="flex items-center gap-space-sm p-3 bg-surface-container border-2 border-on-surface rounded-lg">
+      <div className="mt-auto flex items-center gap-space-sm p-2.5 bg-surface-container border-2 border-on-surface rounded-lg">
         <span className="material-symbols-outlined text-primary text-xl flex-shrink-0">
           auto_fix_high
         </span>

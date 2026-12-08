@@ -11,11 +11,11 @@ export default function SubscriptionsPage() {
   const { subs, analysis, loading, error, reload, retry } = useSubscriptionData();
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
+    <main className="w-full pt-20 pb-space-xl bg-surface min-h-screen">
       <div className="flex flex-col w-full">
-        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop pt-space-md pb-space-xl flex flex-col gap-space-lg">
           {/* PAGE HEADER BLOCK */}
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-lg">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-md">
             <div className="flex flex-col gap-space-xs">
               <div className="flex items-center gap-space-sm">
                 <span className="px-space-sm py-0.5 bg-primary text-on-primary font-label-sm text-label-sm uppercase rounded border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
@@ -38,7 +38,7 @@ export default function SubscriptionsPage() {
           <DataStatus loading={loading} error={error} onRetry={retry} />
 
           {/* MAIN TWO-COLUMN SPLIT */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-stretch">
             <AddSubscriptionForm onAdded={reload} />
 
             <SubscriptionDirectory
