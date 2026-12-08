@@ -12,45 +12,60 @@
 
 /* ===== CSS Variables & Theming ===== */
 :root {
-  --background: #F7F6F2;
-  --surface: #F7F6F2;
-  --surface-bright: #FFFFFF;
-  --surface-dim: #E3E0F4;
-  --surface-container-lowest: #FFFFFF;
-  --surface-container-low: #F5F2FF;
-  --surface-container: #EFECFF;
-  --surface-container-high: #E9E6FA;
-  --surface-container-highest: #E3E0F4;
-  --surface-variant: #E3E0F4;
+  --background: #fcf8ff;
+  --surface: #fcf8ff;
+  --surface-bright: #fcf8ff;
+  --surface-dim: #dad8ec;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f5f2ff;
+  --surface-container: #efecff;
+  --surface-container-high: #e9e6fa;
+  --surface-container-highest: #e3e0f4;
+  --surface-variant: #e3e0f4;
+  --surface-tint: #5148d7;
 
-  --on-background: #181826;
-  --on-surface: #181826;
+  --on-background: #1a1a28;
+  --on-surface: #1a1a28;
   --on-surface-variant: #464554;
 
-  --primary: #4338CA;
-  --on-primary: #FFFFFF;
-  --primary-container: #C3C0FF;
-  --primary-fixed-dim: #E3DFFF;
+  --primary: #2a14b4;
+  --on-primary: #ffffff;
+  --primary-container: #4338ca;
+  --on-primary-container: #c1beff;
+  --primary-fixed: #e3dfff;
+  --primary-fixed-dim: #c3c0ff;
+  --on-primary-fixed: #100069;
+  --on-primary-fixed-variant: #372abf;
+  --inverse-primary: #c3c0ff;
 
-  --secondary: #10B981;
-  --on-secondary: #FFFFFF;
-  --secondary-container: #6CF8BB;
-  --on-secondary-container: #00714D;
-  --secondary-fixed-dim: #6FFBBE;
+  --secondary: #006c49;
+  --on-secondary: #ffffff;
+  --secondary-container: #6cf8bb;
+  --on-secondary-container: #00714d;
+  --secondary-fixed: #6ffbbe;
+  --secondary-fixed-dim: #4edea3;
+  --on-secondary-fixed: #002113;
+  --on-secondary-fixed-variant: #005236;
 
-  --tertiary: #F43F5E;
-  --tertiary-container: #FFB0B5;
+  --tertiary: #7b0022;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #a60031;
+  --on-tertiary-container: #ffb0b5;
+  --tertiary-fixed: #ffdadb;
+  --tertiary-fixed-dim: #ffb2b7;
+  --on-tertiary-fixed: #40000d;
+  --on-tertiary-fixed-variant: #92002a;
 
-  --error: #F43F5E;
-  --on-error: #FFFFFF;
-  --error-container: #FFDAD6;
-  --on-error-container: #93000A;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #93000a;
 
   --outline: #181826;
   --outline-variant: #181826;
 
-  --inverse-surface: #2F2F3E;
-  --inverse-on-surface: #F2EFFF;
+  --inverse-surface: #2f2f3e;
+  --inverse-on-surface: #f2efff;
 
   --font-display: 'Space Grotesk', sans-serif;
   --font-headline: 'Space Grotesk', sans-serif;
