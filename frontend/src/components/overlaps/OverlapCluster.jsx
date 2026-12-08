@@ -12,8 +12,8 @@ export default function OverlapCluster({ overlap, onDelete }) {
   );
 
   return (
-    <div className="bg-surface border border-outline-variant rounded-lg overflow-hidden shadow-sm">
-      <div className="bg-surface-container-low p-4 border-b border-outline-variant flex justify-between items-center flex-wrap gap-4">
+    <div className="bg-surface border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
+      <div className="bg-surface-container-low p-4 border-b-2 border-on-surface flex justify-between items-center flex-wrap gap-4">
         <div className="flex items-center gap-3">
           <div className="bg-surface-variant text-primary p-2 rounded-full">
             <span className="material-symbols-outlined">design_services</span>
@@ -29,16 +29,16 @@ export default function OverlapCluster({ overlap, onDelete }) {
         </div>
         <div className="flex gap-6 text-right">
           <div>
-            <p className="font-label-caps text-label-caps text-on-surface-variant">
+            <p className="font-label-sm text-label-sm uppercase text-on-surface-variant">
               Combined Monthly
             </p>
-            <p className="font-data-mono text-data-mono text-on-surface">
+            <p className="font-tabular-stat text-lg text-on-surface">
               {formatMoney(combinedMonthly)}
             </p>
           </div>
-          <div className="bg-error-10 px-3 py-1 rounded flex flex-col justify-center border border-error-20">
-            <p className="font-label-caps text-label-caps text-error">Projected Leak</p>
-            <p className="font-data-mono text-data-mono text-error font-bold">
+          <div className="bg-error-container/30 px-3 py-1 rounded flex flex-col justify-center border border-error/30">
+            <p className="font-label-sm text-label-sm uppercase text-error">Projected Leak</p>
+            <p className="font-tabular-stat text-lg text-error font-bold">
               {formatMoney(overlap.leak * 12)}/yr
             </p>
           </div>
@@ -46,23 +46,25 @@ export default function OverlapCluster({ overlap, onDelete }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full text-left border-collapse">
+        <table className="w-full min-w-[640px] text-left border-collapse">
           <thead>
-            <tr className="bg-surface border-b border-outline-variant text-on-surface-variant">
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold">Service</th>
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold">
+            <tr className="bg-surface border-b-2 border-on-surface text-on-surface-variant">
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold">
+                Service
+              </th>
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold">
                 Billing Cycle
               </th>
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold">
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold">
                 Next Renewal
               </th>
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold text-right">
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold text-right">
                 Monthly Eq. Cost
               </th>
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold text-center">
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold text-center">
                 Status Recommendation
               </th>
-              <th className="py-3 px-4 font-label-caps text-label-caps font-semibold text-center">
+              <th className="py-3 px-4 font-label-md text-label-md uppercase font-semibold text-center">
                 Actions
               </th>
             </tr>

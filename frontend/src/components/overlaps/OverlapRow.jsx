@@ -8,7 +8,7 @@ export default function OverlapRow({ item, isKept, onDelete }) {
   return (
     <tr
       className={`transition-colors ${
-        !isKept ? 'bg-error-5 hover:bg-error-10' : 'hover-bg-surface-container-lowest'
+        !isKept ? 'bg-error-container/20 hover:bg-error-container/30' : 'hover:bg-surface-container-low'
       }`}
     >
       <td className="py-3 px-4">
@@ -25,27 +25,27 @@ export default function OverlapRow({ item, isKept, onDelete }) {
       </td>
       <td className="py-3 px-4 font-body-sm text-body-sm">{item.cycle}</td>
       <td className="py-3 px-4 font-body-sm text-body-sm">{item.date}</td>
-      <td className="py-3 px-4 font-data-mono text-data-mono text-right">
+      <td className="py-3 px-4 font-tabular-stat text-lg text-right">
         {formatMoney(normalizeCost(item.cost, item.cycle))}
       </td>
       <td className="py-3 px-4 text-center">
         {isKept ? (
-          <span className="inline-flex items-center gap-1 bg-secondary-10 text-secondary border border-secondary-20 px-2 py-1 rounded text-xs font-semibold">
-            <span className="material-symbols-outlined text-14px">check_circle</span> Keep
+          <span className="inline-flex items-center gap-1 bg-secondary-container/30 text-secondary border border-secondary/30 px-2 py-1 rounded text-xs font-semibold">
+            <span className="material-symbols-outlined text-sm">check_circle</span> Keep
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1 bg-error-10 text-error border border-error-20 px-2 py-1 rounded text-xs font-semibold">
-            <span className="material-symbols-outlined text-14px">warning</span> Redundant
+          <span className="inline-flex items-center gap-1 bg-error-container/30 text-error border border-error/30 px-2 py-1 rounded text-xs font-semibold">
+            <span className="material-symbols-outlined text-sm">warning</span> Redundant
           </span>
         )}
       </td>
       <td className="py-3 px-4 text-center">
         <button
           type="button"
-          className="text-on-surface-variant hover-text-primary transition-colors"
+          className="text-on-surface-variant hover:text-primary transition-colors"
           onClick={() => onDelete(item)}
         >
-          <span className="material-symbols-outlined text-18px">delete</span>
+          <span className="material-symbols-outlined text-lg">delete</span>
         </button>
       </td>
     </tr>
