@@ -21,11 +21,11 @@ const NAV_TABS = [
 ];
 
 const ACTIVE_TAB_CLASS =
-  'px-space-md py-1.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface';
+  'px-space-md py-1.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_var(--shadow-color)] border-2 border-on-surface';
 const INACTIVE_TAB_CLASS =
   'px-space-md py-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all rounded';
 const MOBILE_ACTIVE_TAB_CLASS =
-  'w-full px-space-md py-2.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface';
+  'w-full px-space-md py-2.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_var(--shadow-color)] border-2 border-on-surface';
 const MOBILE_INACTIVE_TAB_CLASS =
   'w-full px-space-md py-2.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-all rounded';
 
@@ -86,7 +86,7 @@ export default function TopNav() {
   };
 
   return (
-    <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b-2 border-on-surface shadow-[0_4px_0_0_#1a1a28]">
+    <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b-2 border-on-surface shadow-[0_4px_0_0_var(--shadow-color)]">
       <div className="h-20 w-full px-margin-mobile sm:px-gutter md:px-margin-desktop flex items-center justify-between gap-space-sm sm:gap-space-md">
         <div className="flex items-center gap-space-sm sm:gap-space-lg min-w-0">
           <Link className="flex items-center gap-space-sm group" to="/dashboard">
@@ -122,7 +122,7 @@ export default function TopNav() {
               aria-label="Currency Selector"
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="appearance-none bg-surface-container-low border-2 border-on-surface rounded-lg px-space-sm sm:px-space-md py-1.5 font-label-md text-label-md text-on-surface pr-7 sm:pr-8 shadow-[2px_2px_0px_#1a1a28] focus:outline-none cursor-pointer"
+              className="appearance-none bg-surface-container-low border-2 border-on-surface rounded-lg px-space-sm sm:px-space-md py-1.5 font-label-md text-label-md text-on-surface pr-7 sm:pr-8 shadow-[2px_2px_0px_var(--shadow-color)] focus:outline-none cursor-pointer"
             >
               {CURRENCIES.map((code) => (
                 <option key={code} value={code}>
@@ -137,7 +137,7 @@ export default function TopNav() {
 
           <button
             aria-label="Toggle Dark Mode"
-            className="p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center"
+            className="p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center"
             type="button"
             onClick={toggleTheme}
           >
@@ -148,7 +148,7 @@ export default function TopNav() {
 
           <div className="relative group" ref={profileContainerRef}>
             <button
-              className="flex items-center gap-space-xs p-1 bg-surface-container-low border-2 border-on-surface rounded-full shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] transition-all"
+              className="flex items-center gap-space-xs p-1 bg-surface-container-low border-2 border-on-surface rounded-full shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] transition-all"
               type="button"
               onClick={(e) => {
                 e.stopPropagation();
@@ -169,7 +169,7 @@ export default function TopNav() {
             </button>
 
             <div
-              className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-md transition-opacity z-50 ${
+              className={`absolute right-0 mt-2 w-64 max-w-[calc(100vw-2rem)] bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_var(--shadow-color)] p-space-md transition-opacity z-50 ${
                 profileOpen
                   ? 'opacity-100 pointer-events-auto'
                   : 'opacity-0 group-hover:opacity-100 pointer-events-none group-hover:pointer-events-auto'
@@ -197,7 +197,7 @@ export default function TopNav() {
                   Billing &amp; Plans
                 </Link>
                 <a
-                  className="mt-space-xs flex items-center justify-between px-space-sm py-2 font-label-md text-label-md text-on-error bg-tertiary-container border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#1a1a28] transition-all"
+                  className="mt-space-xs flex items-center justify-between px-space-sm py-2 font-label-md text-label-md text-on-error bg-tertiary-container border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] transition-all"
                   href="/login"
                   onClick={handleLogout}
                 >
@@ -211,7 +211,7 @@ export default function TopNav() {
           <button
             aria-expanded={menuOpen}
             aria-label={menuOpen ? 'Close Mobile Navigation' : 'Open Mobile Navigation'}
-            className="xl:hidden p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_#1a1a28] cursor-pointer"
+            className="xl:hidden p-2 bg-surface-container-low border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)] cursor-pointer"
             type="button"
             onClick={() => setMenuOpen((prev) => !prev)}
           >
@@ -226,7 +226,7 @@ export default function TopNav() {
       <div
         className={`${
           menuOpen ? 'flex' : 'hidden'
-        } xl:hidden fixed top-20 left-0 w-full bg-surface-container-lowest border-b-2 border-on-surface p-space-md flex-col gap-space-xs shadow-[0_6px_0_0_#1a1a28] z-40`}
+        } xl:hidden fixed top-20 left-0 w-full bg-surface-container-lowest border-b-2 border-on-surface p-space-md flex-col gap-space-xs shadow-[0_6px_0_0_var(--shadow-color)] z-40`}
       >
         <nav aria-label="Mobile Navigation" className="flex flex-col gap-space-xs">
           {NAV_TABS.map((tab) => (
