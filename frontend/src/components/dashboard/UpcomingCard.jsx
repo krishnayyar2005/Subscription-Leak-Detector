@@ -22,7 +22,7 @@ export default function UpcomingCard({ subs, loading, error }) {
   const upcoming = getUpcomingRenewals(subs);
 
   return (
-    <div className="lg:col-span-4 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
+    <div className="h-full lg:col-span-4 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
       <div className="p-space-lg border-b-2 border-on-surface bg-surface-container-low flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="material-symbols-outlined text-on-surface text-xl">event_upcoming</span>
@@ -38,7 +38,7 @@ export default function UpcomingCard({ subs, loading, error }) {
       </div>
 
       <div
-        className="p-space-md flex flex-col gap-space-sm divide-y-2 divide-surface-container-high"
+        className="flex-1 p-space-md flex flex-col gap-space-sm divide-y-2 divide-surface-container-high"
         id="dashboard-upcoming-container"
       >
         {!loading &&

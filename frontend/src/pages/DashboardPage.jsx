@@ -24,7 +24,7 @@ export default function DashboardPage() {
   const { overlaps, totalLeak } = buildOverlaps(analysis, subs);
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]">
+    <main className="w-full pt-20 pb-space-xl bg-surface min-h-screen">
       <div className="flex flex-col w-full">
         <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop py-space-xl grid grid-cols-1 lg:grid-cols-[240px_minmax(0,1fr)] gap-space-xl items-start">
           <DashboardHeader />

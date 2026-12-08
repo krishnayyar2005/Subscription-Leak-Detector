@@ -8,7 +8,7 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
   const visibleOverlaps = overlaps.slice(0, 3);
 
   return (
-    <div className="lg:col-span-8 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
+    <div className="h-full lg:col-span-8 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
       <div className="p-space-lg border-b-2 border-on-surface bg-surface-container-low flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-space-sm">
           <div className="p-2 bg-tertiary-container text-on-error border-2 border-on-surface rounded-lg shadow-[2px_2px_0px_var(--shadow-color)]">

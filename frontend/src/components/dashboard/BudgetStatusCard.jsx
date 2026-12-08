@@ -75,7 +75,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
     <div
       ref={cardRef}
       onClick={handleCardClick}
-      className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between relative overflow-visible"
+      className="h-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between relative overflow-visible"
       id="budget-status-card"
     >
       <div className="p-space-md border-b-2 border-on-surface flex items-center justify-between bg-surface-container-low">

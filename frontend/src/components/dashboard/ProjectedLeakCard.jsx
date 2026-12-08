@@ -5,7 +5,7 @@ export default function ProjectedLeakCard({ totalMonthlyLeak }) {
   const { formatMoney } = useCurrency();
 
   return (
-    <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between overflow-hidden relative">
+    <div className="h-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between overflow-hidden relative">
       <div className="p-space-md border-b-2 border-on-surface flex items-center justify-between bg-tertiary-fixed">
         <div className="flex items-center gap-1.5">
           <span className="material-symbols-outlined text-tertiary text-lg">warning</span>
