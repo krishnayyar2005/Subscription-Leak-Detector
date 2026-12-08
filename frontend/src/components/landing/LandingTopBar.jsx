@@ -24,7 +24,7 @@ export default function LandingTopBar() {
             type="button"
             aria-label="Toggle display theme"
             onClick={toggleTheme}
-            className="px-2.5 py-1 text-xs font-label-md uppercase bg-surface-container-lowest text-on-surface border-2 border-on-surface rounded shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
+            className="px-2.5 py-1 text-xs font-label-md uppercase bg-surface-container-lowest text-on-surface border-2 border-on-surface rounded shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all flex items-center gap-1.5 cursor-pointer"
           >
             <span className="material-symbols-outlined text-sm">
               {isDark ? 'light_mode' : 'dark_mode'}

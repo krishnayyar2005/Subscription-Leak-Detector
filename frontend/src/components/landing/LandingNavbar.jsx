@@ -78,7 +78,7 @@ export default function LandingNavbar() {
 
   return (
     <>
-      <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b-2 border-on-surface shadow-[0_4px_0_0_#1a1a28]">
+      <header className="fixed top-0 left-0 w-full z-50 bg-surface-container-lowest border-b-2 border-on-surface shadow-[0_4px_0_0_var(--shadow-color)]">
         <div className="h-20 max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between gap-space-md">
           <Link className="flex items-center gap-space-sm group" to="/">
             <img
@@ -94,11 +94,11 @@ export default function LandingNavbar() {
           <nav
             ref={navRef}
             className="relative hidden md:flex items-center gap-space-md"
-            data-active-classes="bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface"
+            data-active-classes="bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_var(--shadow-color)] border-2 border-on-surface"
           >
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute z-0 bg-primary-container rounded border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28] ${
+              className={`pointer-events-none absolute z-0 bg-primary-container rounded border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)] ${
                 indicator.ready
                   ? 'opacity-100 transition-all duration-300 ease-out motion-reduce:transition-none'
                   : 'opacity-0'
@@ -141,7 +141,7 @@ export default function LandingNavbar() {
               Log in
             </Link>
             <Link
-              className="font-label-lg text-label-lg text-on-primary bg-primary border-2 border-on-surface px-space-lg py-2 rounded-lg shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+              className="font-label-lg text-label-lg text-on-primary bg-primary border-2 border-on-surface px-space-lg py-2 rounded-lg shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
               to="/login#signup"
             >
               Get Started

@@ -11,7 +11,7 @@ export default function HeroSection({ onWatchDemo }) {
         {/* Left Column: Copy & Actions */}
         <div className="lg:col-span-7 flex flex-col items-start gap-6 z-10">
           {/* Category Pill Badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-surface-container-high border-2 border-on-surface rounded-full shadow-[3px_3px_0px_#1a1a28]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-surface-container-high border-2 border-on-surface rounded-full shadow-[3px_3px_0px_var(--shadow-color)]">
             <span className="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse"></span>
             <span className="font-label-md text-label-md uppercase text-on-surface font-bold">
               Continuous SaaS &amp; Household Audit
@@ -21,7 +21,7 @@ export default function HeroSection({ onWatchDemo }) {
           {/* Master Headline */}
           <h1 className="font-display text-display text-on-surface font-bold tracking-tight">
             Stop the{' '}
-            <span className="bg-tertiary text-on-tertiary px-3 py-0.5 inline-block -rotate-1 rounded-sm shadow-[4px_4px_0px_#1a1a28]">
+            <span className="bg-tertiary text-on-tertiary px-3 py-0.5 inline-block -rotate-1 rounded-sm shadow-[4px_4px_0px_var(--shadow-color)]">
               Subscription
             </span>{' '}
             Leak.
@@ -35,7 +35,7 @@ export default function HeroSection({ onWatchDemo }) {
           {/* CTA Buttons Row */}
           <div className="flex flex-wrap items-center gap-4 pt-2 w-full sm:w-auto">
             <Link
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-headline-sm text-headline-sm text-on-primary bg-primary border-2 border-on-surface px-8 py-4 rounded-lg shadow-[6px_6px_0px_#1a1a28] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-headline-sm text-headline-sm text-on-primary bg-primary border-2 border-on-surface px-8 py-4 rounded-lg shadow-[6px_6px_0px_var(--shadow-color)] hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[8px_8px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
               to="/login#signup"
             >
               <span>Start Stopping Leaks</span>
@@ -46,7 +46,7 @@ export default function HeroSection({ onWatchDemo }) {
             <button
               type="button"
               onClick={onWatchDemo}
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-label-lg text-label-lg text-on-surface bg-surface-container-lowest border-2 border-on-surface px-6 py-4 rounded-lg shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-label-lg text-label-lg text-on-surface bg-surface-container-lowest border-2 border-on-surface px-6 py-4 rounded-lg shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all cursor-pointer"
             >
               <span className="material-symbols-outlined text-primary">play_circle</span>
               <span>Watch 2-Min Demo</span>
@@ -75,7 +75,7 @@ export default function HeroSection({ onWatchDemo }) {
         {/* Right Column: Tactile Hero Interactive Visualizer & Overlap Radar */}
         <div className="lg:col-span-5 relative">
           {/* Floating Accent 1: Savings Flag */}
-          <div className="absolute -top-6 -left-2 sm:-left-6 z-20 bg-secondary-container text-on-secondary-fixed px-4 py-2 border-2 border-on-surface rounded-md shadow-[4px_4px_0px_#1a1a28] -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
+          <div className="absolute -top-6 -left-2 sm:-left-6 z-20 bg-secondary-container text-on-secondary-fixed px-4 py-2 border-2 border-on-surface rounded-md shadow-[4px_4px_0px_var(--shadow-color)] -rotate-3 hover:rotate-0 transition-transform cursor-pointer">
             <div className="font-label-sm text-label-sm uppercase tracking-wider font-bold">
               Monthly Waste Removed
             </div>
@@ -85,7 +85,7 @@ export default function HeroSection({ onWatchDemo }) {
           </div>
 
           {/* Floating Accent 2: Urgent Redundancy Badge */}
-          <div className="absolute -bottom-6 -right-2 sm:-right-4 z-20 bg-tertiary text-on-tertiary px-4 py-2.5 border-2 border-on-surface rounded-md shadow-[5px_5px_0px_#1a1a28] rotate-2 hover:rotate-0 transition-transform">
+          <div className="absolute -bottom-6 -right-2 sm:-right-4 z-20 bg-tertiary text-on-tertiary px-4 py-2.5 border-2 border-on-surface rounded-md shadow-[5px_5px_0px_var(--shadow-color)] rotate-2 hover:rotate-0 transition-transform">
             <div className="flex items-center gap-1.5 font-label-sm text-label-sm uppercase font-bold">
               <span className="material-symbols-outlined text-sm">warning</span>
               <span>Duplicate AI Tools Detected!</span>
@@ -96,7 +96,7 @@ export default function HeroSection({ onWatchDemo }) {
           </div>
 
           {/* Main Focal Card: Radar Overlap Engine */}
-          <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[8px_8px_0px_#1a1a28] p-6 flex flex-col gap-5 relative">
+          <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[8px_8px_0px_var(--shadow-color)] p-6 flex flex-col gap-5 relative">
             <div className="flex items-center justify-between border-b-2 border-on-surface pb-4">
               <div className="flex items-center gap-2">
                 <span className="w-3.5 h-3.5 rounded-full bg-error border border-on-surface"></span>
@@ -151,7 +151,7 @@ export default function HeroSection({ onWatchDemo }) {
                 </span>
                 <button
                   type="button"
-                  className="px-2.5 py-1 bg-tertiary-container text-on-tertiary font-label-sm text-label-sm border-2 border-on-surface rounded shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+                  className="px-2.5 py-1 bg-tertiary-container text-on-tertiary font-label-sm text-label-sm border-2 border-on-surface rounded shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
                 >
                   Consolidate Now
                 </button>
@@ -161,7 +161,7 @@ export default function HeroSection({ onWatchDemo }) {
             {/* Overlap Demonstration Box 2 */}
             <div className="bg-surface-container-low border-2 border-on-surface rounded-lg p-3.5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded bg-primary-container text-on-primary flex items-center justify-center font-bold border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+                <div className="w-10 h-10 rounded bg-primary-container text-on-primary flex items-center justify-center font-bold border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
                   <span className="material-symbols-outlined">smart_toy</span>
                 </div>
                 <div>

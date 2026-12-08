@@ -56,10 +56,10 @@ export default function HowItWorksSection() {
           {STEPS.map((step) => (
             <div
               key={step.number}
-              className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_#1a1a28] flex flex-col gap-6 relative"
+              className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_var(--shadow-color)] flex flex-col gap-6 relative"
             >
               <div
-                className={`w-12 h-12 ${step.badgeClass} font-headline-md text-headline-md font-bold rounded-lg border-2 border-on-surface flex items-center justify-center shadow-[3px_3px_0px_#1a1a28]`}
+                className={`w-12 h-12 ${step.badgeClass} font-headline-md text-headline-md font-bold rounded-lg border-2 border-on-surface flex items-center justify-center shadow-[3px_3px_0px_var(--shadow-color)]`}
               >
                 {step.number}
               </div>

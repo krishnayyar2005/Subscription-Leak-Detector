@@ -20,8 +20,8 @@ export default function ComparisonSection() {
         {/* Comparative Dual Bento Matrix */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-stretch">
           {/* BEFORE: Chaotic & Leaking */}
-          <div className="bg-error-container/30 border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_#1a1a28] flex flex-col justify-between gap-6 relative">
-            <div className="absolute -top-3.5 left-6 bg-tertiary text-on-tertiary font-label-sm text-label-sm uppercase px-3 py-1 border-2 border-on-surface rounded-full shadow-[2px_2px_0px_#1a1a28] font-bold">
+          <div className="bg-error-container/30 border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_var(--shadow-color)] flex flex-col justify-between gap-6 relative">
+            <div className="absolute -top-3.5 left-6 bg-tertiary text-on-tertiary font-label-sm text-label-sm uppercase px-3 py-1 border-2 border-on-surface rounded-full shadow-[2px_2px_0px_var(--shadow-color)] font-bold">
               Status Quo / Unmonitored
             </div>
             <div className="flex flex-col gap-4 mt-2">
@@ -58,8 +58,8 @@ export default function ComparisonSection() {
           </div>
 
           {/* AFTER: Optimized & Decisive */}
-          <div className="bg-secondary-container/20 border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_#1a1a28] flex flex-col justify-between gap-6 relative">
-            <div className="absolute -top-3.5 left-6 bg-secondary text-on-secondary font-label-sm text-label-sm uppercase px-3 py-1 border-2 border-on-surface rounded-full shadow-[2px_2px_0px_#1a1a28] font-bold">
+          <div className="bg-secondary-container/20 border-2 border-on-surface rounded-xl p-8 shadow-[5px_5px_0px_var(--shadow-color)] flex flex-col justify-between gap-6 relative">
+            <div className="absolute -top-3.5 left-6 bg-secondary text-on-secondary font-label-sm text-label-sm uppercase px-3 py-1 border-2 border-on-surface rounded-full shadow-[2px_2px_0px_var(--shadow-color)] font-bold">
               With ESSARA Structured Audit
             </div>
             <div className="flex flex-col gap-4 mt-2">

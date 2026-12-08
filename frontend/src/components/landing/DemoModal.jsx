@@ -6,7 +6,7 @@ export default function DemoModal({ isOpen, onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 bg-inverse-surface/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="w-full max-w-2xl bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[10px_10px_0px_#1a1a28] p-6 flex flex-col gap-6">
+      <div className="w-full max-w-2xl bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[10px_10px_0px_var(--shadow-color)] p-6 flex flex-col gap-6">
         <div className="flex items-center justify-between border-b-2 border-on-surface pb-3">
           <div className="flex items-center gap-2">
             <span className="material-symbols-outlined text-primary">smart_display</span>
@@ -45,12 +45,12 @@ export default function DemoModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="px-5 py-2.5 font-label-md text-label-md border-2 border-on-surface rounded shadow-[2px_2px_0px_#1a1a28] hover:bg-surface-container transition-all"
+            className="px-5 py-2.5 font-label-md text-label-md border-2 border-on-surface rounded shadow-[2px_2px_0px_var(--shadow-color)] hover:bg-surface-container transition-all"
           >
             Close Window
           </button>
           <Link
-            className="px-6 py-2.5 bg-primary text-on-primary font-label-md text-label-md border-2 border-on-surface rounded shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all"
+            className="px-6 py-2.5 bg-primary text-on-primary font-label-md text-label-md border-2 border-on-surface rounded shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 transition-all"
             to="/login#signup"
           >
             Create Account Free

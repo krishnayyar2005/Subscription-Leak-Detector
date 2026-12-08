@@ -112,7 +112,7 @@ export default function LandingFooter() {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-4 font-body-sm text-body-sm text-on-surface-variant">
           <div>© 2025 ESSARA Technologies Inc. All rights reserved.</div>
           <div className="flex items-center gap-space-md">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest border-2 border-on-surface rounded-full shadow-[2px_2px_0px_#1a1a28] font-label-sm text-label-sm text-on-surface">
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-surface-container-lowest border-2 border-on-surface rounded-full shadow-[2px_2px_0px_var(--shadow-color)] font-label-sm text-label-sm text-on-surface">
               <span className="w-2 h-2 rounded-full bg-secondary"></span>
               Leak Engine v2.4 Active
             </span>

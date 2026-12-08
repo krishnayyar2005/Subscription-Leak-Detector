@@ -66,7 +66,7 @@ export default function FeaturesSection() {
             </p>
           </div>
           <div className="hidden md:block">
-            <span className="px-4 py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_#1a1a28] font-label-md text-label-md uppercase font-bold text-on-surface">
+            <span className="px-4 py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_var(--shadow-color)] font-label-md text-label-md uppercase font-bold text-on-surface">
               Deterministic Engine
             </span>
           </div>
@@ -77,11 +77,11 @@ export default function FeaturesSection() {
           {FEATURES.map((feature) => (
             <div
               key={feature.title}
-              className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-6 shadow-[5px_5px_0px_#1a1a28] hover:-translate-y-1 hover:shadow-[7px_7px_0px_#1a1a28] transition-all flex flex-col justify-between gap-6 group"
+              className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-6 shadow-[5px_5px_0px_var(--shadow-color)] hover:-translate-y-1 hover:shadow-[7px_7px_0px_var(--shadow-color)] transition-all flex flex-col justify-between gap-6 group"
             >
               <div className="flex flex-col gap-4">
                 <div
-                  className={`w-12 h-12 rounded-lg border-2 border-on-surface flex items-center justify-center shadow-[3px_3px_0px_#1a1a28] transition-colors ${feature.iconBoxClass}`}
+                  className={`w-12 h-12 rounded-lg border-2 border-on-surface flex items-center justify-center shadow-[3px_3px_0px_var(--shadow-color)] transition-colors ${feature.iconBoxClass}`}
                 >
                   <span className="material-symbols-outlined text-2xl">{feature.icon}</span>
                 </div>
