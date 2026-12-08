@@ -37,6 +37,14 @@ const userSchema=new mongoose.Schema(
         password:{
             type:String,
             required:[true,"Password is required"]
+        },
+
+        // monthlyBudget: optional spending cap stored in USD (same base currency as subscription costs).
+        // null means "not set" - existing users created before this field was added also read as null.
+        monthlyBudget:{
+            type:Number,
+            min:[0,"Budget cannot be negative"],
+            default:null
         }
     },
     {
