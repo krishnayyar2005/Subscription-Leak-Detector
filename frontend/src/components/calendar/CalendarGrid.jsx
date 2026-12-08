@@ -45,14 +45,14 @@ export default function CalendarGrid({
   return (
     <>
       {/* Calendar Controls Bar */}
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_#1a1a28] flex flex-col md:flex-row items-center justify-between gap-space-md">
+      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col md:flex-row items-center justify-between gap-space-md">
         {/* Navigation Month/Year */}
         <div className="flex items-center gap-space-md w-full md:w-auto justify-between md:justify-start">
           <div className="flex items-center gap-space-xs">
             <button
               aria-label="Previous Month"
               id="cal-prev"
-              className="w-10 h-10 rounded-lg bg-surface-container-low border-2 border-on-surface flex items-center justify-center shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+              className="w-10 h-10 rounded-lg bg-surface-container-low border-2 border-on-surface flex items-center justify-center shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
               type="button"
               onClick={onPrevMonth}
             >
@@ -61,7 +61,7 @@ export default function CalendarGrid({
             <button
               aria-label="Next Month"
               id="cal-next"
-              className="w-10 h-10 rounded-lg bg-surface-container-low border-2 border-on-surface flex items-center justify-center shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
+              className="w-10 h-10 rounded-lg bg-surface-container-low border-2 border-on-surface flex items-center justify-center shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
               type="button"
               onClick={onNextMonth}
             >
@@ -84,7 +84,7 @@ export default function CalendarGrid({
         {/* Quick View Toggles & Export (inert as in the old page) */}
         <div className="flex items-center gap-space-sm w-full md:w-auto justify-end">
           <button
-            className="p-2 sm:px-space-md sm:py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center gap-1.5"
+            className="p-2 sm:px-space-md sm:py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center gap-1.5"
             type="button"
           >
             <span className="material-symbols-outlined text-base">file_download</span>
@@ -94,7 +94,7 @@ export default function CalendarGrid({
       </div>
 
       {/* Calendar Viewport */}
-      <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] overflow-hidden flex flex-col">
+      <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden flex flex-col">
         <div className="w-full overflow-x-auto">
           <div className="min-w-[540px] md:min-w-0">
             {/* Days of Week Header */}

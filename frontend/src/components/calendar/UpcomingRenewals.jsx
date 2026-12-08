@@ -18,11 +18,11 @@ export default function UpcomingRenewals({ subs, loading, error, today }) {
     .slice(0, 10);
 
   return (
-    <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] flex flex-col overflow-hidden">
+    <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
       {/* Section Header */}
       <div className="p-space-lg border-b-2 border-on-surface flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm bg-surface-container-low">
         <div className="flex items-center gap-space-sm">
-          <div className="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+          <div className="w-8 h-8 rounded-lg bg-primary-container text-on-primary flex items-center justify-center border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
             <span className="material-symbols-outlined text-base">format_list_bulleted</span>
           </div>
           <div>
