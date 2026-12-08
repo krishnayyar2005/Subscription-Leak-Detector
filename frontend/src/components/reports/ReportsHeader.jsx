@@ -1,10 +1,10 @@
 // Reports page header with inert period toggles and CSV export trigger (copied 1:1 from old_frontend/reports/reports.html).
 export default function ReportsHeader({ onExport }) {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
+    <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg border-b-2 border-on-surface pb-space-lg">
       <div className="flex flex-col gap-space-xs max-w-2xl">
-        <div className="flex items-center gap-space-sm">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase tracking-wider">
+        <div className="flex flex-wrap items-center gap-space-sm">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-surface-container-high text-on-surface border border-on-surface font-label-sm text-label-sm uppercase tracking-wider">
             <span className="w-2 h-2 rounded-full bg-secondary"></span>
             Fiscal Audit Q3 Active
           </span>

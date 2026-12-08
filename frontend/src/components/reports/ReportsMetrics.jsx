@@ -5,9 +5,9 @@ export default function ReportsMetrics({ monthlyTotal }) {
   const { formatMoney } = useCurrency();
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg items-stretch">
       {/* Monthly Total Card */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
+      <div className="h-full bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container rounded-full opacity-60 pointer-events-none"></div>
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
@@ -35,7 +35,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
       </div>
 
       {/* Annualized Total Card */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
+      <div className="h-full bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container-high rounded-full opacity-60 pointer-events-none"></div>
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
@@ -63,7 +63,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
       </div>
 
       {/* Comparative Quarter Variance with Playful Geometric Badge (static placeholder) */}
-      <div className="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
+      <div className="h-full bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant">
             Variance Analysis

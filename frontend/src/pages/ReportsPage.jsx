@@ -46,9 +46,9 @@ export default function ReportsPage() {
   }
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" id="view-reports">
+    <main className="w-full pt-20 pb-space-xl bg-surface min-h-screen" id="view-reports">
       <div className="flex flex-col w-full">
-        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin sm:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
           <ReportsHeader onExport={handleExport} />
 
           <DataStatus loading={loading} error={error} onRetry={retry} />
