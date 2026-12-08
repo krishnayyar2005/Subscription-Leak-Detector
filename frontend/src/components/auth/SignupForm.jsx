@@ -83,7 +83,7 @@ export default function SignupForm({ onSubmit, fieldErrors = {}, submitting = fa
       </div>
 
       <button
-        className="w-full py-3 px-4 bg-secondary text-on-secondary font-headline-sm text-headline-sm rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#1e1b4b] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1e1b4b] active:translate-x-1 active:translate-y-1 active:shadow-[0px_0px_0px_#1e1b4b] transition-all flex items-center justify-center gap-2"
+        className="w-full py-3 px-4 bg-secondary text-on-secondary font-headline-sm text-headline-sm rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-[0px_0px_0px_var(--shadow-color)] transition-all flex items-center justify-center gap-2"
         type="submit"
         id="btn-signup"
         disabled={submitting}

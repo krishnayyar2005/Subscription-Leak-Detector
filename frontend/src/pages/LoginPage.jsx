@@ -133,12 +133,12 @@ export default function LoginPage() {
           <div className="absolute -bottom-12 right-12 w-24 h-24 border-2 border-outline-variant/40 rounded-full border-dashed -z-10 pointer-events-none"></div>
 
           {/* Main Solid Card Layout */}
-          <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl overflow-hidden shadow-[6px_6px_0px_#1e1b4b] transition-all">
+          <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl overflow-hidden shadow-[6px_6px_0px_var(--shadow-color)] transition-all">
             {/* Top Branding Section */}
             <div className="p-6 sm:p-8 pb-6 bg-surface-container-low border-b-2 border-on-surface">
               <div className="flex items-center justify-between mb-4">
                 <Link to="/" className="flex items-center gap-2 text-on-surface">
-                  <div className="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center border-2 border-on-surface shadow-[2px_2px_0px_#1e1b4b]">
+                  <div className="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
                     <span className="material-symbols-outlined text-xl">account_balance_wallet</span>
                   </div>
                   <span className="font-display text-headline-sm uppercase tracking-tight text-on-surface">
