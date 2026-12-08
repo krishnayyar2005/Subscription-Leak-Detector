@@ -24,6 +24,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
   );
   const [activePreset, setActivePreset] = useState('2000');
   const [annualProjection, setAnnualProjection] = useState('$24,000.00');
+  const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
   const inputRef = useRef(null);
@@ -76,21 +77,28 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (saving) return;
     if (!inputValue) return;
     const localVal = parseFloat(inputValue);
-    if (Number.isNaN(localVal)) return;
+    if (Number.isNaN(localVal) || localVal < 0) return;
 
     const baseVal = toBase(localVal);
-    onSaveBudget(baseVal);
+    setSaving(true);
+    const result = await onSaveBudget(baseVal);
+    setSaving(false);
 
-    setSaved(true);
-    if (savedTimerRef.current) {
-      clearTimeout(savedTimerRef.current);
+    if (result && result.ok) {
+      setSaved(true);
+      if (savedTimerRef.current) {
+        clearTimeout(savedTimerRef.current);
+      }
+      savedTimerRef.current = setTimeout(() => {
+        setSaved(false);
+      }, 1500);
+    } else {
+      window.alert((result && result.message) || 'Failed to save budget');
     }
-    savedTimerRef.current = setTimeout(() => {
-      setSaved(false);
-    }, 1500);
   };
 
   return (
@@ -130,11 +138,14 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
             {/* Save CTA with Tactile Physics */}
             <button
               className="px-space-xl py-3.5 bg-primary text-on-primary font-headline-sm text-title-md uppercase tracking-wider border-2 border-on-surface rounded-lg shadow-[4px_4px_0px_#1e1b4b] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1e1b4b] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-space-xs"
+              disabled={saving}
               id="budget-save-btn"
               type="button"
               onClick={handleSave}
             >
-              {saved ? (
+              {saving ? (
+                <span>Please wait...</span>
+              ) : saved ? (
                 <>
                   <span
                     className="material-symbols-outlined"

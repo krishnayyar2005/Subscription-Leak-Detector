@@ -7,6 +7,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
 
   const [popoverOpen, setPopoverOpen] = useState(false);
   const [inputValue, setInputValue] = useState('');
+  const [saving, setSaving] = useState(false);
 
   const cardRef = useRef(null);
   const popoverRef = useRef(null);
@@ -34,12 +35,20 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
     }
   };
 
-  const handleSave = () => {
+  const handleSave = async () => {
+    if (saving) return;
     const rawVal = parseFloat(inputValue);
-    if (!Number.isNaN(rawVal) && rawVal >= 0) {
-      onSaveBudget(rawVal / rate);
+    if (Number.isNaN(rawVal) || rawVal < 0) return;
+
+    setSaving(true);
+    const result = await onSaveBudget(rawVal / rate);
+    setSaving(false);
+
+    if (result && result.ok) {
+      setPopoverOpen(false);
+    } else {
+      window.alert((result && result.message) || 'Failed to save budget');
     }
-    setPopoverOpen(false);
   };
 
   // Replicate old renderOverview() budget status formatting and legacy class switching.
@@ -154,11 +163,12 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
         </div>
         <button
           className="w-full mt-1 py-1.5 bg-primary-container text-on-primary font-label-md text-label-md rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_#1a1a28] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all text-center"
+          disabled={saving}
           id="budget-popover-save"
           type="button"
           onClick={handleSave}
         >
-          Save
+          {saving ? 'Please wait...' : 'Save'}
         </button>
       </div>
     </div>
