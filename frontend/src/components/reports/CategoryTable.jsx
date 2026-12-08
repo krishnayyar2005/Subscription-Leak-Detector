@@ -5,7 +5,7 @@ export default function CategoryTable({ categories, overlapCats, loading }) {
   const { formatMoney } = useCurrency();
 
   return (
-    <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl flex flex-col border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+    <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl flex flex-col border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
       {/* Table Top Control Utility */}
       <div className="p-space-lg bg-surface-container-low flex flex-col md:flex-row md:items-center justify-between gap-space-md border-b-2 border-on-surface">
         <div className="flex items-center gap-space-sm">

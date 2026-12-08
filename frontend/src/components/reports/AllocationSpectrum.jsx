@@ -1,7 +1,7 @@
 // Static Category Allocation Spectrum card (copied 1:1 from old_frontend/reports/reports.html).
 export default function AllocationSpectrum() {
   return (
-    <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl p-space-lg flex flex-col gap-space-md border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+    <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl p-space-lg flex flex-col gap-space-md border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm">
         <div>
           <h2 className="font-title-lg text-title-lg text-on-surface">

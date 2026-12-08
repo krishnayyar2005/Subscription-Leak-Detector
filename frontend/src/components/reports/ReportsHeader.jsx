@@ -24,7 +24,7 @@ export default function ReportsHeader({ onExport }) {
       <div className="flex flex-wrap items-center gap-space-sm">
         <div className="inline-flex p-1 bg-surface-container-low rounded-lg shadow-sm border-2 border-on-surface">
           <button
-            className="px-space-md py-1.5 font-label-md text-label-md text-on-surface rounded transition-all bg-surface border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]"
+            className="px-space-md py-1.5 font-label-md text-label-md text-on-surface rounded transition-all bg-surface border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]"
             type="button"
           >
             Monthly
@@ -44,7 +44,7 @@ export default function ReportsHeader({ onExport }) {
         </div>
         <div className="relative inline-block" id="exportMenuDropdown">
           <button
-            className="flex items-center gap-space-xs px-space-lg py-2.5 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28] hover:shadow-[6px_6px_0px_#1a1a28] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all"
+            className="flex items-center gap-space-xs px-space-lg py-2.5 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)] hover:shadow-[6px_6px_0px_var(--shadow-color)] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all"
             id="reports-export-btn"
             type="button"
             onClick={onExport}

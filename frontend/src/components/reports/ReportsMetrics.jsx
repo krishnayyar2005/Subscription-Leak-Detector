@@ -7,7 +7,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
       {/* Monthly Total Card */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container rounded-full opacity-60 pointer-events-none"></div>
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
@@ -35,7 +35,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
       </div>
 
       {/* Annualized Total Card */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden group border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="absolute -right-6 -bottom-6 w-24 h-24 bg-surface-container-high rounded-full opacity-60 pointer-events-none"></div>
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant flex items-center gap-1.5">
@@ -63,7 +63,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
       </div>
 
       {/* Comparative Quarter Variance with Playful Geometric Badge (static placeholder) */}
-      <div className="bg-surface-container-low rounded-xl p-space-lg shadow-md flex flex-col justify-between gap-space-md relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-low rounded-xl p-space-lg flex flex-col justify-between gap-space-md relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="flex items-center justify-between">
           <span className="font-label-md text-label-md uppercase tracking-wide text-on-surface-variant">
             Variance Analysis
@@ -74,7 +74,7 @@ export default function ReportsMetrics({ monthlyTotal }) {
         </div>
         <div className="flex flex-col gap-2">
           {/* Playful geometric badge */}
-          <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 bg-tertiary-container text-on-tertiary rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+          <div className="inline-flex items-center gap-2 self-start px-3 py-1.5 bg-tertiary-container text-on-tertiary rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
             <span className="material-symbols-outlined text-base animate-pulse">north_east</span>
             <span className="font-headline-sm text-headline-sm leading-none">
               +12% vs prior quarter
