@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "a7c8e9d0-1234-4567-89ab-cdef01234567",
     "name": "Subscription Leak Detector",
-    "description": "Postman collection for Subscription Leak Detector API. Includes Health, Authentication, Subscription CRUD, and Leak Analysis endpoints with automated tests for teacher demonstration.",
+    "description": "Postman collection for Subscription Leak Detector API. Includes Health, Authentication, Subscription CRUD, Leak Analysis, and Budget endpoints with automated tests for teacher demonstration.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
@@ -1319,7 +1319,327 @@
       ]
     },
     {
-      "name": "5. Cleanup",
+      "name": "5. Budget",
+      "description": "User-scoped monthly budget storage endpoints (stored in USD on the User document).",
+      "item": [
+        {
+          "name": "Get Budget (Initial)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Fetches the logged-in user's saved monthly budget (in USD). Returns null if no budget has been set yet."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has budget key\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data).to.have.property(\"budget\");",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set Budget (1500.5)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budget\": 1500.5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Saves a monthly budget of 1500.5 USD on the logged-in user's document. Returns HTTP 200 with the saved budget."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Budget is saved as 1500.5\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.message).to.eql(\"Budget saved successfully\");",
+                  "    pm.expect(data.budget).to.eql(1500.5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Budget (After Update)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Fetches the logged-in user's monthly budget after saving 1500.5 to confirm persistence."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Budget is 1500.5\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.budget).to.eql(1500.5);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set Budget Negative (-5)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budget\": -5\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Demonstrates validateBudget rejecting a negative budget. Returns HTTP 400 Validation failed."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is Validation failed\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.message).to.eql(\"Validation failed\");",
+                  "    pm.expect(data.errors).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set Budget Non-Numeric (\"abc\")",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"budget\": \"abc\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Demonstrates validateBudget rejecting non-numeric text. Returns HTTP 400 Validation failed."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is Validation failed\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.message).to.eql(\"Validation failed\");",
+                  "    pm.expect(data.errors).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Set Budget Missing Field",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Demonstrates validateBudget rejecting an empty body without a budget field. Returns HTTP 400 Validation failed."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is Validation failed\", function () {",
+                  "    const data = pm.response.json();",
+                  "    pm.expect(data.message).to.eql(\"Validation failed\");",
+                  "    pm.expect(data.errors).to.be.an(\"array\").that.is.not.empty;",
+                  "});"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Get Budget Without Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/budget",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "budget"
+              ]
+            },
+            "description": "Demonstrates that GET /api/budget is protected by authMiddleware. Returns HTTP 401."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 401\", function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Cleanup",
       "description": "Cleanup endpoint to demonstrate resource deletion and 404 response on deleted resource.",
       "item": [
         {

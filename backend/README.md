@@ -19,19 +19,21 @@ backend/
 │   └── db.js                 # Connects to MongoDB Atlas through Mongoose, using custom DNS servers
 ├── controllers/
 │   ├── authController.js     # Logic for user registration, login, and fetching the profile
+│   ├── budgetController.js   # Handlers for reading and updating the user's monthly budget
 │   └── subscriptionController.js # CRUD handlers and the spend analysis engine for subscriptions
 ├── middleware/
 │   ├── auth.js               # Verifies the JWT, protects private routes, and attaches req.user
 │   ├── cors.js               # Hand-written CORS headers that allow browser requests
 │   ├── errorHandler.js       # Central error handler plus the 404 handler for unmatched routes
-│   └── validate.js           # Validates registration and login requests before they reach controllers
+│   └── validate.js           # Validates registration, login, and budget requests before controllers
 ├── models/
 │   ├── Subscription.js       # Mongoose schema and model for subscription records
-│   └── User.js               # Mongoose schema and model for user accounts
+│   └── User.js               # Mongoose schema and model for user accounts (includes monthlyBudget)
 ├── postman/
 │   └── Subscription-Leak-Detector.postman_collection.json # Automated Postman test suite (v2.1 schema)
 ├── routes/
 │   ├── authRoutes.js         # Route definitions for /api/auth endpoints
+│   ├── budgetRoutes.js       # Route definitions for /api/budget endpoints
 │   └── subscriptionRoutes.js # Route definitions for /api/subscriptions endpoints
 ├── utils/
 │   ├── normalizeCost.js      # Pure functions that convert billing cycles to monthly/annual costs
@@ -98,6 +100,15 @@ backend/
 | GET | `/api/subscriptions/:id` | Yes | Fetch one subscription by ID (user-scoped) | 200 OK |
 | PUT | `/api/subscriptions/:id` | Yes | Update a subscription by ID (user-scoped) | 200 OK |
 | DELETE | `/api/subscriptions/:id` | Yes | Remove a subscription by ID (user-scoped) | 200 OK |
+| GET | `/api/budget` | Yes | Fetch the logged-in user's monthly budget in USD (`null` if unset) | 200 OK |
+| PUT | `/api/budget` | Yes | Save the logged-in user's monthly budget in USD | 200 OK |
+
+### User Schema (`models/User.js`)
+
+- `name`: Required trimmed string.
+- `email`: Required unique lowercase trimmed string.
+- `password`: Required bcrypt password hash.
+- `monthlyBudget`: Optional number in USD (`min: 0`, `default: null`). A value of `null` means no budget has been set yet (existing user documents without the field also read as `null`).
 
 ## Request & Response Examples
 
@@ -309,6 +320,63 @@ Response (200 OK):
 }
 ```
 
+### 5. Get Monthly Budget (`GET /api/budget`)
+
+Headers:
+
+```
+Authorization: Bearer <token>
+```
+
+Response (200 OK):
+
+```json
+{
+  "budget": 1500.5
+}
+```
+
+*(Returns `{ "budget": null }` if the user has not saved a budget yet. Missing/invalid tokens return `401 Unauthorized`.)*
+
+### 6. Set Monthly Budget (`PUT /api/budget`)
+
+Headers:
+
+```
+Authorization: Bearer <token>
+Content-Type: application/json
+```
+
+Request Body (amount in USD; must be a finite number `>= 0` and `<= 1000000000`):
+
+```json
+{
+  "budget": 1500.5
+}
+```
+
+Response (200 OK):
+
+```json
+{
+  "message": "Budget saved successfully",
+  "budget": 1500.5
+}
+```
+
+Response (400 Bad Request - validation failure):
+
+```json
+{
+  "message": "Validation failed",
+  "errors": [
+    "Budget cannot be negative"
+  ]
+}
+```
+
+*(Missing/invalid tokens return `401 Unauthorized`.)*
+
 ## How the Algorithm Works
 
 ### 1. Billing-Cycle Normalization
@@ -391,7 +459,8 @@ A ready-made automated test suite for all endpoints is included at `backend/post
    2. Auth
    3. Subscriptions (CRUD)
    4. Analysis
-   5. Cleanup
+   5. Budget
+   6. Cleanup
 6. Click **Run Subscription Leak Detector**.
 
-All 29 requests run one after another. Pre-request scripts automatically create an isolated demo user and pass the JWT token and subscription IDs along between tests.
+All 36 requests run one after another. Pre-request scripts automatically create an isolated demo user and pass the JWT token and subscription IDs along between tests.
