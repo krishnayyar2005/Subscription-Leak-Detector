@@ -90,9 +90,9 @@ export default function BudgetPage() {
   }
 
   return (
-    <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" id="view-budget">
+    <main className="w-full pt-20 pb-space-xl bg-surface min-h-screen" id="view-budget">
       <div className="flex flex-col w-full">
-        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
+        <div className="w-full max-w-[1280px] mx-auto px-margin-mobile sm:px-margin md:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
           {/* Editorial Header with Geometric Tag */}
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-lg">
             <div className="flex flex-col gap-space-xs">
