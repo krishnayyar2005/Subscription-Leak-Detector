@@ -1,10 +1,100 @@
+import { useEffect, useRef } from 'react';
 import { useCurrency } from '../../hooks/useCurrency.js';
+
+// 1 = original speed of the old app, which felt too fast; 0.5 gives roughly 7-10 seconds per wave cycle; lower = slower, higher = faster.
+const WAVE_SPEED_SCALE = 0.5;
+
+// Builds a closed SVG path string for a composite dual-sine wave at elapsed time t (seconds).
+function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight) {
+  let d = '';
+  const step = 20;
+  for (let x = 0; x <= w; x += step) {
+    const y =
+      baseHeight +
+      Math.sin((x / w) * Math.PI * baseAmps[0] - t * speed + phase) * 25 +
+      Math.sin((x / w) * Math.PI * baseAmps[1] - t * speed * 0.7) * 12;
+    if (x === 0) d += `M0,${y} `;
+    else d += `L${x},${y} `;
+  }
+  d += `L${w},${h} L0,${h} Z`;
+  return d;
+}
 
 // Full-width Leak Tide ratio card with dual SVG wave graphic (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
 export default function LeakTideCard({ monthlyTotal, totalLeak }) {
   const { formatMoney } = useCurrency();
+  const waveContainerRef = useRef(null);
+  const redPathRef = useRef(null);
+  const greenPathRef = useRef(null);
 
   const leakPct = monthlyTotal > 0 ? Math.round((totalLeak / monthlyTotal) * 100) : 0;
+
+  useEffect(() => {
+    // Respect reduced motion preference by keeping the static initial SVG paths.
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return undefined;
+    }
+
+    let rafId = null;
+    let startTime = null;
+    let elapsedBeforePause = 0;
+
+    const animateWaves = (now) => {
+      if (startTime === null) {
+        startTime = now - elapsedBeforePause;
+      }
+      const t = (now - startTime) / 1000;
+
+      if (redPathRef.current && greenPathRef.current) {
+        redPathRef.current.setAttribute(
+          'd',
+          createWavePath(t, 1200, 120, [4, 6], 1.2 * WAVE_SPEED_SCALE, 0, 45)
+        );
+        greenPathRef.current.setAttribute(
+          'd',
+          createWavePath(t, 1200, 120, [5, 7], 1.8 * WAVE_SPEED_SCALE, Math.PI, 60)
+        );
+      }
+
+      rafId = window.requestAnimationFrame(animateWaves);
+    };
+
+    const startLoop = () => {
+      if (rafId === null) {
+        startTime = null;
+        rafId = window.requestAnimationFrame(animateWaves);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+        if (startTime !== null) {
+          elapsedBeforePause = performance.now() - startTime;
+        }
+      }
+    };
+
+    // Pause the animation loop while the wave card is scrolled off-screen.
+    const container = waveContainerRef.current;
+    let observer = null;
+    if (container && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver((entries) => {
+        const isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      });
+      observer.observe(container);
+    } else {
+      startLoop();
+    }
+
+    return () => {
+      observer?.disconnect();
+      stopLoop();
+    };
+  }, []);
 
   return (
     <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] overflow-hidden flex flex-col">
@@ -40,7 +130,10 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
         </div>
       </div>
 
-      <div className="relative w-full h-44 sm:h-52 bg-surface-container overflow-hidden border-b-2 border-on-surface flex items-end">
+      <div
+        ref={waveContainerRef}
+        className="relative w-full h-44 sm:h-52 bg-surface-container overflow-hidden border-b-2 border-on-surface flex items-end"
+      >
         <div className="absolute inset-0 flex flex-col justify-between p-4 pointer-events-none z-20">
           <div className="flex justify-between items-center text-label-sm font-label-sm text-on-surface font-bold tracking-wider">
             <span className="bg-surface-container-lowest px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_#1a1a28]">
@@ -63,7 +156,10 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
           preserveAspectRatio="none"
           viewBox="0 0 1200 120"
         >
-          <path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z"></path>
+          <path
+            ref={redPathRef}
+            d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z"
+          ></path>
         </svg>
 
         <div
@@ -82,7 +178,10 @@ export default function LeakTideCard({ monthlyTotal, totalLeak }) {
             preserveAspectRatio="none"
             viewBox="0 0 1200 120"
           >
-            <path d="M0,30 C200,100 450,10 700,70 C950,130 1100,20 1200,40 L1200,120 L0,120 Z"></path>
+            <path
+              ref={greenPathRef}
+              d="M0,30 C200,100 450,10 700,70 C950,130 1100,20 1200,40 L1200,120 L0,120 Z"
+            ></path>
           </svg>
         </div>
       </div>
