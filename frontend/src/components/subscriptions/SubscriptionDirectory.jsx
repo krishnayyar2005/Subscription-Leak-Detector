@@ -21,9 +21,9 @@ export default function SubscriptionDirectory({ subs, analysis, loading, error, 
   const handleDelete = useDeleteSubscription(reload);
 
   return (
-    <section className="lg:col-span-7 flex flex-col gap-space-lg">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_var(--shadow-color)]">
-        <div className="relative flex-1">
+    <section className="h-full lg:col-span-7 flex flex-col gap-space-lg">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-space-md bg-surface-container-lowest border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_var(--shadow-color)]">
+        <div className="relative w-full sm:w-56 md:w-64 shrink-0">
           <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">
             search
           </span>
@@ -44,9 +44,9 @@ export default function SubscriptionDirectory({ subs, analysis, loading, error, 
         />
       </div>
 
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
+      <div className="flex-1 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full border-collapse text-left data-table">
+          <table className="w-full min-w-[640px] border-collapse text-left data-table">
             <thead>
               <tr className="border-b-2 border-on-surface bg-surface-container-low">
                 <th className="py-space-sm px-space-md font-label-md text-label-md text-on-surface uppercase">
