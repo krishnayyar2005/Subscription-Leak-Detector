@@ -4,6 +4,7 @@ import BudgetUtilization from '../components/budget/BudgetUtilization.jsx';
 import CategoryBreakdown from '../components/budget/CategoryBreakdown.jsx';
 import DataStatus from '../components/ui/DataStatus.jsx';
 import { useBudget } from '../hooks/useBudget.js';
+import { useCurrency } from '../hooks/useCurrency.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 import { getCategoryBreakdown } from '../utils/budgetCategories.js';
@@ -14,10 +15,79 @@ export default function BudgetPage() {
 
   const { subs, loading, error, retry } = useSubscriptionData();
   const { budget, saveBudget } = useBudget();
+  const { currency, rate, symbol } = useCurrency();
 
   const { monthlyTotal, categories } = loading
     ? { monthlyTotal: 0, categories: [] }
     : getCategoryBreakdown(subs);
+
+  // Builds a UTF-8 BOM CSV summary + category breakdown matching the cards on this page.
+  function handleExport() {
+    const now = new Date();
+    const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+    const formatCsvAmount = (usdValue) => {
+      const converted = Number(usdValue || 0) * rate;
+      if (converted.toFixed(2) === '-0.00') return `${symbol}0.00`;
+      const sign = converted < 0 ? '-' : '';
+      return `${sign}${symbol}${Math.abs(converted).toFixed(2)}`;
+    };
+
+    const budgetOrZero = budget || 0;
+    const pctUsed = budgetOrZero > 0 ? (monthlyTotal / budgetOrZero) * 100 : 0;
+    const status =
+      budget === null
+        ? 'Budget not set'
+        : monthlyTotal > budget
+          ? 'Over budget'
+          : 'Within budget';
+
+    const countByCategory = {};
+    if (!loading) {
+      for (const sub of subs) {
+        const catName = sub.category || 'Other';
+        countByCategory[catName] = (countByCategory[catName] || 0) + 1;
+      }
+    }
+
+    const lines = [
+      'ESSARA Budget Report',
+      `Generated,${today}`,
+      `Currency,${currency}`,
+      '',
+      'Summary',
+      'Metric,Value',
+      `Monthly Budget (Goal),${budget !== null ? formatCsvAmount(budget) : 'Not set'}`,
+      `Annualized Ceiling,${budget !== null ? formatCsvAmount(budget * 12) : 'Not set'}`,
+      `Current Monthly Spend,${formatCsvAmount(monthlyTotal)}`,
+      `Remaining,${budget !== null ? formatCsvAmount(budget - monthlyTotal) : 'Not set'}`,
+      `Budget Used,${pctUsed.toFixed(1)}%`,
+      `Status,${status}`,
+      '',
+      'Category Breakdown',
+      'Category,Subscriptions,Monthly Spend,Share of Budget,Leak',
+    ];
+
+    for (const cat of categories) {
+      const name = String(cat.category || '').replace(/"/g, '""');
+      const count = countByCategory[cat.category] || 0;
+      const sharePct = budgetOrZero > 0 ? (cat.total / budgetOrZero) * 100 : 0;
+      lines.push(
+        `"${name}",${count},${formatCsvAmount(cat.total)},${sharePct.toFixed(1)}%,${cat.isLeak ? 'Yes' : 'No'}`
+      );
+    }
+
+    const csv = lines.join('\n') + '\n';
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'essara_budget.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
 
   return (
     <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" id="view-budget">
@@ -42,7 +112,7 @@ export default function BudgetPage() {
               </p>
             </div>
 
-            {/* Live Burn Status Chip & Micro-actions (download button is inert as in the old page) */}
+            {/* Live Burn Status Chip & Micro-actions */}
             <div className="flex items-center gap-space-sm self-start lg:self-auto">
               <div className="px-space-md py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_#1a1a28] flex items-center gap-space-xs">
                 <span
@@ -59,6 +129,7 @@ export default function BudgetPage() {
                 className="p-2 bg-surface-container-low hover:bg-surface-container-high border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1a1a28] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1a1a28] transition-all"
                 title="Export Cap Report"
                 type="button"
+                onClick={handleExport}
               >
                 <span className="material-symbols-outlined text-on-surface">download</span>
               </button>
