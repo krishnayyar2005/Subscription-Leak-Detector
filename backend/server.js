@@ -13,6 +13,7 @@ const {errorHandler,notFoundMiddleware}=require("./middleware/errorHandler")
 // Each route file handles a group of related endpoints
 const authRoutes=require("./routes/authRoutes")
 const subscriptionRoutes=require("./routes/subscriptionRoutes")
+const budgetRoutes=require("./routes/budgetRoutes")
 
 // Create the Express application
 const app=express()
@@ -43,6 +44,11 @@ app.use("/api/auth",authRoutes)
 // All endpoints under /api/subscriptions are handled by subscriptionRoutes
 // e.g. GET /api/subscriptions
 app.use("/api/subscriptions",subscriptionRoutes)
+
+// --- BUDGET ROUTES ---
+// All endpoints under /api/budget are handled by budgetRoutes
+// e.g. GET /api/budget, PUT /api/budget
+app.use("/api/budget",budgetRoutes)
 
 // --- CATCH-ALL MIDDLEWARE (must come after all routes) ---
 
