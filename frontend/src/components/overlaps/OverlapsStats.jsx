@@ -7,7 +7,7 @@ export default function OverlapsStats({ groupCount, totalLeak }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-space-md">
       {/* Stat 1: Groups Detected */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="flex items-center justify-between pb-space-sm border-b-2 border-on-surface">
           <span className="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">
             Cluster Detection
@@ -33,7 +33,7 @@ export default function OverlapsStats({ groupCount, totalLeak }) {
       </div>
 
       {/* Stat 2: Total Leak */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="flex items-center justify-between pb-space-sm border-b-2 border-on-surface">
           <span className="font-label-md text-label-md text-on-tertiary-container uppercase tracking-wider">
             Total Monthly Leak
@@ -58,7 +58,7 @@ export default function OverlapsStats({ groupCount, totalLeak }) {
       </div>
 
       {/* Stat 3: Savings Target */}
-      <div className="bg-surface-container-lowest rounded-xl p-space-lg shadow-md flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28]">
+      <div className="bg-surface-container-lowest rounded-xl p-space-lg flex flex-col justify-between relative overflow-hidden border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
         <div className="flex items-center justify-between pb-space-sm border-b-2 border-on-surface">
           <span className="font-label-md text-label-md text-on-secondary-container uppercase tracking-wider">
             Annual Opportunity
