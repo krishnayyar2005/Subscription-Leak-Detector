@@ -68,7 +68,7 @@ export default function CalendarGrid({
               <span className="material-symbols-outlined text-on-surface">chevron_right</span>
             </button>
           </div>
-          <div className="flex items-baseline gap-2">
+          <div className="flex flex-wrap items-baseline gap-2">
             <span
               className="font-headline-md text-headline-md text-on-surface tracking-tight"
               id="cal-month-label"
