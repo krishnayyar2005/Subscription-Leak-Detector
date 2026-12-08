@@ -4,3 +4,4 @@ import { createContext } from 'react';
 export const ThemeContext = createContext(null);
 export const AuthContext = createContext(null);
 export const CurrencyContext = createContext(null);
+export const BudgetContext = createContext(null);
