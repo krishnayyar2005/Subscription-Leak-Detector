@@ -97,10 +97,10 @@ export default function BudgetPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md border-b-2 border-on-surface pb-space-lg">
             <div className="flex flex-col gap-space-xs">
               <div className="flex items-center gap-space-xs">
-                <span className="px-2.5 py-0.5 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider rounded border border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+                <span className="px-2.5 py-0.5 bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider rounded border border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
                   FY 2025
                 </span>
-                <span className="px-2.5 py-0.5 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase rounded border border-on-surface shadow-[2px_2px_0px_#1a1a28]">
+                <span className="px-2.5 py-0.5 bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase rounded border border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]">
                   Live Guardrail Active
                 </span>
               </div>
@@ -114,7 +114,7 @@ export default function BudgetPage() {
 
             {/* Live Burn Status Chip & Micro-actions */}
             <div className="flex items-center gap-space-sm self-start lg:self-auto">
-              <div className="px-space-md py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_#1a1a28] flex items-center gap-space-xs">
+              <div className="px-space-md py-2 bg-surface-container-lowest border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_var(--shadow-color)] flex items-center gap-space-xs">
                 <span
                   className="material-symbols-outlined text-tertiary-container animate-pulse text-lg"
                   style={{ fontVariationSettings: "'FILL' 1" }}
@@ -126,7 +126,7 @@ export default function BudgetPage() {
                 </span>
               </div>
               <button
-                className="p-2 bg-surface-container-low hover:bg-surface-container-high border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_#1a1a28] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_#1a1a28] transition-all"
+                className="p-2 bg-surface-container-low hover:bg-surface-container-high border-2 border-on-surface rounded-lg shadow-[3px_3px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-[1px_1px_0px_var(--shadow-color)] transition-all"
                 title="Export Cap Report"
                 type="button"
                 onClick={handleExport}

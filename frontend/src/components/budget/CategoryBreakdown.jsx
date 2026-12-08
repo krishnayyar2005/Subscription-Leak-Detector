@@ -7,10 +7,10 @@ export default function CategoryBreakdown({ categories, budget, loading, error }
   const budgetOrZero = budget || 0;
 
   return (
-    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-lg lg:p-space-xl flex flex-col gap-space-lg">
+    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_var(--shadow-color)] p-space-lg lg:p-space-xl flex flex-col gap-space-lg">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pb-space-sm border-b-2 border-on-surface">
         <div className="flex items-center gap-space-sm">
-          <div className="w-10 h-10 rounded-lg bg-surface-container-high border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28] flex items-center justify-center text-primary">
+          <div className="w-10 h-10 rounded-lg bg-surface-container-high border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)] flex items-center justify-center text-primary">
             <span className="material-symbols-outlined text-2xl">pie_chart</span>
           </div>
           <div>

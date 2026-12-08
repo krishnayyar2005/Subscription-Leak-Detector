@@ -9,7 +9,7 @@ export default function BudgetStats({ monthlyTotal, budget }) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-space-lg">
       {/* Card 1: Current Spend */}
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] transition-all flex flex-col overflow-hidden">
+      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] transition-all flex flex-col overflow-hidden">
         <div className="px-space-md py-space-sm bg-surface-container-low border-b-2 border-on-surface flex items-center justify-between">
           <span className="font-label-lg text-label-lg text-on-surface uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-primary rounded-full border border-on-surface"></span>
@@ -38,7 +38,7 @@ export default function BudgetStats({ monthlyTotal, budget }) {
       </div>
 
       {/* Card 2: Goal */}
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] transition-all flex flex-col overflow-hidden">
+      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] transition-all flex flex-col overflow-hidden">
         <div className="px-space-md py-space-sm bg-surface-container-low border-b-2 border-on-surface flex items-center justify-between">
           <span className="font-label-lg text-label-lg text-on-surface uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-primary-container rounded-full border border-on-surface"></span>
@@ -69,13 +69,13 @@ export default function BudgetStats({ monthlyTotal, budget }) {
       </div>
 
       {/* Card 3: Remaining with Warning Indicator */}
-      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1a1a28] transition-all flex flex-col overflow-hidden relative">
+      <div className="bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] transition-all flex flex-col overflow-hidden relative">
         <div className="px-space-md py-space-sm bg-tertiary-fixed border-b-2 border-on-surface flex items-center justify-between">
           <span className="font-label-lg text-label-lg text-on-tertiary-fixed uppercase tracking-wider flex items-center gap-1.5">
             <span className="w-2.5 h-2.5 bg-tertiary-container rounded-full border border-on-surface animate-ping"></span>
             Remaining
           </span>
-          <span className="px-2.5 py-0.5 bg-tertiary-container text-on-primary font-label-sm text-label-sm border border-on-surface rounded-full shadow-[1px_1px_0px_#1a1a28]">
+          <span className="px-2.5 py-0.5 bg-tertiary-container text-on-primary font-label-sm text-label-sm border border-on-surface rounded-full shadow-[1px_1px_0px_var(--shadow-color)]">
             Limit Tracker
           </span>
         </div>

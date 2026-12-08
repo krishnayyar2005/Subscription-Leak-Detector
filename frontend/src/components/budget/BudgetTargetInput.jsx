@@ -9,11 +9,11 @@ const PRESETS = [
 ];
 
 const INACTIVE_PRESET_CLASS =
-  'preset-btn px-3 py-1 bg-surface-container border-2 border-on-surface rounded-md font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#1a1a28] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all';
+  'preset-btn px-3 py-1 bg-surface-container border-2 border-on-surface rounded-md font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all';
 const ACTIVE_PRESET_CLASS =
-  'preset-btn px-3 py-1 bg-primary text-on-primary border-2 border-on-surface rounded-md font-label-md text-label-md shadow-[2px_2px_0px_#1a1a28] -translate-x-0.5 -translate-y-0.5 hover:shadow-[3px_3px_0px_#1a1a28] transition-all';
+  'preset-btn px-3 py-1 bg-primary text-on-primary border-2 border-on-surface rounded-md font-label-md text-label-md shadow-[2px_2px_0px_var(--shadow-color)] -translate-x-0.5 -translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] transition-all';
 const CUSTOM_PRESET_CLASS =
-  'preset-btn px-3 py-1 bg-surface-container-high border-2 border-on-surface rounded-md font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_#1a1a28] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_#1a1a28] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all';
+  'preset-btn px-3 py-1 bg-surface-container-high border-2 border-on-surface rounded-md font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all';
 
 // Top Budget Target Input Module with Quick Presets and Annualized Ceiling card (copied 1:1 from old_frontend/budget/budget.html & budget.js).
 export default function BudgetTargetInput({ budget, onSaveBudget }) {
@@ -102,7 +102,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
   };
 
   return (
-    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_#1a1a28] p-space-lg lg:p-space-xl">
+    <div className="w-full bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[6px_6px_0px_var(--shadow-color)] p-space-lg lg:p-space-xl">
       <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg">
         {/* Left: Form Controls */}
         <div className="flex-1 w-full flex flex-col gap-space-sm">
@@ -137,7 +137,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
 
             {/* Save CTA with Tactile Physics */}
             <button
-              className="px-space-xl py-3.5 bg-primary text-on-primary font-headline-sm text-title-md uppercase tracking-wider border-2 border-on-surface rounded-lg shadow-[4px_4px_0px_#1e1b4b] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_#1e1b4b] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-space-xs"
+              className="px-space-xl py-3.5 bg-primary text-on-primary font-headline-sm text-title-md uppercase tracking-wider border-2 border-on-surface rounded-lg shadow-[4px_4px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-space-xs"
               disabled={saving}
               id="budget-save-btn"
               type="button"
@@ -191,7 +191,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
         </div>
 
         {/* Right: Decorative Micro Metric Card */}
-        <div className="w-full lg:w-72 bg-surface-container-low border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_#1a1a28] flex flex-col justify-between self-stretch">
+        <div className="w-full lg:w-72 bg-surface-container-low border-2 border-on-surface rounded-xl p-space-md shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col justify-between self-stretch">
           <div className="flex items-center justify-between pb-space-xs border-b border-outline-variant">
             <span className="font-label-sm text-label-sm uppercase text-on-surface-variant font-bold">
               Annualized Ceiling
