@@ -125,4 +125,54 @@ const validateLogin=(req,res,next)=>{
     next()
 }
 
-module.exports={validateRegister,validateLogin}
+// -------------------------------------------------------
+// validateBudget
+// Runs before setBudget on PUT /api/budget
+// Expected req.body: { "budget": 1500.5 }
+// Accepts a JSON number or a numeric string (e.g. "100.5"), rejects
+// empty strings, null, undefined, NaN, Infinity, negative numbers,
+// and values above the sanity cap (1,000,000,000).
+// -------------------------------------------------------
+const validateBudget=(req,res,next)=>{
+
+    const {budget}=req.body||{}
+
+    const errors=[]
+
+    // --- PRESENCE CHECK ---
+    // Catch missing/null values and empty/whitespace strings before calling Number(),
+    // because in JavaScript Number("") and Number(null) silently turn into 0.
+    if(budget===undefined || budget===null || (typeof budget==="string" && budget.trim()==="")){
+        errors.push("Budget is required")
+    }
+    // Reject booleans, arrays, or objects for the same reason (e.g. Number(true) === 1).
+    else if(typeof budget!=="number" && typeof budget!=="string"){
+        errors.push("Budget must be a number")
+    }
+    else{
+        const parsed_budget=Number(budget)
+
+        // Reject "abc", NaN, Infinity, or -Infinity
+        if(!Number.isFinite(parsed_budget)){
+            errors.push("Budget must be a number")
+        }
+        else if(parsed_budget<0){
+            errors.push("Budget cannot be negative")
+        }
+        else if(parsed_budget>1000000000){
+            errors.push("Budget is too large")
+        }
+        else{
+            // Store the clean numeric value back on req.body for the controller
+            req.body.budget=parsed_budget
+        }
+    }
+
+    if(errors.length>0){
+        return res.status(400).json({message:"Validation failed",errors:errors})
+    }
+
+    next()
+}
+
+module.exports={validateRegister,validateLogin,validateBudget}
