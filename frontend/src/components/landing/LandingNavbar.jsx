@@ -1,17 +1,77 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useActiveSection } from '../../hooks/useActiveSection.js';
 import { scrollToSection } from '../../utils/scrollToSection.js';
 
 const LOGO_URL =
   'https://lh3.googleusercontent.com/aida-public/AB6AXuB9VjBNIxNDiZkQvDeIENwyRQ8r7KVx8gFpyPBaQr9JZzwyHj2oAvGMoHg5aT173T0KWjvKGnjR6IV6xe5jjI3OU0DYyvONBmR3rkpf4tHl2JIJ1zXTBVbFx4UAwSlbiJrPlqJNljOeyzF-voI-Q1Zx3Vk4b4lZR9P7kOehH_kZLn6uOk_Sd4I8ThKTlAVyMqQbfumCZnyIe5zpMEGkQVenJAtJqW8WKxZsbnwMQ2MGlB2bZhu0Xyw';
 
+const DESKTOP_LINKS = [
+  { id: 'overview', label: 'Product' },
+  { id: 'how-it-works', label: 'How It Works' },
+  { id: 'features', label: 'Features' },
+];
+const SECTION_IDS = DESKTOP_LINKS.map((item) => item.id);
+
 // Landing page fixed header + mobile dropdown menu (copied 1:1 from old_frontend/index/index.html).
 export default function LandingNavbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [activeId, setActiveFromClick] = useActiveSection(SECTION_IDS, { offset: 72 });
 
-  // Scroll to an in-page section and close the mobile panel if it is open.
-  const handleSectionClick = (e, sectionId) => {
+  const navRef = useRef(null);
+  const linkRefs = useRef({});
+  const [indicator, setIndicator] = useState({
+    left: 0,
+    top: 0,
+    width: 0,
+    height: 0,
+    ready: false,
+  });
+
+  // Measure the active desktop link to position the sliding background pill without flashing at (0, 0).
+  useLayoutEffect(() => {
+    let cancelled = false;
+
+    const measure = () => {
+      if (cancelled) return;
+      const el = linkRefs.current[activeId];
+      if (!el || el.offsetWidth === 0) return;
+
+      setIndicator({
+        left: el.offsetLeft,
+        top: el.offsetTop,
+        width: el.offsetWidth,
+        height: el.offsetHeight,
+        ready: true,
+      });
+    };
+
+    measure();
+    window.addEventListener('resize', measure);
+
+    let observer = null;
+    if (navRef.current && typeof ResizeObserver !== 'undefined') {
+      observer = new ResizeObserver(measure);
+      observer.observe(navRef.current);
+    }
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(measure);
+    }
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener('resize', measure);
+      observer?.disconnect();
+    };
+  }, [activeId]);
+
+  // Scroll to an in-page section, update active highlight on click, and close the mobile panel if open.
+  const handleSectionClick = (e, sectionId, isDesktop = false) => {
     e.preventDefault();
+    if (isDesktop) {
+      setActiveFromClick(sectionId);
+    }
     scrollToSection(sectionId);
     setMenuOpen(false);
   };
@@ -32,31 +92,45 @@ export default function LandingNavbar() {
           </Link>
 
           <nav
-            className="hidden md:flex items-center gap-space-md"
+            ref={navRef}
+            className="relative hidden md:flex items-center gap-space-md"
             data-active-classes="bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface"
           >
-            <a
-              aria-current="page"
-              className="px-space-md py-1.5 transition-all rounded bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#1a1a28] border-2 border-on-surface"
-              href="#overview"
-              onClick={(e) => handleSectionClick(e, 'overview')}
-            >
-              Product
-            </a>
-            <a
-              className="px-space-md py-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all rounded"
-              href="#how-it-works"
-              onClick={(e) => handleSectionClick(e, 'how-it-works')}
-            >
-              How It Works
-            </a>
-            <a
-              className="px-space-md py-1.5 font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-all rounded"
-              href="#features"
-              onClick={(e) => handleSectionClick(e, 'features')}
-            >
-              Features
-            </a>
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute z-0 bg-primary-container rounded border-2 border-on-surface shadow-[2px_2px_0px_#1a1a28] ${
+                indicator.ready
+                  ? 'opacity-100 transition-all duration-300 ease-out motion-reduce:transition-none'
+                  : 'opacity-0'
+              }`}
+              style={{
+                left: `${indicator.left}px`,
+                top: `${indicator.top}px`,
+                width: `${indicator.width}px`,
+                height: `${indicator.height}px`,
+              }}
+            />
+            {DESKTOP_LINKS.map(({ id, label }) => {
+              const isActive = activeId === id;
+              return (
+                <a
+                  key={id}
+                  ref={(node) => {
+                    linkRefs.current[id] = node;
+                  }}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative z-10 px-space-md py-1.5 font-label-lg text-label-lg transition-all rounded ${
+                    isActive
+                      ? 'text-on-primary font-bold'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                  href={`#${id}`}
+                  onClick={(e) => handleSectionClick(e, id, true)}
+                >
+                  {label}
+                </a>
+              );
+            })}
           </nav>
 
           <div className="flex items-center gap-space-md">
