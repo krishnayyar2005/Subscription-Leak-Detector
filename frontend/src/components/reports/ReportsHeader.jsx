@@ -1,5 +1,5 @@
-// Static header with inert period toggles and export button (copied 1:1 from old_frontend/reports/reports.html).
-export default function ReportsHeader() {
+// Reports page header with inert period toggles and CSV export trigger (copied 1:1 from old_frontend/reports/reports.html).
+export default function ReportsHeader({ onExport }) {
   return (
     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg">
       <div className="flex flex-col gap-space-xs max-w-2xl">
@@ -47,6 +47,7 @@ export default function ReportsHeader() {
             className="flex items-center gap-space-xs px-space-lg py-2.5 bg-primary-container text-on-primary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[4px_4px_0px_#1a1a28] hover:shadow-[6px_6px_0px_#1a1a28] hover:-translate-y-0.5 active:translate-y-0.5 active:shadow-none transition-all"
             id="reports-export-btn"
             type="button"
+            onClick={onExport}
           >
             <span className="material-symbols-outlined text-lg">download</span>
             <span>Export Report</span>

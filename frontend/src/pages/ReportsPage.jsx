@@ -3,6 +3,7 @@ import CategoryTable from '../components/reports/CategoryTable.jsx';
 import ReportsHeader from '../components/reports/ReportsHeader.jsx';
 import ReportsMetrics from '../components/reports/ReportsMetrics.jsx';
 import DataStatus from '../components/ui/DataStatus.jsx';
+import { useCurrency } from '../hooks/useCurrency.js';
 import { useDocumentTitle } from '../hooks/useDocumentTitle.js';
 import { useSubscriptionData } from '../hooks/useSubscriptionData.js';
 import { buildOverlaps } from '../utils/overlaps.js';
@@ -12,16 +13,43 @@ export default function ReportsPage() {
   useDocumentTitle('ESSARA - Reports');
 
   const { subs, analysis, loading, error, retry } = useSubscriptionData();
+  const { rate, symbol } = useCurrency();
 
   const monthlyTotal = analysis?.summary?.monthlyTotal || 0;
   const categories = Array.isArray(analysis?.byCategory) ? analysis.byCategory : [];
   const overlapCats = buildOverlaps(analysis, subs).overlaps.map((o) => o.category);
 
+  // Builds a UTF-8 BOM CSV from the category breakdown and downloads it as essara_reports.csv.
+  function handleExport() {
+    const rows = Array.isArray(analysis?.byCategory) ? analysis.byCategory : [];
+    const overlapSet = new Set(buildOverlaps(analysis, subs).overlaps.map((o) => o.category));
+
+    let csv = 'Category,Count,Monthly Total,Annual Total,Status\n';
+    for (const row of rows) {
+      const name = String(row.category || '').replace(/"/g, '""');
+      const count = row.count ?? 0;
+      const monthly = `${symbol}${(Number(row.monthly || 0) * rate).toFixed(2)}`;
+      const annual = `${symbol}${(Number(row.annual || 0) * rate).toFixed(2)}`;
+      const status = overlapSet.has(row.category) ? 'Overlap' : 'Healthy';
+      csv += `"${name}",${count},${monthly},${annual},${status}\n`;
+    }
+
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'essara_reports.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
   return (
     <main className="w-full pt-20 bg-surface min-h-[calc(100vh-5rem)]" id="view-reports">
       <div className="flex flex-col w-full">
         <div className="w-full max-w-[1280px] mx-auto px-margin-mobile md:px-margin sm:px-margin-desktop py-space-xl flex flex-col gap-space-xl">
-          <ReportsHeader />
+          <ReportsHeader onExport={handleExport} />
 
           <DataStatus loading={loading} error={error} onRetry={retry} />
 
