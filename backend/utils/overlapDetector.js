@@ -3,16 +3,16 @@
 // ========================================================================
 // Design rationale: When multiple subscriptions belong to the same category
 // (e.g. Spotify and Apple Music in "Music"), they serve duplicate purposes.
-// We keep the highest monthly cost (assuming it is the primary service)
-// and flag the cheaper ones as redundant money leaks.
+// We keep the lowest monthly cost (best value) and flag the pricier ones
+// as redundant money leaks.
 // "Other" is deliberately ignored because unrelated items (e.g. gym + VPN)
 // naturally group into "Other" without being true functional duplicates.
 //
 // How it works: 1. Convert all costs to monthly equivalents using toMonthly()
 //               2. Group subscriptions by normalized category name
 //               3. Ignore the "Other" category and single-subscription groups
-//               4. For overlapping groups, sort descending by monthly cost
-//               5. Keep index 0 (priciest), mark remaining as redundant leak
+//               4. For overlapping groups, sort ascending by monthly cost
+//               5. Keep index 0 (cheapest), mark remaining as redundant leak
 //               6. Sum unrounded leaks and round only at final response
 // ========================================================================
 //
@@ -27,22 +27,22 @@
 //   Spotify       = $9.99/month
 //   Apple Music   = $99/12 = $8.25/month
 //   YouTube Music = $4 * 4.345 = $17.38/month
-// Step 3: Sort by monthly cost descending -> YouTube Music, Spotify, Apple Music
-// Step 4: The PRICIEST one is "keep" (YouTube Music $17.38/month)
-//         because the user clearly values that category enough to pay the most.
+// Step 3: Sort by monthly cost ascending -> Apple Music, Spotify, YouTube Music
+// Step 4: The CHEAPEST one is "keep" (Apple Music $8.25/month)
+//         so the user keeps the lowest-cost option and cuts pricier overlap.
 //         The rest are "redundant" - the leak.
-// Step 5: monthlyLeak = 9.99 + 8.25 = 18.24
-//         annualLeak  = 18.24 * 12 = 218.88
+// Step 5: monthlyLeak = 9.99 + 17.38 = 27.37
+//         annualLeak  = 27.37 * 12 = 328.44
 //
 // WHY COMPARE IN MONTHLY UNITS?
 // Monthly is the most intuitive timeframe for budgeting. Everyone thinks
 // about bills in terms of "per month". Converting weekly and yearly costs
 // to monthly lets us add them together and rank them fairly.
 //
-// WHY KEEP THE PRICIEST?
-// The priciest subscription is likely the one the user uses most or values
-// most - they chose to pay more for it. Suggesting they drop it would feel
-// wrong. Instead we flag the cheaper duplicates as potential leaks.
+// WHY KEEP THE CHEAPEST?
+// Keeping the lowest monthly-cost subscription in an overlapping category
+// maximizes savings while retaining coverage in that category. Pricier
+// duplicates are flagged as potential leaks.
 // -------------------------------------------------------
 
 const {toMonthly,toAnnual,round2}=require("./normalizeCost")
@@ -167,19 +167,19 @@ const detectOverlaps=(subscriptions)=>{
             }
         })
 
-        // Sort by monthly cost DESCENDING (priciest first)
+        // Sort by monthly cost ASCENDING (cheapest first)
         // If two items have the same monthly cost, sort by name alphabetically
         // so the result is deterministic - without the tie-break, Array.sort
         // is not guaranteed to be stable across JS engines, and tests would
         // sometimes pass and sometimes fail.
         enriched_items.sort((a,b)=>{
-            if(b.monthlyCost!==a.monthlyCost){
-                return b.monthlyCost-a.monthlyCost
+            if(a.monthlyCost!==b.monthlyCost){
+                return a.monthlyCost-b.monthlyCost
             }
             return a.name.localeCompare(b.name)
         })
 
-        // The first item is "keep" (priciest), the rest are "redundant"
+        // The first item is "keep" (cheapest), the rest are "redundant"
         const keep_item=enriched_items[0]
         const redundant_items=enriched_items.slice(1)
 
