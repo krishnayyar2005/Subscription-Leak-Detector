@@ -1,5 +1,13 @@
-// Reports page header with inert period toggles and CSV export trigger (copied 1:1 from old_frontend/reports/reports.html).
-export default function ReportsHeader({ onExport }) {
+const PERIODS = ['Monthly', 'Quarterly', 'Yearly'];
+
+const ACTIVE_TAB_CLASS =
+  'px-space-md py-1.5 font-label-md text-label-md text-on-surface rounded transition-all bg-surface border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]';
+
+const INACTIVE_TAB_CLASS =
+  'px-space-md py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface rounded transition-all';
+
+// Reports page header with period toggles and CSV export trigger.
+export default function ReportsHeader({ period = 'Monthly', onPeriodChange, onExport }) {
   return (
     <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-lg border-b-2 border-on-surface pb-space-lg">
       <div className="flex flex-col gap-space-xs max-w-2xl">
@@ -20,27 +28,20 @@ export default function ReportsHeader({ onExport }) {
         </p>
       </div>
 
-      {/* Action Tools & Export (inert as in the old page) */}
+      {/* Action Tools & Export */}
       <div className="flex flex-wrap items-center gap-space-sm">
         <div className="inline-flex p-1 bg-surface-container-low rounded-lg shadow-sm border-2 border-on-surface">
-          <button
-            className="px-space-md py-1.5 font-label-md text-label-md text-on-surface rounded transition-all bg-surface border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]"
-            type="button"
-          >
-            Monthly
-          </button>
-          <button
-            className="px-space-md py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface rounded transition-all"
-            type="button"
-          >
-            Quarterly
-          </button>
-          <button
-            className="px-space-md py-1.5 font-label-md text-label-md text-on-surface-variant hover:text-on-surface rounded transition-all"
-            type="button"
-          >
-            Yearly
-          </button>
+          {PERIODS.map((p) => (
+            <button
+              key={p}
+              aria-pressed={period === p}
+              className={period === p ? ACTIVE_TAB_CLASS : INACTIVE_TAB_CLASS}
+              type="button"
+              onClick={() => onPeriodChange && onPeriodChange(p)}
+            >
+              {p}
+            </button>
+          ))}
         </div>
         <div className="relative inline-block" id="exportMenuDropdown">
           <button

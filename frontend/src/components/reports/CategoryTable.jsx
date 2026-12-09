@@ -1,7 +1,13 @@
 import { useCurrency } from '../../hooks/useCurrency.js';
 
 // Category Breakdown table card (copied 1:1 from old_frontend/reports/reports.html & js/script.js renderReports).
-export default function CategoryTable({ categories, overlapCats, loading }) {
+export default function CategoryTable({
+  categories,
+  overlapCats,
+  loading,
+  period = 'Monthly',
+  multiplier = 1,
+}) {
   const { formatMoney } = useCurrency();
 
   return (
@@ -25,7 +31,7 @@ export default function CategoryTable({ categories, overlapCats, loading }) {
             <tr className="bg-surface-container font-label-sm text-label-sm text-on-surface uppercase tracking-wider border-b-2 border-on-surface">
               <th className="py-space-md px-space-lg">Category Name</th>
               <th className="py-space-md px-space-md text-center">Active Services</th>
-              <th className="py-space-md px-space-md text-right">Monthly Spend</th>
+              <th className="py-space-md px-space-md text-right">{`${period} Spend`}</th>
               <th className="py-space-md px-space-md text-right">Annualized</th>
               <th className="py-space-md px-space-md text-center">Status</th>
             </tr>
@@ -39,7 +45,9 @@ export default function CategoryTable({ categories, overlapCats, loading }) {
                 <tr key={c.category} className="data-table-row">
                   <td className="py-4 px-4 font-medium">{c.category}</td>
                   <td className="py-4 px-4 text-center font-mono">{c.count ?? 0}</td>
-                  <td className="py-4 px-4 text-right font-mono">{formatMoney(c.monthly || 0)}</td>
+                  <td className="py-4 px-4 text-right font-mono">
+                    {formatMoney((c.monthly || 0) * multiplier)}
+                  </td>
                   <td className="py-4 px-4 text-right font-mono text-on-surface-variant">
                     {formatMoney(c.annual || 0)}
                   </td>
