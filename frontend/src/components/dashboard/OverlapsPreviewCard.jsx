@@ -49,9 +49,8 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
                   <span className="w-2.5 h-2.5 rounded-full bg-primary"></span>
                   {o.category}
                 </span>
-                {/* Hard-coded "$" matches the old JS quirk */}
                 <span className="font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed px-2 py-0.5 rounded-full border border-on-surface">
-                  -${(o.leak * 12).toFixed(2)}/yr potential leak
+                  {`-${formatMoney((o.leak || 0) * 12)}/yr potential leak`}
                 </span>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-space-md items-center">

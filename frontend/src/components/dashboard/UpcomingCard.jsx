@@ -20,6 +20,7 @@ function getUpcomingRenewals(subs) {
 export default function UpcomingCard({ subs, loading, error }) {
   const { formatMoney } = useCurrency();
   const upcoming = getUpcomingRenewals(subs);
+  const upcomingTotal = upcoming.reduce((sum, s) => sum + Number(s.cost || 0), 0);
 
   return (
     <div className="h-full lg:col-span-4 bg-surface-container-lowest border-2 border-on-surface rounded-xl shadow-[4px_4px_0px_var(--shadow-color)] flex flex-col overflow-hidden">
@@ -79,7 +80,9 @@ export default function UpcomingCard({ subs, loading, error }) {
       <div className="p-space-md bg-surface-container-low border-t-2 border-on-surface">
         <div className="flex items-center justify-between text-body-sm font-body-sm">
           <span className="text-on-surface-variant">7-day projected impact</span>
-          <span className="font-bold text-on-surface font-tabular-stat text-label-lg">$365.99</span>
+          <span className="font-bold text-on-surface font-tabular-stat text-label-lg">
+            {formatMoney(upcomingTotal)}
+          </span>
         </div>
       </div>
     </div>
