@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCurrency } from '../../hooks/useCurrency.js';
 
 // 1 = original speed of the old app, which felt too fast; 0.5 gives roughly 7-10 seconds per wave cycle; lower = slower, higher = faster.
@@ -48,6 +49,7 @@ function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight, amplitudeSc
 
 // Full-width Leak Tide ratio card with dual SVG wave graphic (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
 export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
+  const navigate = useNavigate();
   const { formatMoney } = useCurrency();
   const waveContainerRef = useRef(null);
   const redPathRef = useRef(null);
@@ -264,6 +266,7 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
           <button
             className="w-full sm:w-auto px-4 py-2 bg-secondary text-on-secondary font-label-lg text-label-lg rounded-lg border-2 border-on-surface shadow-[3px_3px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[5px_5px_0px_var(--shadow-color)] active:translate-x-1 active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-1.5"
             type="button"
+            onClick={() => navigate('/overlaps')}
           >
             <span className="material-symbols-outlined text-base">bolt</span>
             Plug Leaks Immediately

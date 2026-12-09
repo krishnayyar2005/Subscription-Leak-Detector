@@ -1,7 +1,8 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 // Hero section with value proposition, CTAs, and interactive overlap radar card (copied 1:1 from old_frontend/index/index.html).
 export default function HeroSection({ onWatchDemo }) {
+  const navigate = useNavigate();
   return (
     <section
       id="overview"
@@ -151,6 +152,7 @@ export default function HeroSection({ onWatchDemo }) {
                 </span>
                 <button
                   type="button"
+                  onClick={() => navigate('/login#signup')}
                   className="px-2.5 py-1 bg-tertiary-container text-on-tertiary font-label-sm text-label-sm border-2 border-on-surface rounded shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
                 >
                   Consolidate Now

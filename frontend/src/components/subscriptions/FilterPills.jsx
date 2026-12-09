@@ -9,6 +9,7 @@ export default function FilterPills({ categories, activeFilter, loading, onSelec
         // Before initial data loads, match the static "All" chip from the old HTML.
         <button
           type="button"
+          disabled
           className="chip shrink-0 whitespace-nowrap px-3 py-1.5 font-label-sm text-label-sm border-2 border-on-surface rounded-full bg-primary text-on-primary"
         >
           All

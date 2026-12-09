@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import AllocationSpectrum from '../components/reports/AllocationSpectrum.jsx';
 import CategoryTable from '../components/reports/CategoryTable.jsx';
 import ReportsHeader from '../components/reports/ReportsHeader.jsx';
@@ -25,7 +26,9 @@ const PERIOD_SUFFIX = {
 export default function ReportsPage() {
   useDocumentTitle('ESSARA - Reports');
 
+  const navigate = useNavigate();
   const [period, setPeriod] = useState('Monthly');
+  const [bannerDismissed, setBannerDismissed] = useState(false);
   const multiplier = PERIOD_MULTIPLIER[period] || 1;
   const suffix = PERIOD_SUFFIX[period] || '/mo';
 
@@ -90,7 +93,7 @@ export default function ReportsPage() {
             />
 
             {/* Domain Overlap Insight & Redundancy Alert Banner */}
-            {topOverlap && (
+            {topOverlap && !bannerDismissed && (
               <div className="xl:col-span-12 bg-surface-container-lowest rounded-xl p-space-lg flex flex-col md:flex-row items-center justify-between gap-space-lg border-2 border-on-surface shadow-[4px_4px_0px_var(--shadow-color)]">
                 <div className="flex items-center gap-space-md">
                   <div className="w-14 h-14 rounded-xl bg-tertiary-container border-2 border-on-surface flex items-center justify-center text-on-tertiary flex-shrink-0 shadow-[2px_2px_0px_var(--shadow-color)]">
@@ -118,12 +121,14 @@ export default function ReportsPage() {
                   <button
                     className="w-full md:w-auto px-space-lg py-2.5 bg-surface-container-low hover:bg-surface-container text-on-surface font-label-md text-label-md rounded-lg transition-all border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)]"
                     type="button"
+                    onClick={() => setBannerDismissed(true)}
                   >
                     Dismiss
                   </button>
                   <button
                     className="w-full md:w-auto px-space-lg py-2.5 bg-tertiary-container text-on-tertiary font-label-lg text-label-lg rounded-lg transition-all flex items-center justify-center gap-1.5 border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-y-0.5 hover:shadow-[4px_4px_0px_var(--shadow-color)]"
                     type="button"
+                    onClick={() => navigate('/overlaps')}
                   >
                     <span className="material-symbols-outlined text-lg">merge</span>
                     <span>Consolidate Stack</span>

@@ -1,9 +1,10 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useCurrency } from '../../hooks/useCurrency.js';
 import { normalizeCost } from '../../utils/normalizeCost.js';
 
 // Identified Overlaps preview card showing up to 3 overlap groups (copied 1:1 from old_frontend/dashboard/dashboard.html & js/script.js).
 export default function OverlapsPreviewCard({ overlaps, loading, error }) {
+  const navigate = useNavigate();
   const { formatMoney } = useCurrency();
   const visibleOverlaps = overlaps.slice(0, 3);
 
@@ -84,6 +85,7 @@ export default function OverlapsPreviewCard({ overlaps, loading, error }) {
                       <button
                         className="px-3 py-1 bg-tertiary-container text-on-error font-label-sm text-label-sm font-bold rounded-lg border-2 border-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] transition-all whitespace-nowrap"
                         type="button"
+                        onClick={() => navigate('/overlaps')}
                       >
                         Mark Redundant
                       </button>
