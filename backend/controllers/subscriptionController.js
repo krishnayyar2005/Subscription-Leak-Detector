@@ -212,9 +212,9 @@ const deleteSubscription=async(req,res,next)=>{
 //     * Music: count 2, monthly $18.24, annual $218.88, percentage = (18.24 / 33.73) * 100 = 54.08%
 //     * Video: count 1, monthly $15.49, annual $185.88, percentage = (15.49 / 33.73) * 100 = 45.92%
 // - overlaps (via detectOverlaps):
-//     * Music has 2 items -> Keep Spotify ($9.99), leak Apple Music ($8.25/mo, $99/yr)
-//     * totalMonthlyLeak = $8.25
-// - leakPercentage = (8.25 / 33.73) * 100 = 24.46%
+//     * Music has 2 items -> Keep Apple Music ($8.25/mo, $99/yr), leak Spotify ($9.99/mo)
+//     * totalMonthlyLeak = $9.99
+// - leakPercentage = (9.99 / 33.73) * 100 = 29.62%
 // -------------------------------------------------------
 const getAnalysis=async(req,res,next)=>{
     try{
