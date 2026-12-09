@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { useCurrency } from '../../hooks/useCurrency.js';
 
 const PRESETS = [
-  { key: '1500', label: '$1,500' },
-  { key: '2000', label: '$2,000' },
-  { key: '2500', label: '$2,500' },
+  { key: '1500', amount: 1500 },
+  { key: '2000', amount: 2000 },
+  { key: '2500', amount: 2500 },
   { key: 'custom', label: 'Custom' },
 ];
 
@@ -15,27 +15,25 @@ const ACTIVE_PRESET_CLASS =
 const CUSTOM_PRESET_CLASS =
   'preset-btn px-3 py-1 bg-surface-container-high border-2 border-on-surface rounded-md font-label-md text-label-md text-on-surface shadow-[2px_2px_0px_var(--shadow-color)] hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_var(--shadow-color)] active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all';
 
-// Top Budget Target Input Module with Quick Presets and Annualized Ceiling card (copied 1:1 from old_frontend/budget/budget.html & budget.js).
+// Top Budget Target Input Module with Quick Presets and Annualized Ceiling card.
 export default function BudgetTargetInput({ budget, onSaveBudget }) {
-  const { toBase } = useCurrency();
+  const { fromBase, toBase, symbol, formatMoney } = useCurrency();
 
   const [inputValue, setInputValue] = useState(() =>
-    budget !== null ? budget.toFixed(2) : ''
+    budget !== null ? fromBase(budget).toFixed(2) : ''
   );
-  const [activePreset, setActivePreset] = useState('2000');
-  const [annualProjection, setAnnualProjection] = useState('$24,000.00');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
 
   const inputRef = useRef(null);
   const savedTimerRef = useRef(null);
 
-  // Refresh the input from stored USD budget only when the user is not actively typing in it (old quirk).
+  // Re-sync input from stored USD budget or active currency when the user is not typing in it.
   useEffect(() => {
     if (document.activeElement !== inputRef.current) {
-      setInputValue(budget !== null ? budget.toFixed(2) : '');
+      setInputValue(budget !== null ? fromBase(budget).toFixed(2) : '');
     }
-  }, [budget]);
+  }, [budget, fromBase]);
 
   useEffect(() => {
     return () => {
@@ -45,32 +43,22 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
     };
   }, []);
 
+  const parsedInput = parseFloat(String(inputValue).replace(/,/g, ''));
+  const annualLocal = Number.isFinite(parsedInput) && parsedInput >= 0 ? parsedInput * 12 : 0;
+  const annualProjection =
+    symbol +
+    annualLocal.toLocaleString(undefined, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
+
   const handleInputChange = (e) => {
-    const val = e.target.value;
-    setInputValue(val);
-    const raw = parseFloat(val.replace(/[^0-9.]/g, '')) || 0;
-    setAnnualProjection(
-      '$' +
-        (raw * 12).toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2,
-        })
-    );
+    setInputValue(e.target.value);
   };
 
-  const handlePresetClick = (presetKey) => {
-    setActivePreset(presetKey);
-    if (presetKey !== 'custom') {
-      const formatted = Number(presetKey).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-      setInputValue(formatted);
-      const annualized = (Number(presetKey) * 12).toLocaleString('en-US', {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      });
-      setAnnualProjection('$' + annualized);
+  const handlePresetClick = (preset) => {
+    if (preset.key !== 'custom') {
+      setInputValue(fromBase(preset.amount).toFixed(2));
     } else if (inputRef.current) {
       inputRef.current.focus();
       inputRef.current.select();
@@ -80,7 +68,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
   const handleSave = async () => {
     if (saving) return;
     if (!inputValue) return;
-    const localVal = parseFloat(inputValue);
+    const localVal = parseFloat(String(inputValue).replace(/,/g, ''));
     if (Number.isNaN(localVal) || localVal < 0) return;
 
     const baseVal = toBase(localVal);
@@ -122,7 +110,7 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-space-md">
             <div className="relative flex-1">
               <span className="absolute left-space-md top-1/2 -translate-y-1/2 font-headline-sm text-headline-sm text-on-surface-variant pointer-events-none">
-                $
+                {symbol}
               </span>
               <input
                 ref={inputRef}
@@ -170,7 +158,10 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
               Quick Presets:
             </span>
             {PRESETS.map((preset) => {
-              const isActive = activePreset === preset.key;
+              const isActive =
+                preset.key !== 'custom' &&
+                Number.isFinite(parsedInput) &&
+                Math.abs(parsedInput - Number(fromBase(preset.amount).toFixed(2))) < 0.005;
               const btnClass = isActive
                 ? ACTIVE_PRESET_CLASS
                 : preset.key === 'custom'
@@ -181,9 +172,9 @@ export default function BudgetTargetInput({ budget, onSaveBudget }) {
                   key={preset.key}
                   className={btnClass}
                   type="button"
-                  onClick={() => handlePresetClick(preset.key)}
+                  onClick={() => handlePresetClick(preset)}
                 >
-                  {preset.label}
+                  {preset.key === 'custom' ? preset.label : formatMoney(preset.amount)}
                 </button>
               );
             })}
