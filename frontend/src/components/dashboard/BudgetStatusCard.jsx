@@ -127,7 +127,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
         id="budget-popover"
       >
         <div className="flex items-center justify-between border-b border-outline-variant pb-2">
-          <span className="font-title-md text-title-md text-on-surface">Set Yearly Budget</span>
+          <span className="font-title-md text-title-md text-on-surface">Set Monthly Budget</span>
           <button
             className="text-on-surface-variant hover:text-on-surface"
             id="budget-popover-close"
@@ -141,14 +141,14 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
           </button>
         </div>
         <p className="font-body-sm text-body-sm text-on-surface-variant">
-          Define target subscription ceiling for the rolling 12 months.
+          Define target monthly subscription ceiling.
         </p>
         <div className="flex flex-col gap-1">
           <label
             className="font-label-sm text-label-sm text-on-surface uppercase"
-            htmlFor="yearly-budget-input"
+            htmlFor="budget-popover-input"
           >
-            Yearly Limit
+            Monthly Limit
           </label>
           <div className="relative flex items-center">
             <span
