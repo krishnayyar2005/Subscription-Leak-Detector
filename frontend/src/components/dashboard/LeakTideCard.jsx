@@ -53,8 +53,12 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
   const redPathRef = useRef(null);
   const greenPathRef = useRef(null);
 
-  const leakPct = monthlyTotal > 0 ? Math.round((totalLeak / monthlyTotal) * 100) : 0;
-  const { level, swell } = computeTide(monthlyTotal, budget, leakPct);
+  const safeTotal = monthlyTotal || 0;
+  const safeLeak = totalLeak || 0;
+  const healthySpend = Math.max(0, safeTotal - safeLeak);
+  const leakPct = safeTotal > 0 ? Math.round((safeLeak / safeTotal) * 100) : 0;
+  const leakPctExact = safeTotal > 0 ? ((safeLeak / safeTotal) * 100).toFixed(1) : '0.0';
+  const { level, swell } = computeTide(safeTotal, budget, leakPct);
 
   const targetSwellRef = useRef(swell);
   const currentSwellRef = useRef(swell);
@@ -187,7 +191,7 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
               OPTIMAL ZONE (&lt;10%)
             </span>
             <span className="bg-tertiary-fixed text-on-tertiary-fixed px-2 py-1 rounded border border-on-surface shadow-[1px_1px_0px_var(--shadow-color)]">
-              CURRENT TIDE: 24.5%
+              {`CURRENT TIDE: ${leakPctExact}%`}
             </span>
           </div>
           <div className="border-b-2 border-dashed border-tertiary w-full relative mb-14">
@@ -246,13 +250,13 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
           <div className="flex items-center gap-2">
             <span className="w-3.5 h-3.5 rounded bg-secondary-container border border-on-surface"></span>
             <span className="font-label-md text-label-md text-on-surface font-semibold">
-              Healthy spend ($1,382.50/mo)
+              {`Healthy spend (${formatMoney(healthySpend)}/mo)`}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <span className="w-3.5 h-3.5 rounded bg-tertiary-container border border-on-surface"></span>
             <span className="font-label-md text-label-md text-on-surface font-semibold">
-              Amount leaking (<span id="leak-tide-amount">{formatMoney(totalLeak)}</span>/mo)
+              Amount leaking (<span id="leak-tide-amount">{formatMoney(safeLeak)}</span>/mo)
             </span>
           </div>
         </div>

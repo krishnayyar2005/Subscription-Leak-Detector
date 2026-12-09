@@ -107,7 +107,15 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
           <span className={changeClass} id="stat-budget-text">
             {changeText}
           </span>
-          <span className="text-secondary font-bold">$160 left</span>
+          {budget !== null ? (
+            <span className={budget >= monthlyTotal ? 'text-secondary font-bold' : 'text-tertiary font-bold'}>
+              {budget >= monthlyTotal
+                ? `${formatMoney(budget - monthlyTotal)} left`
+                : `${formatMoney(monthlyTotal - budget)} over`}
+            </span>
+          ) : (
+            <span className="text-on-surface-variant font-bold">No budget set</span>
+          )}
         </div>
       </div>
 
@@ -158,7 +166,7 @@ export default function BudgetStatusCard({ budget, monthlyTotal, onSaveBudget })
             />
           </div>
           <span className="font-body-sm text-body-sm text-on-surface-variant">
-            Equals ~$2,000/mo cap
+            {budget !== null ? `Equals ~${formatMoney(budget)}/mo cap` : 'No budget set'}
           </span>
         </div>
         <button
