@@ -1,7 +1,7 @@
 import axios from 'axios';
 import { clearAuth, getToken } from '../utils/storage.js';
 
-// Set VITE_API_URL in frontend/.env, e.g. http://localhost:8080/api for local development.
+// Set VITE_API_URL in FE/.env, e.g. http://localhost:8080/api for local development.
 export const API_URL =
   import.meta.env.VITE_API_URL || 'https://render-919w.onrender.com/api';
 

@@ -14,7 +14,7 @@ The Subscription Leak Detector backend is a RESTful API that helps people find a
 ## Folder Structure
 
 ```
-backend/
+CE2/
 ├── config/
 │   └── db.js                 # Connects to MongoDB Atlas through Mongoose, using custom DNS servers
 ├── controllers/
@@ -50,7 +50,7 @@ backend/
 1. Open your terminal and move into the backend directory:
 
    ```
-   cd backend
+   cd CE2
    ```
 
 2. Install the project dependencies:
@@ -446,12 +446,12 @@ All errors are routed through a central error-handling middleware (`errorHandler
 
 ## Testing with Postman
 
-A ready-made automated test suite for all endpoints is included at `backend/postman/Subscription-Leak-Detector.postman_collection.json`.
+A ready-made automated test suite for all endpoints is included at `CE2/postman/Subscription-Leak-Detector.postman_collection.json`.
 
 ### How to Run in Postman:
 
 1. Open the Postman application.
-2. Click **Import** in the top-left corner and choose `backend/postman/Subscription-Leak-Detector.postman_collection.json`.
+2. Click **Import** in the top-left corner and choose `CE2/postman/Subscription-Leak-Detector.postman_collection.json`.
 3. Click the **Subscription Leak Detector** collection in the left sidebar.
 4. Click **Run collection** to open the Collection Runner.
 5. Make sure all folders are selected, in this order:

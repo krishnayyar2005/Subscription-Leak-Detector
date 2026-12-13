@@ -1,9 +1,9 @@
 design/
 stitch_essara_subscription_visual_redesign/
-old_frontend/
 
-# Dependencies
+# Dependencies & Build Output
 node_modules/
+dist/
 
 # Environment
 .env
