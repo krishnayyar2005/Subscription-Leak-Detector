@@ -4,6 +4,8 @@ A full-stack personal finance web application designed to help individuals audit
 
 **Live Demo:** https://subscription-leak-detector-iota.vercel.app
 
+**Backend API (Render):** https://render-919w.onrender.com (API routes are under `/api`, for example `/api/subscriptions`; free tier: it sleeps when idle, so the first request can take up to about 90 seconds)
+
 A **cost leak** occurs when a user pays for multiple subscriptions serving the same category (such as Spotify, Apple Music, and YouTube Music under `"Music"`). The backend converts weekly, monthly, and yearly billing cycles into normalized monthly and annual equivalents, flags pricier duplicates within each category, and calculates monthly and yearly savings.
 
 ---
