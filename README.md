@@ -2,6 +2,8 @@
 
 A full-stack personal finance web application designed to help individuals audit recurring subscriptions, uncover hidden "cost leaks," manage monthly budgets, and eliminate redundant spending across overlapping services.
 
+**Live Demo:** https://subscription-leak-detector-iota.vercel.app
+
 A **cost leak** occurs when a user pays for multiple subscriptions serving the same category (such as Spotify, Apple Music, and YouTube Music under `"Music"`). The backend converts weekly, monthly, and yearly billing cycles into normalized monthly and annual equivalents, flags pricier duplicates within each category, and calculates monthly and yearly savings.
 
 ---
