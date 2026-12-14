@@ -6,40 +6,50 @@ import { useCurrency } from '../../hooks/useCurrency.js';
 const WAVE_SPEED_SCALE = 0.5;
 
 // Tide level & swell bounds driven by budget utilization (or leak % when no budget is set).
-const LOW_MIN = 0.08;           // tide level (fraction of the card height) when nothing is spent: low tide
-const LOW_MAX = 0.30;           // level when spend equals the budget: just below the dashed ceiling line
-const OVERFLOW_SPAN = 0.5;      // 50% over budget (ratio 1.5) = completely overflowing
-const OVERFLOW_MAX_LEVEL = 1.3; // above 1.0 the water covers the whole card, even the wave troughs
-const LEAK_CEILING_PCT = 15;    // used only when no budget is set: 15% leak = the ceiling line
+const SVG_WIDTH = 1200;
+const SVG_HEIGHT = 208;        // matches sm:h-52 (208px) graph box so bottom=0 stays anchored with zero gap
+const LOW_MIN = 0.12;          // minimum water level so 0% / tiny leaks still show visible water at bottom
+const LOW_MAX = 0.34;          // level at budget / 15% leak ceiling line
+const MAX_LEVEL = 0.72;        // clamped strictly < 1 so wave crests stay inside the box below header pills
+const LEAK_CEILING_PCT = 15;   // used only when no budget is set: 15% leak = the ceiling line
 
-// Computes normalized water level and wave amplitude multiplier from spend, budget, and leak %.
+// Computes normalized water level [LOW_MIN..MAX_LEVEL] and wave swell from spend, budget, and leak %.
 function computeTide(monthlyTotal, budget, leakPct) {
-  const rawRatio = budget > 0 ? monthlyTotal / budget : leakPct / LEAK_CEILING_PCT;
-  const ratio = Number.isFinite(rawRatio) && rawRatio > 0 ? rawRatio : 0;
+  let level;
 
-  const level =
-    ratio <= 1
-      ? LOW_MIN + (LOW_MAX - LOW_MIN) * ratio
-      : LOW_MAX + (OVERFLOW_MAX_LEVEL - LOW_MAX) * Math.min((ratio - 1) / OVERFLOW_SPAN, 1);
+  if (budget > 0) {
+    const ratio = Number.isFinite(monthlyTotal / budget) && monthlyTotal > 0 ? monthlyTotal / budget : 0;
+    level =
+      ratio <= 1
+        ? LOW_MIN + (LOW_MAX - LOW_MIN) * ratio
+        : LOW_MAX + (MAX_LEVEL - LOW_MAX) * Math.min((ratio - 1) / 0.5, 1);
+  } else {
+    const safePct = Number.isFinite(leakPct) && leakPct > 0 ? leakPct : 0;
+    level =
+      safePct <= LEAK_CEILING_PCT
+        ? LOW_MIN + (LOW_MAX - LOW_MIN) * (safePct / LEAK_CEILING_PCT)
+        : LOW_MAX +
+          (MAX_LEVEL - LOW_MAX) * Math.min((safePct - LEAK_CEILING_PCT) / (100 - LEAK_CEILING_PCT), 1);
+  }
 
-  const normalized = Math.min(
-    Math.max((level - LOW_MIN) / (OVERFLOW_MAX_LEVEL - LOW_MIN), 0),
-    1
-  );
-  const swell = 0.7 + 0.65 * normalized;
+  level = Math.min(Math.max(level, LOW_MIN), MAX_LEVEL);
+
+  const normalized = Math.min(Math.max((level - LOW_MIN) / (MAX_LEVEL - LOW_MIN), 0), 1);
+  const swell = 0.7 + 0.5 * normalized;
 
   return { level, swell };
 }
 
-// Builds a closed SVG path string for a composite dual-sine wave at elapsed time t (seconds).
+// Builds a closed SVG path anchored flush to the bottom edge (y = h) of the viewBox.
 function createWavePath(t, w, h, baseAmps, speed, phase, baseHeight, amplitudeScale = 1) {
   let d = '';
   const step = 20;
   for (let x = 0; x <= w; x += step) {
-    const y =
+    const rawY =
       baseHeight +
-      Math.sin((x / w) * Math.PI * baseAmps[0] - t * speed + phase) * 25 * amplitudeScale +
-      Math.sin((x / w) * Math.PI * baseAmps[1] - t * speed * 0.7) * 12 * amplitudeScale;
+      Math.sin((x / w) * Math.PI * baseAmps[0] - t * speed + phase) * 16 * amplitudeScale +
+      Math.sin((x / w) * Math.PI * baseAmps[1] - t * speed * 0.7) * 7 * amplitudeScale;
+    const y = Math.max(8, Math.min(h - 4, rawY));
     if (x === 0) d += `M0,${y} `;
     else d += `L${x},${y} `;
   }
@@ -62,12 +72,29 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
   const leakPctExact = safeTotal > 0 ? ((safeLeak / safeTotal) * 100).toFixed(1) : '0.0';
   const { level, swell } = computeTide(safeTotal, budget, leakPct);
 
+  const redBaseY = SVG_HEIGHT * (1 - level);
+  const greenBaseY = Math.min(redBaseY + 14, SVG_HEIGHT - 12);
+  const initialRedD = createWavePath(0, SVG_WIDTH, SVG_HEIGHT, [4, 6], 1.2 * WAVE_SPEED_SCALE, 0, redBaseY, swell);
+  const initialGreenD = createWavePath(
+    0,
+    SVG_WIDTH,
+    SVG_HEIGHT,
+    [5, 7],
+    1.8 * WAVE_SPEED_SCALE,
+    Math.PI,
+    greenBaseY,
+    swell
+  );
+
   const targetSwellRef = useRef(swell);
   const currentSwellRef = useRef(swell);
+  const targetLevelRef = useRef(level);
+  const currentLevelRef = useRef(level);
 
   useEffect(() => {
     targetSwellRef.current = swell;
-  }, [swell]);
+    targetLevelRef.current = level;
+  }, [swell, level]);
 
   useEffect(() => {
     // Respect reduced motion preference by keeping the static initial SVG paths.
@@ -85,25 +112,37 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
       }
       const t = (now - startTime) / 1000;
 
-      // Smoothly ease wave amplitude toward the current budget-driven target swell.
+      // Smoothly ease wave level & amplitude toward the current target tide.
       currentSwellRef.current += (targetSwellRef.current - currentSwellRef.current) * 0.04;
+      currentLevelRef.current += (targetLevelRef.current - currentLevelRef.current) * 0.08;
       const amplitudeScale = currentSwellRef.current;
+      const redY = SVG_HEIGHT * (1 - currentLevelRef.current);
+      const greenY = Math.min(redY + 14, SVG_HEIGHT - 12);
 
       if (redPathRef.current && greenPathRef.current) {
         redPathRef.current.setAttribute(
           'd',
-          createWavePath(t, 1200, 120, [4, 6], 1.2 * WAVE_SPEED_SCALE, 0, 45, amplitudeScale)
+          createWavePath(
+            t,
+            SVG_WIDTH,
+            SVG_HEIGHT,
+            [4, 6],
+            1.2 * WAVE_SPEED_SCALE,
+            0,
+            redY,
+            amplitudeScale
+          )
         );
         greenPathRef.current.setAttribute(
           'd',
           createWavePath(
             t,
-            1200,
-            120,
+            SVG_WIDTH,
+            SVG_HEIGHT,
             [5, 7],
             1.8 * WAVE_SPEED_SCALE,
             Math.PI,
-            60,
+            greenY,
             amplitudeScale
           )
         );
@@ -205,18 +244,11 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
 
         <svg
           id="leak-tide-wave-red"
-          className="w-[200%] sm:w-[150%] absolute left-0 h-40 opacity-70 text-tertiary-container fill-current translate-x-[-20%] motion-reduce:transition-none"
+          className="w-[200%] sm:w-[150%] absolute left-0 bottom-0 h-full opacity-70 text-tertiary-container fill-current translate-x-[-20%] motion-reduce:transition-none"
           preserveAspectRatio="none"
-          style={{
-            bottom: `calc(${level * 100}% - 100px)`,
-            transition: 'bottom 0.8s ease-out',
-          }}
-          viewBox="0 0 1200 120"
+          viewBox="0 0 1200 208"
         >
-          <path
-            ref={redPathRef}
-            d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z"
-          ></path>
+          <path ref={redPathRef} d={initialRedD}></path>
         </svg>
 
         <div
@@ -231,18 +263,11 @@ export default function LeakTideCard({ monthlyTotal, totalLeak, budget }) {
         >
           <svg
             id="leak-tide-wave-green"
-            className="w-[200%] sm:w-[150%] absolute left-0 h-32 text-secondary-container fill-current mix-blend-multiply opacity-90 motion-reduce:transition-none"
+            className="w-[200%] sm:w-[150%] absolute left-0 bottom-0 h-full text-secondary-container fill-current mix-blend-multiply opacity-90 motion-reduce:transition-none"
             preserveAspectRatio="none"
-            style={{
-              bottom: `calc(${level * 100}% - 64px)`,
-              transition: 'bottom 0.8s ease-out',
-            }}
-            viewBox="0 0 1200 120"
+            viewBox="0 0 1200 208"
           >
-            <path
-              ref={greenPathRef}
-              d="M0,30 C200,100 450,10 700,70 C950,130 1100,20 1200,40 L1200,120 L0,120 Z"
-            ></path>
+            <path ref={greenPathRef} d={initialGreenD}></path>
           </svg>
         </div>
       </div>
